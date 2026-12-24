@@ -7,8 +7,12 @@ V[1:]=np.where((V[1:]==0)&(np.maximum.accumulate(V[:0:-1],axis=0)[::-1]>0),98,V[
 from streets import houses
 for i,H,P,name in houses:
  m=mask([(round(x),round(z)) for x,z in P]);V[1:,m]=0;V[0,m]=4
+sf=mask([point(*v) for i,d,t,P in W if i==438759237 for v in P])
+V[1:,sf]=0;V[0,sf]=4
 h=len(V)-1-(V[::-1]>0).argmax(0)
 for i,H,P,name in houses:h[mask([(round(x),round(z)) for x,z in P])]=H+2
+h[sf]=16
+h[275:,180:194]=10;h[273:,194:199]=10;h[273:,219:225]=10
 np.save('/tmp/h',h)
 colors={0:'000000',2:'99aa71',1:'938f85',1537:'ccc3ad',4:'aaa69b',98:'c6b8a4',24:'f2d6a4',159:'f4d6be',415:'dfa170',3743:'b86450',2207:'b5a69c',769:'eee4cf',1025:'e2daca',45:'ba583b',172:'b34e34',179:'ce7148',3935:'314349',155:'ffefcd',1285:'524536',89:'ffce72',5:'795543',866:'8e8477',173:'272324'}
 out=[]
