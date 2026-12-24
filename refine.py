@@ -10,7 +10,7 @@ html=s.replace('LICENSEHERE',open('LICENSE').read()).replace('THREEHERE',open('t
 # Six versions of index.html preceded the first numbered release.
 output = Path("index.html")
 previous = output.read_text(encoding="utf-8") if output.exists() else ""
-match = re.search(r'<span id="build">Build ([0-9]+)</span>', previous)
+match = re.search(r'<span id="build">(?:Build|Versione) ([0-9]+)</span>', previous)
 number = int(match[1]) if match else 6
 if html.replace("__BUILD__", f"{number:03d}") != previous:
     number += 1

@@ -1,15 +1,44 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Amatrice · Centro storico</title>
+<!doctype html><html lang="it"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Amatrice · Centro storico</title>
 <style>
 body{margin:0;overflow:hidden;font:14px system-ui;color:#fff;background:#233939}canvas{display:block;cursor:grab}header,footer,.panel{position:fixed;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;gap:8px}header{top:22px}footer{bottom:18px;font-size:12px}.panel{bottom:64px;justify-content:center;flex-wrap:wrap}
 .box,button,select{background:#193433ef;color:white;border:1px solid #ffffff3d;border-radius:12px;padding:12px 16px;font:inherit;box-shadow:0 3px 14px #0002}button,select{cursor:pointer}button:hover,button.on{background:#ffdfaa;color:#273735}b{font:30px Georgia}small{display:block;letter-spacing:2px;font-size:10px;margin-top:3px}a{color:inherit}dialog{border:none;border-radius:18px;max-width:420px;padding:30px;background:#fff6e6;color:#193433;line-height:1.55}dialog::backdrop{background:#1237}#mini{cursor:crosshair;width:182px;border:3px solid ivory;border-radius:9px}#msg{position:absolute;top:45%;width:100%;text-align:center}
-@media(max-width:720px){header,footer,.panel{left:8px;right:8px}.box,select,button{padding:8px;font-size:12px}#mini{width:120px}footer{font-size:10px}.panel{bottom:95px}b{font-size:21px}}
+body>canvas{touch-action:none}
+#passi{display:none}
+dialog{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;padding:20px}
+@media(max-width:720px),(pointer:coarse){
+ header,footer,.panel{left:8px;right:8px}
+ header{top:8px;pointer-events:none}#mini{width:96px;pointer-events:auto}
+ .box,select,button{padding:7px;font-size:12px}
+ b{font-size:20px}footer{bottom:env(safe-area-inset-bottom,0px);justify-content:center}
+ footer span{display:none}footer a.box{font-size:10px;padding:4px}
+ .panel{bottom:calc(28px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr auto auto;gap:5px;max-width:540px;margin:auto}
+ button,select{min-height:44px;min-width:44px}
+ #tour,#places{grid-column:span 2}#tour{background:#ffdfaa;color:#193433;font-weight:bold}
+ #places{grid-row:2;width:100%;min-width:0}
+ #home{grid-column:span 2}
+ #passi{display:flex;position:fixed;left:10px;bottom:calc(130px + env(safe-area-inset-bottom,0px));gap:6px;user-select:none;-webkit-user-select:none}
+ #passi button{touch-action:none;min-width:58px;-webkit-touch-callout:none}
+ #passi strong{display:block;font-size:19px}
+}
+@media(max-height:500px) and (min-width:560px){
+ .panel{grid-template-columns:auto auto minmax(100px,1fr) auto auto;max-width:670px}
+ #tour,#places,#home{grid-column:auto;grid-row:auto}
+ #passi{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
 #build{display:block;color:#ffdfaa;font:600 12px/1.3 system-ui;letter-spacing:.07em;margin-top:5px;font-variant-numeric:tabular-nums}
 </style>
-<div id=msg>Opening Amatrice…</div>
-<header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small><span id="build">Build __BUILD__</span></div><canvas id=mini width=512 height=288 title="Click to fly here"></canvas></header>
-<div class=panel><button id=tour>Passeggia sul Corso</button><button id=home>Panoramica</button><select id=places aria-label="Go to street"><option disabled selected>Walk a street…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option><option>Corso · West</option><option>Corso · East</option><option>Corso · Via Roma</option><option>Caffè · Tabacchi</option><option>Via Roma · Farmacia</option><option>Bar · Corso</option><option>Torre · Memorial</option><option>Credito Cooperativo</option><option>Bar Tazza d’Oro</option><option>Alimentari · Frutteria</option><option>Tito Capriccioli</option><option>PESCHERIA</option><option>Cassa di Risparmio</option><option>Antiquariato</option><option>Bar La Lanterna</option></select><button id=fly>Vola</button><button id=info>Info</button></div>
-<footer><span class=box>Drag to look · WASD or arrows to move · E up / Q down · R reset</span><a class=box href=https://www.openstreetmap.org/copyright target=_blank>© OpenStreetMap contributors</a></footer>
-<dialog id=about><h2>Amatrice before August 2016</h2>Explore a reconstruction in progress. The January 2016 OpenStreetMap extract confirms the street layout. The January 2017 extract supplies footprints, including damaged buildings shown here standing. Only 45 of 366 outlines have recorded heights. Other heights, façades, roofs and distant hills are illustrative. Terrain is flat. Palazzo Comunale follows OSM ways 438754590 and 438805064. The arcade, colours, windows and flags are interpretive. See <a href="https://commons.wikimedia.org/wiki/File:Amatrice.JPG">Corso photograph</a>. September 2008 and December 2011 Google Street View at 95 Corso Umberto I informed the central arcade, doors, awnings, lamps and crossings. At Via Roma, BAR, WINE, TABACCHI and FARMACIA reflect visible wording. Shop positions and sign designs are approximate. December 2011 Street View also informed the route from the theatre to Sant’Agostino. Lettering is redrawn. Shop boundaries, colours and window displays are estimates. Unreadable signs are omitted. No panorama pixels are included.<p>Passeggia sul Corso follows the full route. Drag to stop and look around. Click the little map to fly to a location. Choose a street to return to walking height. Hold Shift to speed up.</p><p>Map data © OpenStreetMap contributors, ODbL via <a href="https://download.geofabrik.de/europe/italy/centro.html">Geofabrik</a>. Rendered with Three.js.</p><button onclick="about.close()">Torna in paese</button></dialog>
+<div id=msg>Caricamento di Amatrice…</div>
+<header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small><span id="build">Versione __BUILD__</span></div><canvas id=mini width=512 height=288 title="Vai a questo punto"></canvas></header>
+<div class=panel><button id=tour>Passeggia sul Corso</button><button id=home>Panoramica</button><select id=places aria-label="Scegli una località"><option disabled selected>Scegli una meta…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option><option>Corso · Ovest</option><option>Corso · Est</option><option>Corso · Via Roma</option><option>Caffè · Tabacchi</option><option>Via Roma · Farmacia</option><option>Bar · Corso</option><option>Torre · Lapide commemorativa</option><option>Credito Cooperativo</option><option>Bar Tazza d’Oro</option><option>Alimentari · Frutteria</option><option>Tito Capriccioli</option><option>PESCHERIA</option><option>Cassa di Risparmio</option><option>Antiquariato</option><option>Bar La Lanterna</option></select><button id=fly>Vola</button><button id=info>Info</button></div>
+<div id=passi><button data-step="w"><strong>↑</strong>Avanti</button><button data-step="s"><strong>↓</strong>Indietro</button></div>
+<footer><span class=box>Trascina per guardarti intorno · WASD o frecce per muoverti · E sali · Q scendi · R ricomincia</span><a class=box href=https://www.openstreetmap.org/copyright target=_blank>© Collaboratori di OpenStreetMap</a></footer>
+<dialog id=about><h2>Amatrice prima del sisma dell’agosto 2016</h2>
+<p>«Passeggia sul Corso» avvia la passeggiata automatica. Trascina la scena per fermarti e guardarti intorno. Tocca la mappa per sorvolare un punto o scegli una meta per tornare a piedi.</p>
+<p>Sul telefono tieni premuta una freccia per avanzare o arretrare. Con la tastiera usa WASD o le frecce per muoverti e tieni premuto Maiusc per accelerare.</p>
+<p>La ricostruzione è in corso. Le strade seguono la mappa di OpenStreetMap del gennaio 2016. I contorni degli edifici provengono dai dati del gennaio 2017. Qui anche gli edifici danneggiati appaiono integri. Solo 45 edifici su 366 hanno un’altezza documentata. Le altre altezze, le facciate, i tetti e le colline sono indicativi. Il terreno è pianeggiante.</p>
+<p>Il Palazzo Comunale segue i tracciati 438754590 e 438805064 di OpenStreetMap. Portico, colori, finestre e bandiere sono interpretazioni. Vedi la <a href="https://commons.wikimedia.org/wiki/File:Amatrice.JPG">fotografia del Corso</a>.</p>
+<p>Le immagini di Google Street View del settembre 2008 e del dicembre 2011 al civico 95 di Corso Umberto I hanno guidato la ricostruzione del portico, delle porte, delle tende, dei lampioni e degli attraversamenti. All’incrocio con Via Roma si leggevano BAR, WINE, TABACCHI e FARMACIA. Le immagini del dicembre 2011 documentano anche il percorso dal teatro a Sant’Agostino. Le insegne leggibili sono state ridisegnate. Posizioni, dimensioni, colori e vetrine dei negozi sono approssimativi. Il modello non incorpora immagini panoramiche.</p>
+<p>Dati cartografici © Collaboratori di OpenStreetMap, licenza ODbL, tramite <a href="https://download.geofabrik.de/europe/italy/centro.html">Geofabrik</a>. Grafica 3D con Three.js.</p><button onclick="about.close()">Torna in paese</button></dialog>
 <script>/*LICENSEHERE*/
 THREEHERE
 </script><script>
@@ -44,6 +73,19 @@ el.onpointerdown=e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId
 el.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.005;pitch=Math.max(-1.55,Math.min(1.5,pitch-(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY];dirty=true}};
 el.onlostpointercapture=()=>drag=null;
 onkeydown=e=>{if(about.open)return;let k=e.key.toLowerCase();if(k.startsWith('arrow'))e.preventDefault();keys[k]=true;if(k==='r')reset()};onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={};
+for(const button of document.querySelectorAll('#passi button')){
+ const key=button.dataset.step;
+ button.onpointerdown=e=>{
+  button.setPointerCapture(e.pointerId);
+  keys[key]=true;
+  button.classList.add('on');
+ };
+ button.onlostpointercapture=button.onpointercancel=button.onpointerup=()=>{
+  keys[key]=false;
+  button.classList.remove('on');
+ };
+ button.oncontextmenu=e=>e.preventDefault();
+}
 onresize=()=>{r.setPixelRatio(Math.min(1.5,devicePixelRatio));r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();dirty=true};onresize();
 const tourButton=document.querySelector('#tour');
 let touring=false,travel=0;
@@ -76,5 +118,5 @@ p.y=Math.min(210,Math.max(height(p.x,p.z)+1.75,underHall(p.x,p.z)?1.75:p.y+v*dt*
 if(dirty){cam.rotation.set(pitch,-yaw,0,'YXZ');r.render(scene,cam);ctx.putImageData(map,0,0);ctx.save();ctx.translate(p.x,p.z);ctx.rotate(yaw);ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(15,14);ctx.lineTo(0,9);ctx.lineTo(-15,14);ctx.closePath();ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.stroke();ctx.fillStyle='#00656b';ctx.fill();ctx.restore();dirty=false}
 requestAnimationFrame(frame)}
 frame(0);msg.remove()}
-start().catch(e=>msg.textContent='Please open in a current browser with WebGL enabled. '+e.message)
+start().catch(e=>msg.textContent='Usa un browser aggiornato con WebGL attivo.')
 </script>
