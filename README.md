@@ -6,6 +6,8 @@
 
 ## Evidence and interpretation
 
+[Four corners at Via Roma — evidence and uncertainties](Via-Roma.md)
+
 The 59 buildings selected in streets.py lie within 10 m of the modelled Corso centreline. Their historic outlines come from the January 2017 OpenStreetMap extract, with January 2016 used for street comparison. Most heights are estimated. The tower and town hall are separate models. OSM ways 438754590 and 438805064 record a 12 m municipal building and covered passage.
 
 Google Street View at 95 Corso Umberto I (42.62916, 13.28914), September 2008 and December 2011, informed the two open arches, two wooden doors, balcony, awnings, lamps and pedestrian crossing. No panorama pixels are distributed. The imagery covers the central junction. Elsewhere, façades, shop uses, windows, shutters, rooflines and colours are interpretations informed by [2008](https://commons.wikimedia.org/wiki/File:Amatrice_-_Corso.jpg) and [2012](https://commons.wikimedia.org/wiki/File:2012-02-26_Corso_Amatrice.jpg) street photographs. Shop displays, subdivisions within long mapped outlines, roof pitches and street furniture positions are illustrative. The parasols and pharmacy cross draw on the historical junction views. This is a composite study of the pre-earthquake town, not a survey of each address.

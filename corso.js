@@ -30,7 +30,7 @@ function lamp(x,z){
 const palette=[0xe9c999,0xefdbbd,0xd38760,0xe6b3a2,0xf5cd82,0xdfc9af,0xe0b68a];
 for(let [id,H,P,name] of frontages){
  const church=/San Giuseppe|Santa Maria|Agostino/.test(name),bar=id===438795093,cafe=id===438754556;
- const color=church?0xb5aa98:bar?0xe9aca0:cafe||id===438754545?0xd59361:id===438754589?0xb85b45:palette[id%7];
+ const color=church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
  let pts=P.slice(0,-1).map(([x,z])=>new T.Vector2(x,z));
  if(!T.ShapeUtils.isClockWise(pts))pts.reverse();
  const shape=new T.Shape(pts);
@@ -71,7 +71,7 @@ for(let [id,H,P,name] of frontages){
  }
  for(let j=0;j<bays;j++){
  let u=pitch*(j+.5),n=id+j,parcel=Math.floor(j/(2+id%3)),style=(id*7+parcel*5)%11;
- let shop=e===principal&&(bar&&j<5||cafe&&j>=bays-3||!bar&&!cafe&&style%4!==0&&j%4!==2&&n%5!==1);
+ let shop=e===principal&&(bar&&j<5||cafe&&j>=bays-2||!bar&&!cafe&&style%4!==0&&j%4!==2&&n%5!==1);
  let blind=[green,wood,0x64695e,0x75463a,0x434b54][style%5];
  function panel(y,d,w,h,map){
  let o=part(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),x+c*u-s*d,y,z+s*u+c*d,scene);
@@ -98,15 +98,15 @@ for(let [id,H,P,name] of frontages){
  if(canopy){
  if(!bar&&!cafe&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
  let aw=bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
- let depth=bar?1.49:1.04+.14*(style%3);
+ let depth=bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
  for(let k=-2;k<=2;k++)B(u+k*pitch*.19,2.94,depth/2+.18,style===6?.21:.03,.018,depth+.13,0xffe8c2,.38);
  }else B(u,top,.18,w+.38,.16,.51,0x8e7358);
  if((bar&&j===0)||(cafe&&j===bays-1)){
- let sign=enamel(bar?'BAR':'TABACCHI',bar?'#822632':'#27394b');
- B(u,3.74,.81,.079,.08,1.66,metal);
- let board=part(new T.PlaneGeometry(1.32,.56),new T.MeshBasicMaterial({map:sign,side:T.DoubleSide}),x+c*u-s*1.03,3.4,z+s*u+c*1.03,scene);board.rotation.y=angle+Math.PI/2;
+ let sign=bar?enamel('BAR','#822632'):tobacco;
+ B(u,bar?3.74:4.18,.81,.079,.08,1.66,metal);
+ let board=part(new T.PlaneGeometry(bar?1.12:.59,bar?.61:1.14),new T.MeshBasicMaterial({map:sign,side:T.DoubleSide}),x+c*u-s*1.03,bar?3.4:3.58,z+s*u+c*1.03,scene);board.rotation.y=angle+Math.PI/2;
  let back=board.clone();back.rotation.y+=Math.PI;back.material=board.material;back.position.x-=c*.01;back.position.z-=s*.01;scene.add(back);board.material.side=T.FrontSide;
  }
  }else if(j%3===1&&bays>2){
@@ -127,6 +127,7 @@ for(let [id,H,P,name] of frontages){
  }
  B(u,.06,.36,w+.32,.1,.55,stoneTrim)
  }
+ junctionDetail(B,x,z,c,s,angle,u,j,bays,pitch,id,e===principal);
  for(let f=1;f<levels;f++){
  let y=(f+.44+.035*(style%3))*storey,balcony=front&&(f===1&&(bar||j===Math.floor(bays/2)&&style!==4)||style===3&&j%2===1),h=balcony?storey*.8:storey*(.43+.06*(style%4));
  B(u,y,.065,1.55,h+.24,.16,stoneTrim);
