@@ -6,7 +6,7 @@ body{margin:0;overflow:hidden;font:14px system-ui;color:#fff;background:#233939}
 #build{display:block;color:#ffdfaa;font:600 12px/1.3 system-ui;letter-spacing:.07em;margin-top:5px;font-variant-numeric:tabular-nums}
 </style>
 <div id=msg>Opening Amatrice…</div>
-<header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small><span id="build">Build 009</span></div><canvas id=mini width=512 height=288 title="Click to fly here"></canvas></header>
+<header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small><span id="build">Build 010</span></div><canvas id=mini width=512 height=288 title="Click to fly here"></canvas></header>
 <div class=panel><button id=tour>Passeggia sul Corso</button><button id=home>Panoramica</button><select id=places aria-label="Go to street"><option disabled selected>Walk a street…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option><option>Corso · West</option><option>Corso · East</option><option>Corso · Via Roma</option><option>Caffè · Tabacchi</option><option>Via Roma · Farmacia</option><option>Bar · Corso</option><option>Torre · Memorial</option><option>Credito Cooperativo</option><option>Bar Tazza d’Oro</option><option>Alimentari · Frutteria</option><option>Tito Capriccioli</option><option>PESCHERIA</option><option>Cassa di Risparmio</option><option>Antiquariato</option><option>Bar La Lanterna</option></select><button id=fly>Vola</button><button id=info>Info</button></div>
 <footer><span class=box>Drag to look · WASD or arrows to move · E up / Q down · R reset</span><a class=box href=https://www.openstreetmap.org/copyright target=_blank>© OpenStreetMap contributors</a></footer>
 <dialog id=about><h2>Amatrice before August 2016</h2>Explore a reconstruction in progress. The January 2016 OpenStreetMap extract confirms the street layout. The January 2017 extract supplies footprints, including damaged buildings shown here standing. Only 45 of 366 outlines have recorded heights. Other heights, façades, roofs and distant hills are illustrative. Terrain is flat. Palazzo Comunale follows OSM ways 438754590 and 438805064. The arcade, colours, windows and flags are interpretive. See <a href="https://commons.wikimedia.org/wiki/File:Amatrice.JPG">Corso photograph</a>. September 2008 and December 2011 Google Street View at 95 Corso Umberto I informed the central arcade, doors, awnings, lamps and crossings. At Via Roma, BAR, WINE, TABACCHI and FARMACIA reflect visible wording. Shop positions and sign designs are approximate. December 2011 Street View also informed the route from the theatre to Sant’Agostino. Lettering is redrawn. Shop boundaries, colours and window displays are estimates. Unreadable signs are omitted. No panorama pixels are included.<p>Passeggia sul Corso follows the full route. Drag to stop and look around. Click the little map to fly to a location. Choose a street to return to walking height. Hold Shift to speed up.</p><p>Map data © OpenStreetMap contributors, ODbL via <a href="https://download.geofabrik.de/europe/italy/centro.html">Geofabrik</a>. Rendered with Three.js.</p><button onclick="about.close()">Torna in paese</button></dialog>
@@ -414,6 +414,35 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
   let face=part(new T.PlaneGeometry(width,h),new T.MeshBasicMaterial({map}),x+c*(u+offset)-s*depth,y,z+s*(u+offset)+c*depth,scene);
   face.rotation.y=angle
  }
+ // Two outward-facing panels so the lettering reads in both directions.
+ function blade(y,width,h,map){
+  const reach=width+.28;
+  B(u,y+h/2+.12,reach/2,.065,.07,reach,metal);
+  B(u,y,.14+width/2,.075,h+.055,width+.055,metal);
+  for(let end of [.23,reach-.23])B(u,y+h/2+.06,end,.035,.15,.035,metal);
+  for(let side of [-1,1]){
+   const a=u+side*.041,d=.14+width/2;
+   let face=part(new T.PlaneGeometry(width,h),new T.MeshBasicMaterial({map}),
+    x+c*a-s*d,y,z+s*a+c*d,scene);
+   face.rotation.y=angle+side*Math.PI/2;
+  }
+ }
+ if(label==='RISTORANTE · ALBERGO'){
+  blade(3.92,1.52,.71,paint(512,(g,N)=>{
+   g.fillStyle='#653126';g.fillRect(0,0,N,N);
+   g.strokeStyle=g.fillStyle='#ffeac4';g.lineWidth=7;g.strokeRect(12,12,488,488);
+   g.scale(1,2.14);g.textAlign='center';g.font='bold 66px Georgia';
+   g.fillText('RISTORANTE',256,100,458);g.fillText('ALBERGO',256,193,428);
+  }));
+ }
+ if(kind==='stonebase'&&label==='RISTORANTE'){
+  blade(4.78,.53,3.54,paint(1024,(g,N)=>{
+   g.fillStyle='#fff2cd';g.fillRect(0,0,N,N);
+   g.scale(6.68,1);g.font='bold 92px Georgia';g.textAlign='center';g.fillStyle='#962e22';
+   [...label].forEach((ch,k)=>g.fillText(ch,76,94+99*k));
+  }));
+ }
+ if(label==='BAR TABACCHI')blade(4.04,.71,.86,lettering('T','#182e50','#fff',.83));
  const w=Math.min(2.82,pitch-.22);
  if(label){
  let [paper,ink]=({
@@ -424,14 +453,21 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  'Trattoria':['#36363b','#f2deb4'],'BAR TABACCHI':['#f5e1b5','#356047']
  })[label]||['#efe3c9','#453832'];
  if(kind==='grocer'){paper='#fff6dd';ink=j===2?'#a23229':'#315d42'}
- if(label!=="TITO CAPRICCIOLI")plaque(label,3.22,w,.41,paper,ink);
+ if(!["TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
  if(kind==='grocer'){
   let depth=1.04+.14*((id*7+Math.floor(j/(2+id%3))*5)%11%3);
   plaque(label,2.81-depth*.19,w,.225,paper,ink,depth+.2)
  }
  if(label==='GIONI')plaque('SOUVENIR',2.52,w,.3,paper,ink);
- if(label==='Sapori di Mare')plaque('Sapori di Mare',3.65,w,.62,'#aa463b','#fff5d5');
- if(label==='RISTORANTE · ALBERGO')plaque('ALBERGO',3.62,w,.51,'#fff7e9','#512e2c');
+ if(label==='Sapori di Mare'){
+  let map=paint(512,(g,N)=>{
+   g.fillStyle='#fffaf0';g.fillRect(0,0,N,N);g.scale(1,w/.58);
+   g.font='italic 73px Georgia';g.fillStyle='#223447';g.textAlign='center';
+   g.fillText(label,256,350*.58/w,484);
+  });
+  part(new T.PlaneGeometry(w,.58),new T.MeshBasicMaterial({map}),x+c*u-s*.37,3.29,z+s*u+c*.37,scene).rotation.y=angle;
+ }
+
  }
  if(kind==='hardware'&&j===1){
  for(let q=0;q<15;q++)B(u,.14+q*.17,.32,pitch-.21,.155,.05,0x948e80);
@@ -456,7 +492,7 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  B(u,5.46,1.2,pitch,.055,.05,metal);
  if(j===1)plaque('CASSA DI RISPARMIO DI RIETI',3.57,10.5,.57,'#ac9882','#241e18')
  }
- if(kind==='sisal'&&!j)plaque('Sisal',3.96,1.24,.49,'#1b3450','#fff');
+ if(kind==='sisal'&&!j)blade(3.96,1.04,.53,lettering('Sisal','#1b3450','#fff',1.96));
  if(kind==='antiques'&&j===3)B(u,5,.04,pitch,8,.1,0xda8466);
  if(kind==='antiques'&&j>=4)B(u,5,.04,pitch,8,.1,0xe7daba);
  if(label==='FARMACIA'){
@@ -594,7 +630,15 @@ for(let [id,H,P,name] of frontages){
  let depth=bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
- for(let k=-2;k<=2;k++)B(u+k*pitch*.19,2.94,depth/2+.18,style===6?.21:.03,.018,depth+.13,0xffe8c2,.38);
+ if(id===438769217){
+  const stripe=(pitch-.12)/15;
+  for(let k=-7;k<=7;k+=2){
+   B(u+k*stripe,2.936,depth/2+.18,stripe,.016,depth+.13,0x923c32,.38);
+   B(u+k*stripe,2.81-depth*.19,depth+.2,stripe,.23,.022,0x923c32);
+  }
+ }else if(word==='BAR LA LANTERNA'){
+  panel(2.81-depth*.19,depth+.2,pitch-.18,.22,lettering(word,'#efe4ce','#4b3027',(pitch-.18)/.22));
+ }else for(let k=-2;k<=2;k++)B(u+k*pitch*.19,2.94,depth/2+.18,style===6?.21:.03,.018,depth+.13,0xffe8c2,.38);
  }else B(u,top,.18,w+.38,.16,.51,0x8e7358);
  if((bar&&j===0)||(cafe&&j===bays-1)){
  let sign=bar?enamel('BAR','#822632'):tobacco;

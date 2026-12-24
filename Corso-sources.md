@@ -4,25 +4,31 @@ These observations were made visually in Google Street View, walking west and ea
 
 | Stretch | What was visible | Panorama ID |
 | --- | --- | --- |
-| Western bend | Pink theatre frontage, projecting Ristorante and Albergo sign | P4AbgxFcBpYWtyG_-PrMZw |
-| San Giuseppe | Vertical Ristorante on stone opposite pale church with carved portal | _cxjVls1wI6Cv4eJEUUNog |
-| West bank | Banca di Credito Cooperativo, Amatrice, opposite striped bar awning | 4pM_lEI1iTQbPt55MsDKpw |
-| Suffragio | Pro Loco and Maria Sport opposite each other | v6tdN5JWtzyDi7xQd28Q8w |
-| Suffragio | Bar Tazza d’Oro, projecting Sisal sign and oval church relief | lX2LCc706BDJl0jKcPhDJw |
-| Bank and newsstand | BancaEtruria, Profumeria and Il Messaggero | rDYfZ9xi9OZ46HRY5gbCEw |
-| Hardware shop | Il Tempo, Tito Capriccioli, Mobili Ferramenta and metal shutter | 3BSDI-INbkwrrCPYbZSQeA |
-| Grocer | Pizzeria opposite Alimentari Frutteria with cream awning | Rt3K0VuGnJ22rii113by_w |
-| Tower approach | Vodafone and timber carriage entrance | 4AYlKniqYnxfwkiXnc6wjQ |
-| East of municipal hall | Blue Pescheria sign beyond red bar awnings | 4cFk8O4HdJ2zCSldxlKN1A |
-| Red bank building | Cassa di Risparmio di Rieti opposite tobacco sign | dLJqQWzCDcj5YjihMtoEPg |
-| Pharmacy | Bar Tabacchi and Farmacia with green awning | 5TVuGOzs57MkVDQVLJzeQA |
-| Stone frontage | Antiquariato Mobili, brown panel, grey canopy next door | j3JFxjnm_e6vGbiR87oFFg |
-| Groceries | Two Alimentari signs and rendered peach frontage | qi28iKtNM2zaH8dSh8WhYQ |
-| Souvenirs | Gioni and Souvenir | FXDwkyYYCsjUivYV8A9efQ |
-| Palazzo | Pale stone, projecting balustrade and grilled windows | 1ImLg8NQjTYs4H6qF0TvKA |
-| Eastern restaurants | Sapori di Mare, dark script on white | N-fY5E71V6Yk0ZspDCjnkA |
-| Eastern bend | Bar La Lanterna on light canopy | 9Rc0eAMBurJv0KwYrv4LOQ |
-| Before Sant’Agostino | Trattoria on dark curved sign | 27BOsNkoXzIRDUJ7wLt-ew |
-| Sant’Agostino | Stone portal, rose window and trees | 45oCDfTwDiuItUwKBqALrg |
+| Western bend | Pink theatre frontage, projecting Ristorante and Albergo sign | [P4AbgxFcBpYWtyG_-PrMZw](https://www.google.com/maps/@?api=1&map_action=pano&pano=P4AbgxFcBpYWtyG_-PrMZw) |
+| San Giuseppe | Vertical Ristorante on stone opposite pale church with carved portal | [_cxjVls1wI6Cv4eJEUUNog](https://www.google.com/maps/@?api=1&map_action=pano&pano=_cxjVls1wI6Cv4eJEUUNog) |
+| West bank | Banca di Credito Cooperativo, Amatrice, opposite striped bar awning | [4pM_lEI1iTQbPt55MsDKpw](https://www.google.com/maps/@?api=1&map_action=pano&pano=4pM_lEI1iTQbPt55MsDKpw) |
+| Suffragio | Pro Loco and Maria Sport opposite each other | [v6tdN5JWtzyDi7xQd28Q8w](https://www.google.com/maps/@?api=1&map_action=pano&pano=v6tdN5JWtzyDi7xQd28Q8w) |
+| Suffragio | Bar Tazza d’Oro, projecting Sisal sign and oval church relief | [lX2LCc706BDJl0jKcPhDJw](https://www.google.com/maps/@?api=1&map_action=pano&pano=lX2LCc706BDJl0jKcPhDJw) |
+| Bank and newsstand | BancaEtruria, Profumeria and Il Messaggero | [rDYfZ9xi9OZ46HRY5gbCEw](https://www.google.com/maps/@?api=1&map_action=pano&pano=rDYfZ9xi9OZ46HRY5gbCEw) |
+| Hardware shop | Il Tempo, Tito Capriccioli, Mobili Ferramenta and metal shutter | [3BSDI-INbkwrrCPYbZSQeA](https://www.google.com/maps/@?api=1&map_action=pano&pano=3BSDI-INbkwrrCPYbZSQeA) |
+| Grocer | Pizzeria opposite Alimentari Frutteria with cream awning | [Rt3K0VuGnJ22rii113by_w](https://www.google.com/maps/@?api=1&map_action=pano&pano=Rt3K0VuGnJ22rii113by_w) |
+| Tower approach | Vodafone and timber carriage entrance | [4AYlKniqYnxfwkiXnc6wjQ](https://www.google.com/maps/@?api=1&map_action=pano&pano=4AYlKniqYnxfwkiXnc6wjQ) |
+| East of municipal hall | Blue Pescheria sign beyond red bar awnings | [4cFk8O4HdJ2zCSldxlKN1A](https://www.google.com/maps/@?api=1&map_action=pano&pano=4cFk8O4HdJ2zCSldxlKN1A) |
+| Red bank building | Cassa di Risparmio di Rieti opposite tobacco sign | [dLJqQWzCDcj5YjihMtoEPg](https://www.google.com/maps/@?api=1&map_action=pano&pano=dLJqQWzCDcj5YjihMtoEPg) |
+| Pharmacy | Bar Tabacchi and Farmacia with green awning | [5TVuGOzs57MkVDQVLJzeQA](https://www.google.com/maps/@?api=1&map_action=pano&pano=5TVuGOzs57MkVDQVLJzeQA) |
+| Stone frontage | Antiquariato Mobili, brown panel, grey canopy next door | [j3JFxjnm_e6vGbiR87oFFg](https://www.google.com/maps/@?api=1&map_action=pano&pano=j3JFxjnm_e6vGbiR87oFFg) |
+| Groceries | Two Alimentari signs and rendered peach frontage | [qi28iKtNM2zaH8dSh8WhYQ](https://www.google.com/maps/@?api=1&map_action=pano&pano=qi28iKtNM2zaH8dSh8WhYQ) |
+| Souvenirs | Gioni and Souvenir | [FXDwkyYYCsjUivYV8A9efQ](https://www.google.com/maps/@?api=1&map_action=pano&pano=FXDwkyYYCsjUivYV8A9efQ) |
+| Palazzo | Pale stone, projecting balustrade and grilled windows | [1ImLg8NQjTYs4H6qF0TvKA](https://www.google.com/maps/@?api=1&map_action=pano&pano=1ImLg8NQjTYs4H6qF0TvKA) |
+| Eastern restaurants | Sapori di Mare, dark script on white | [N-fY5E71V6Yk0ZspDCjnkA](https://www.google.com/maps/@?api=1&map_action=pano&pano=N-fY5E71V6Yk0ZspDCjnkA) |
+| Eastern bend | Bar La Lanterna on light canopy | [9Rc0eAMBurJv0KwYrv4LOQ](https://www.google.com/maps/@?api=1&map_action=pano&pano=9Rc0eAMBurJv0KwYrv4LOQ) |
+| Before Sant’Agostino | Trattoria on dark curved sign | [27BOsNkoXzIRDUJ7wLt-ew](https://www.google.com/maps/@?api=1&map_action=pano&pano=27BOsNkoXzIRDUJ7wLt-ew) |
+| Sant’Agostino | Stone portal, rose window and trees | [45oCDfTwDiuItUwKBqALrg](https://www.google.com/maps/@?api=1&map_action=pano&pano=45oCDfTwDiuItUwKBqALrg) |
 
 The visual notes cover more details than the model currently depicts. Shop bay assignments, heights, typefaces, colours and displays remain estimates. Signs for products and newspapers identify visible wording, not necessarily the business proprietor. An empty label indicates uncertainty. The survey cannot establish changes between December 2011 and August 2016.
+
+## Build 010 comparison views
+
+[Six rendered views of the model](Corso-010.jpg), in reading order, show the hotel sign, vertical restaurant sign, striped bar awning, Sisal sign, tobacconist and pharmacy, and Bar La Lanterna. The street-level camera positions (model x, z, yaw in radians) are (41,144,2.1), (78,145,-1), (108,144,2.25), (135,143,1), (258,144,-1) and the existing La Lanterna stop.
+
+This pass used the December 2011 observations above. The links preserve panorama IDs. Google controls availability and the opening direction may vary. Board dimensions, paint shades, brackets, stripe spacing and lettering are interpretations. The Christmas lighting is a separate artistic layer.

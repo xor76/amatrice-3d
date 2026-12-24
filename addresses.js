@@ -38,6 +38,35 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
   let face=part(new T.PlaneGeometry(width,h),new T.MeshBasicMaterial({map}),x+c*(u+offset)-s*depth,y,z+s*(u+offset)+c*depth,scene);
   face.rotation.y=angle
  }
+ // Two outward-facing panels so the lettering reads in both directions.
+ function blade(y,width,h,map){
+  const reach=width+.28;
+  B(u,y+h/2+.12,reach/2,.065,.07,reach,metal);
+  B(u,y,.14+width/2,.075,h+.055,width+.055,metal);
+  for(let end of [.23,reach-.23])B(u,y+h/2+.06,end,.035,.15,.035,metal);
+  for(let side of [-1,1]){
+   const a=u+side*.041,d=.14+width/2;
+   let face=part(new T.PlaneGeometry(width,h),new T.MeshBasicMaterial({map}),
+    x+c*a-s*d,y,z+s*a+c*d,scene);
+   face.rotation.y=angle+side*Math.PI/2;
+  }
+ }
+ if(label==='RISTORANTE · ALBERGO'){
+  blade(3.92,1.52,.71,paint(512,(g,N)=>{
+   g.fillStyle='#653126';g.fillRect(0,0,N,N);
+   g.strokeStyle=g.fillStyle='#ffeac4';g.lineWidth=7;g.strokeRect(12,12,488,488);
+   g.scale(1,2.14);g.textAlign='center';g.font='bold 66px Georgia';
+   g.fillText('RISTORANTE',256,100,458);g.fillText('ALBERGO',256,193,428);
+  }));
+ }
+ if(kind==='stonebase'&&label==='RISTORANTE'){
+  blade(4.78,.53,3.54,paint(1024,(g,N)=>{
+   g.fillStyle='#fff2cd';g.fillRect(0,0,N,N);
+   g.scale(6.68,1);g.font='bold 92px Georgia';g.textAlign='center';g.fillStyle='#962e22';
+   [...label].forEach((ch,k)=>g.fillText(ch,76,94+99*k));
+  }));
+ }
+ if(label==='BAR TABACCHI')blade(4.04,.71,.86,lettering('T','#182e50','#fff',.83));
  const w=Math.min(2.82,pitch-.22);
  if(label){
  let [paper,ink]=({
@@ -48,14 +77,21 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  'Trattoria':['#36363b','#f2deb4'],'BAR TABACCHI':['#f5e1b5','#356047']
  })[label]||['#efe3c9','#453832'];
  if(kind==='grocer'){paper='#fff6dd';ink=j===2?'#a23229':'#315d42'}
- if(label!=="TITO CAPRICCIOLI")plaque(label,3.22,w,.41,paper,ink);
+ if(!["TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
  if(kind==='grocer'){
   let depth=1.04+.14*((id*7+Math.floor(j/(2+id%3))*5)%11%3);
   plaque(label,2.81-depth*.19,w,.225,paper,ink,depth+.2)
  }
  if(label==='GIONI')plaque('SOUVENIR',2.52,w,.3,paper,ink);
- if(label==='Sapori di Mare')plaque('Sapori di Mare',3.65,w,.62,'#aa463b','#fff5d5');
- if(label==='RISTORANTE · ALBERGO')plaque('ALBERGO',3.62,w,.51,'#fff7e9','#512e2c');
+ if(label==='Sapori di Mare'){
+  let map=paint(512,(g,N)=>{
+   g.fillStyle='#fffaf0';g.fillRect(0,0,N,N);g.scale(1,w/.58);
+   g.font='italic 73px Georgia';g.fillStyle='#223447';g.textAlign='center';
+   g.fillText(label,256,350*.58/w,484);
+  });
+  part(new T.PlaneGeometry(w,.58),new T.MeshBasicMaterial({map}),x+c*u-s*.37,3.29,z+s*u+c*.37,scene).rotation.y=angle;
+ }
+
  }
  if(kind==='hardware'&&j===1){
  for(let q=0;q<15;q++)B(u,.14+q*.17,.32,pitch-.21,.155,.05,0x948e80);
@@ -80,7 +116,7 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  B(u,5.46,1.2,pitch,.055,.05,metal);
  if(j===1)plaque('CASSA DI RISPARMIO DI RIETI',3.57,10.5,.57,'#ac9882','#241e18')
  }
- if(kind==='sisal'&&!j)plaque('Sisal',3.96,1.24,.49,'#1b3450','#fff');
+ if(kind==='sisal'&&!j)blade(3.96,1.04,.53,lettering('Sisal','#1b3450','#fff',1.96));
  if(kind==='antiques'&&j===3)B(u,5,.04,pitch,8,.1,0xda8466);
  if(kind==='antiques'&&j>=4)B(u,5,.04,pitch,8,.1,0xe7daba);
  if(label==='FARMACIA'){

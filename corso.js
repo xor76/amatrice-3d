@@ -129,7 +129,15 @@ for(let [id,H,P,name] of frontages){
  let depth=bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
- for(let k=-2;k<=2;k++)B(u+k*pitch*.19,2.94,depth/2+.18,style===6?.21:.03,.018,depth+.13,0xffe8c2,.38);
+ if(id===438769217){
+  const stripe=(pitch-.12)/15;
+  for(let k=-7;k<=7;k+=2){
+   B(u+k*stripe,2.936,depth/2+.18,stripe,.016,depth+.13,0x923c32,.38);
+   B(u+k*stripe,2.81-depth*.19,depth+.2,stripe,.23,.022,0x923c32);
+  }
+ }else if(word==='BAR LA LANTERNA'){
+  panel(2.81-depth*.19,depth+.2,pitch-.18,.22,lettering(word,'#efe4ce','#4b3027',(pitch-.18)/.22));
+ }else for(let k=-2;k<=2;k++)B(u+k*pitch*.19,2.94,depth/2+.18,style===6?.21:.03,.018,depth+.13,0xffe8c2,.38);
  }else B(u,top,.18,w+.38,.16,.51,0x8e7358);
  if((bar&&j===0)||(cafe&&j===bays-1)){
  let sign=bar?enamel('BAR','#822632'):tobacco;
