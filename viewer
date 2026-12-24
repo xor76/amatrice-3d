@@ -6,9 +6,9 @@ body{margin:0;overflow:hidden;font:14px system-ui;color:#fff;background:#233939}
 </style>
 <div id=msg>Opening Amatrice…</div>
 <header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small></div><canvas id=mini width=512 height=288 title="Click to fly here"></canvas></header>
-<div class=panel><button id=home>Overview</button><select id=places aria-label="Go to street"><option disabled selected>Walk a street…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option></select><button id=fly>Fly</button><button id=info>About</button></div>
+<div class=panel><button id=tour>Walk Corso</button><button id=home>Overview</button><select id=places aria-label="Go to street"><option disabled selected>Walk a street…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option><option>Corso · West</option><option>Corso · East</option><option>Corso · Via Roma</option></select><button id=fly>Fly</button><button id=info>About</button></div>
 <footer><span class=box>Drag to look · WASD or arrows to move · E up / Q down · R reset</span><a class=box href=https://www.openstreetmap.org/copyright target=_blank>© OpenStreetMap contributors</a></footer>
-<dialog id=about><h2>Amatrice before August 2016</h2>Explore a reconstruction in progress. The January 2016 OpenStreetMap extract confirms the street layout. The January 2017 extract supplies footprints, including damaged buildings shown here standing. Only 45 of 366 outlines have recorded heights. Other heights, façades, roofs and distant hills are illustrative. Terrain is flat. Palazzo Comunale follows OSM ways 438754590 and 438805064. The arcade, colours, windows and flags are interpretive. See <a href="https://commons.wikimedia.org/wiki/File:Amatrice.JPG">Corso photograph</a>. No historical Street View imagery was used.<p>Click the little map to fly to a location. Choose a street to return to walking height. Hold Shift to speed up.</p><p>Map data © OpenStreetMap contributors, ODbL via <a href="https://download.geofabrik.de/europe/italy/centro.html">Geofabrik</a>. Rendered with Three.js.</p><button onclick="about.close()">Return to town</button></dialog>
+<dialog id=about><h2>Amatrice before August 2016</h2>Explore a reconstruction in progress. The January 2016 OpenStreetMap extract confirms the street layout. The January 2017 extract supplies footprints, including damaged buildings shown here standing. Only 45 of 366 outlines have recorded heights. Other heights, façades, roofs and distant hills are illustrative. Terrain is flat. Palazzo Comunale follows OSM ways 438754590 and 438805064. The arcade, colours, windows and flags are interpretive. See <a href="https://commons.wikimedia.org/wiki/File:Amatrice.JPG">Corso photograph</a>. September 2008 and December 2011 Google Street View at 95 Corso Umberto I informed the central arcade, doors, awnings, lamps and crossings. Other façades are illustrative. No panorama pixels are included.<p>Walk Corso follows the full route. Drag to stop and look around. Click the little map to fly to a location. Choose a street to return to walking height. Hold Shift to speed up.</p><p>Map data © OpenStreetMap contributors, ODbL via <a href="https://download.geofabrik.de/europe/italy/centro.html">Geofabrik</a>. Rendered with Three.js.</p><button onclick="about.close()">Return to town</button></dialog>
 <script>/*LICENSEHERE*/
 THREEHERE
 </script><script>
@@ -35,7 +35,7 @@ let p=cam.position,yaw,pitch,flying,dirty=true,keys={},drag=null;
 function mode(v){flying=v;fly.textContent=v?'Land':'Fly';dirty=true}
 function reset(){p.set(147,62,222);yaw=.74;pitch=-.49;places.selectedIndex=0;mode(true)}
 reset();home.onclick=reset;info.onclick=()=>about.showModal();
-places.onchange=()=>{let [x,z,t]=[[174,143,1.57],[212,146,.72],[106,178,1.57],[100,205,1.57],[181,228,1.57],[100,109,1.57],[217,143,3.0],[223,139,2.96]][places.selectedIndex-1];p.set(x+.5,1.75,z+.5);yaw=t;pitch=places.selectedIndex===8?.23:places.selectedIndex===2?.94:.1;mode(false)};
+places.onchange=()=>{let [x,z,t]=[[174,143,1.57],[212,146,.72],[106,178,1.57],[100,205,1.57],[181,228,1.57],[100,109,1.57],[217,143,3.0],[221.6,139,2.954],[49,145,1.55],[395,153,-1.43],[221,143,1.58]][places.selectedIndex-1];p.set(x+.5,1.75,z+.5);yaw=t;pitch=places.selectedIndex===8?.23:places.selectedIndex===2?.94:.1;mode(false)};
 function height(x,z){let h=hallHeight(x,z);if(h!==null)return h;return a[Math.floor(z)*512+Math.floor(x)]||0}
 fly.onclick=()=>{if(!flying){p.y=36;pitch=-.54;mode(true)}else{for(let i=0;i<60&&height(p.x,p.z);i++)p.z+=p.z>240?-1:1;if(!height(p.x,p.z)){p.y=1.75;pitch=0;mode(false)}}};
 mini.onclick=e=>{p.set(e.offsetX*512/mini.clientWidth,48,e.offsetY*288/mini.clientHeight);pitch=-1.38;mode(true)};
@@ -44,9 +44,27 @@ el.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.005;pitch=Math.max(-1.55
 el.onlostpointercapture=()=>drag=null;
 onkeydown=e=>{if(about.open)return;let k=e.key.toLowerCase();if(k.startsWith('arrow'))e.preventDefault();keys[k]=true;if(k==='r')reset()};onkeyup=e=>keys[e.key.toLowerCase()]=false;onblur=()=>keys={};
 onresize=()=>{r.setPixelRatio(Math.min(1.5,devicePixelRatio));r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();dirty=true};onresize();
+const tourButton=document.querySelector('#tour');
+let touring=false,travel=0;
+const line=spine.map(([x,z])=>new T.Vector3(x,1.75,z));
+const curve=new T.CatmullRomCurve3(line);
+function pauseTour(){touring=false;tourButton.textContent='Walk Corso'}
+tourButton.onclick=()=>{
+ if(touring){pauseTour();return}
+ touring=true;travel=0;tourButton.textContent='Stop walk';mode(false);places.selectedIndex=0;
+};
+document.addEventListener('pointerdown',e=>{if(e.target!==tourButton)pauseTour()});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Shift')pauseTour()});
+function advance(dt){
+ travel=Math.min(1,travel+dt*(keys.shift?7:2.9)/curve.getLength());
+ p.copy(curve.getPointAt(travel));
+ let d=curve.getPointAt(Math.min(1,travel+.015)).sub(p);
+ yaw=Math.atan2(d.x,-d.z);pitch=.13;dirty=true;
+ if(p.x>=503)pauseTour()
+}
 let last=0;
 function frame(now){
-let dt=Math.min(.09,(now-last)/1000);last=now;
+let dt=Math.min(.09,(now-last)/1000);last=now;if(touring&&!about.open)advance(dt);
 let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),l=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),v=(keys.e?1:0)-(keys.q?1:0);
 if((f||l||v)&&!about.open){
 if(v>0&&!underHall(p.x,p.z))mode(true);
