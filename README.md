@@ -19,3 +19,5 @@ Google Street View at 95 Corso Umberto I (42.62916, 13.28914), September 2008 an
 Run python refine.py with Shapely installed to rebuild index.html. The viewer combines viewer, corso.js, streets.py, municipio.js, tower, data, three.js and LICENSE. Run python pack.py first if changing geometry in streets.py or the map data. See README.txt for the original Minecraft export and additional Python dependencies. The architectural refinements are specific to the browser edition.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. LICENSE covers Three.js.
+
+The top-left build number advances when refine.py changes the viewer. Keep the existing index.html when rebuilding so the counter carries forward. Build 007 follows six earlier viewer commits.
