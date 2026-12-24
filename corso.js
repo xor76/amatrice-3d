@@ -38,7 +38,7 @@ for(let [id,H,P,name] of frontages){
  let geom=new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:!!bevel,bevelSegments:1,bevelSize:bevel,bevelThickness:bevel});
  geom.rotateX(Math.PI/2);part(geom,m,0,y+h,0,scene)
  }
- solid(0,H,color);solid(H,.16,0x603e30,.19);solid(H+.23,.55,0xb55d40,.12);
+ solid(0,H,color);solid(H,.16,0x603e30,.19);roofscape(pts,H,id);
  let edges=pts.map((u,j)=>{
  let v=pts[(j+1)%pts.length],dx=v.x-u.x,dz=v.y-u.y,L=Math.hypot(dx,dz);
  return {x:u.x,z:u.y,L,c:dx/L,s:dz/L,near:dist(u.x+dx/2,u.y+dz/2)}
@@ -60,7 +60,7 @@ for(let [id,H,P,name] of frontages){
  for(let k=0;k<8;k++){let arm=part(new T.BoxGeometry(.09,3,.1),stoneTrim,x+c*L/2-s*.2,H*.61,z+s*L/2+c*.2,scene);arm.rotation.set(0,angle,k*Math.PI/8,'YXZ')}
  continue
  }
- let front=near<12||e===principal, bays=Math.max(1,Math.round(L/3.45)),pitch=L/bays;
+ let front=near<12||e===principal, bays=Math.max(1,Math.round(L/(2.95+.29*(id%5)))),pitch=L/bays;
  if(L<2.1)continue;
  let levels=Math.max(2,Math.round(H/3.55)),storey=H/levels;
  if(front){
@@ -70,39 +70,82 @@ for(let [id,H,P,name] of frontages){
  if(bar||id===438754545)for(let k=0;k<10;k++)for(let end of [.3,L-.3])B(end,k*.39+.2,.13,.61,.364,.26,0xd8c6ae);
  }
  for(let j=0;j<bays;j++){
- let u=pitch*(j+.5),n=id+j,shop=front&&(bar||cafe||n%3!==0)&&e===principal,blind=[green,wood,0x65665a,0x794635][id%4];
- let w=shop?Math.min(2.42,pitch-.45):1.31;
- B(u,1.46,.11,w+.28,2.92,.1,stoneTrim);B(u,1.37,.18,w,2.74,.08,wood);
- for(let side of [-1,1]){
- B(u+side*w*.24,1.56,.235,w*.435,shop?2.08:1.55,.04,shop?0x34434a:0x805038);
- B(u+side*w*.24,.27,.25,w*.43,.34,.06,0x76513c)
+ let u=pitch*(j+.5),n=id+j,parcel=Math.floor(j/(2+id%3)),style=(id*7+parcel*5)%11;
+ let shop=e===principal&&(bar&&j<5||cafe&&j>=bays-3||!bar&&!cafe&&style%4!==0&&j%4!==2&&n%5!==1);
+ let blind=[green,wood,0x64695e,0x75463a,0x434b54][style%5];
+ function panel(y,d,w,h,map){
+ let o=part(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),x+c*u-s*d,y,z+s*u+c*d,scene);
+ o.rotation.y=angle
  }
+ if(front&&L>10){
+ let tint=[0xe8c69f,0xe3aa7b,0xf2dba9,0xc98d72,0xf1dfc7][style%5];
+ if(!bar&&!cafe&&id!==438754545&&id!==438754589){
+ if(style===4||style===7){
+ let geo=new T.PlaneGeometry(pitch,H-.24);let uv=geo.attributes.uv;
+ for(let k=0;k<4;k++)uv.setXY(k,(uv.getX(k)*pitch+u)/5.4,uv.getY(k)*H/5.4);
+ part(geo,masonry,x+c*u-s*.025,H/2,z+s*u+c*.025,scene).rotation.y=angle
+ }else B(u,H/2,.016,pitch,H-.28,.022,tint)
+ }
+ if(j>0&&j%(2+id%3)===0)B(u-pitch/2,H/2,.135,.105,H,.125,0x654b3f)
+ }
+ let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
+ let top=Math.min(storey-.13,2.65+.14*(style%4));
  if(shop){
- if(n%3===0||bar||cafe){
- let signColor=bar?0x8e2536:cafe?0x344c50:0x684938;
- B(u,2.73,.315,w,.39,.13,signColor);
- B(u,2.73,.39,w-.14,.035,.025,0xeccd8c)
+ B(u,top/2,.11,w+.26,top,.18,stoneTrim);
+ panel(top/2-.06,.215,w,top-.12,shopTextures[bar?(j<3?1:3):cafe?5:(style+3*j)%6]);
+ B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
+ let canopy=bar||cafe||style===1||style===6||style===9;
+ if(canopy){
+ if(!bar&&!cafe&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
+ let aw=bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
+ let depth=bar?1.49:1.04+.14*(style%3);
+ B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
+ B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
+ for(let k=-2;k<=2;k++)B(u+k*pitch*.19,2.94,depth/2+.18,style===6?.21:.03,.018,depth+.13,0xffe8c2,.38);
+ }else B(u,top,.18,w+.38,.16,.51,0x8e7358);
+ if((bar&&j===0)||(cafe&&j===bays-1)){
+ let sign=enamel(bar?'BAR':'TABACCHI',bar?'#822632':'#27394b');
+ B(u,3.74,.81,.079,.08,1.66,metal);
+ let board=part(new T.PlaneGeometry(1.32,.56),new T.MeshBasicMaterial({map:sign,side:T.DoubleSide}),x+c*u-s*1.03,3.4,z+s*u+c*1.03,scene);board.rotation.y=angle+Math.PI/2;
+ let back=board.clone();back.rotation.y+=Math.PI;back.material=board.material;back.position.x-=c*.01;back.position.z-=s*.01;scene.add(back);board.material.side=T.FrontSide;
  }
- if(!bar&&!cafe&&n%3===1)B(u,1.3,.27,.065,2.41,.06,wood);
-
- B(u,2.24,.27,w,.065,.07,wood);
- for(let k=0;k<5;k++)B(u+w*(k-2)/6,.67,.27,.17,.13+.07*((n+k)%3),.05,[0xc88440,0x9b523a,0xdbc38d][k%3]);
- if((bar&&j<5)||(cafe&&j>=bays-3)||n%4===0){
- let aw=bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][id%3];
- B(u,2.93,.77,pitch-.12,.09,1.54,aw,.38);
- B(u,2.54,1.46,pitch-.12,.23,.06,aw);
- for(let k=-1;k<=1;k++)B(u+k*pitch*.31,2.986,.77,.038,.02,1.54,0xffe8c2,.38)
- }}
+ }else if(j%3===1&&bays>2){
+ B(u,1.72,.1,1.52,1.79,.16,stoneTrim);B(u,1.72,.2,1.28,1.54,.06,0x384347);
+ for(let r=-3;r<=3;r++)B(u+r*.18,1.72,.27,.031,1.58,.04,metal);
+ B(u,.89,.23,1.69,.13,.43,stoneTrim)
+ }else{
+ let arched=front&&pitch>2.6&&n%2===0;
+ let y=arched?top-w/2:top-.12;
+ B(u,y/2,.115,w+.28,y,.17,stoneTrim);B(u,y/2,.205,w,y,.085,wood);
+ if(arched){
+ for(let [rad,m,d] of [[w/2+.14,stoneTrim,.19],[w/2,wood,.24]]){
+ let arch=part(new T.CircleGeometry(rad,26,0,Math.PI),m,x+c*u-s*d,y,z+s*u+c*d,scene);arch.rotation.y=angle}
+ }
+ for(let side of [-1,1]){
+ for(let r=0;r<3;r++)B(u+side*w*.24,y*(r+.5)/3,.263,w*.39,y*.26,.036,[0x724131,0x455448,0x89553a][style%3]);
+ B(u+.09*side,1.06,.31,.06,.12,.07,0xd3a354)
+ }
+ B(u,.06,.36,w+.32,.1,.55,stoneTrim)
+ }
  for(let f=1;f<levels;f++){
- let y=(f+.48)*storey,balcony=front&&(f===1&&(bar||n%3===0)||n%8===0),h=balcony?storey*.84:storey*.57;
+ let y=(f+.44+.035*(style%3))*storey,balcony=front&&(f===1&&(bar||j===Math.floor(bays/2)&&style!==4)||style===3&&j%2===1),h=balcony?storey*.8:storey*(.43+.06*(style%4));
  B(u,y,.065,1.55,h+.24,.16,stoneTrim);
- B(u,y,.16,1.21,h,.08,0x344048);
+ B(u,y,.16,1.21,h,.08,[0x344048,0x5b6971,0x344146,0x807d72][(n+f)%4]);
  B(u,y,.21,.066,h,.04,wood);B(u,y+.19,.21,1.22,.058,.04,wood);
  B(u,y-h/2-.09,.21,1.77,.13,.47,stoneTrim);
  if(!front)continue;
- if(pitch>2.65&&id!==438754545)for(let sign of [-1,1]){
+ if((n+f)%5===0){
+ B(u,y,.263,1.22,h,.075,blind);
+ for(let r=1;r<12;r++)B(u,y-h/2+r*h/12,.309,1.17,.029,.02,0x302d29);
+ B(u,y,.33,.06,h,.04,wood)
+ }else if(pitch>2.65&&id!==438754545&&style%3!==0)for(let sign of [-1,1]){
  B(u+sign*.96,y,.14,.55,h,.11,blind);
  for(let r=1;r<9;r++)B(u+sign*.96,y-h/2+r*h/9,.202,.49,.027,.02,0x302d29)
+ }
+ if(!balcony&&style%3===0){
+ B(u,y+h/2+.23,.2,1.85,.13,.45,stoneTrim);
+ if(n%2)for(let r=-4;r<=4;r++)B(u+r*.16,y-h/2+.28,.5,.028,.7,.035,metal);
+ if(n%2)B(u,y-h/2+.63,.5,1.44,.05,.05,metal)
  }
  if(balcony){
  let Y=y-h/2-.05,W=bar?pitch:2.16;
@@ -118,10 +161,54 @@ for(let [id,H,P,name] of frontages){
  }
  }
 }
+// The 2008 intersection view shows pavement seating and parasols by the bar.
+function terrace(x,z){
+ let canopy=part(new T.ConeGeometry(1.09,.44,8),new T.MeshStandardMaterial({color:0xfff4db,side:T.DoubleSide}),x,2.52,z,scene);
+ part(new T.CylinderGeometry(1.09,1.09,.14,8,1,true),new T.MeshStandardMaterial({color:0xf9eccc,side:T.DoubleSide}),x,2.24,z,scene);
+ cuboid(x,1.36,z,.052,2.72,.052,wood);
+ part(new T.CylinderGeometry(.42,.42,.074,18),stoneTrim,x,.78,z,scene);
+ for(let side of [-1,1]){
+ let a=x+side*.68;
+ cuboid(a,.46,z,.42,.055,.44,0x71412e);
+ for(let k of [-.16,.16]){
+ cuboid(a+side*.17,.46,z+k,.035,.92,.035,metal);
+ cuboid(a-side*.17,.24,z+k,.035,.48,.035,metal)
+ }
+ cuboid(a+side*.17,.83,z,.045,.15,.42,0x71412e)
+ }
+}
+terrace(227.55,139.76);terrace(230.12,139.79);
+for(let [x,z] of [[211,146.52],[213,146.52],[157,146.1],[254,147.85],[278,148.38],[52,149.33],[99,139.42],[309,140.93]]){
+ part(new T.CylinderGeometry(.34,.22,.53,12),0xa95939,x,.31,z,scene);
+ part(new T.CylinderGeometry(.38,.38,.09,12),0xc87648,x,.56,z,scene);
+ for(let i=0;i<5;i++){
+ let ang=i*2.52;
+ let leaf=part(new T.IcosahedronGeometry(.26,0),[0x47582a,0x64783f,0x344c31][i%3],x+.16*Math.cos(ang),.84+i*.085,z+.16*Math.sin(ang),scene);
+ leaf.scale.y=1.65
+ }}
+cuboid(214.12,3.54,146.69,.06,.085,.98,metal);
+cuboid(214.12,3.03,146.32,.15,.9,.29,0x126543);
+cuboid(214.12,3.03,146.32,.15,.29,.9,0x126543);
+for(let x of [214.035,214.205]){
+ cuboid(x,3.03,146.32,.025,.79,.18,0x42c66f);
+ cuboid(x,3.03,146.32,.025,.18,.79,0x42c66f)
+}
+// Surface grain and edge shading keep the carriageway readable around bends.
+let asphalt=paint(512,(c,n)=>{
+ let g=c.createLinearGradient(0,0,0,n);
+ for(let [q,hue] of [[0,'#635f59'],[.16,'#827e78'],[.6,'#88857d'],[.88,'#77746e'],[1,'#565450']])g.addColorStop(q,hue);
+ c.fillStyle=g;c.fillRect(0,0,n,n);
+ for(let k=0;k<70000;k++){c.fillStyle=k%2?'#ffffff17':'#251d171c';c.fillRect(rnd()*n,rnd()*n,1.5,1.5)}
+});
+asphalt.wrapS=T.RepeatWrapping;
+const pavement=new T.MeshBasicMaterial({map:asphalt});
 // Continuous street surface with stone edge courses
 for(let k=1;k<spine.length;k++){
  let [x,z]=spine[k-1],[X,Z]=spine[k],a=Math.atan2(Z-z,X-x),L=Math.hypot(X-x,Z-z);
  cuboid((x+X)/2,.009,(z+Z)/2,L+.4,.014,11.4,0xa9a294,-a);
+ let strip=new T.PlaneGeometry(L+.1,6.86),uv=strip.attributes.uv;
+ for(let k=0;k<4;k++)uv.setX(k,uv.getX(k)*L/7);
+ part(strip,pavement,(x+X)/2,.046,(z+Z)/2,scene).rotation.set(-Math.PI/2,-a,0,'YXZ');
  for(let d of [0,-3.49,3.49,-3.08,3.08]){
  cuboid((x+X)/2-Math.sin(a)*d,d===0?.025:.051,(z+Z)/2+Math.cos(a)*d,L+.16,.033,d===0?6.86:d===3.49||d===-3.49?.22:.06,d===0?0x807d79:0xd9d3be,-a)
  }
