@@ -1,0 +1,21 @@
+exec(open('build.py').read().split('save(A,')[0])
+import base64,gzip
+V=A[63:100].copy()
+V[1:]=np.where((V[1:]==0)&(np.maximum.accumulate(V[:0:-1],axis=0)[::-1]>0),98,V[1:])
+h=len(V)-1-(V[::-1]>0).argmax(0)
+np.save('/tmp/h',h)
+colors={0:'000000',2:'99aa71',1:'938f85',1537:'ccc3ad',4:'aaa69b',98:'c6b8a4',24:'f2d6a4',159:'f4d6be',415:'dfa170',3743:'b86450',2207:'b5a69c',769:'eee4cf',1025:'e2daca',45:'ba583b',172:'b34e34',179:'ce7148',3935:'314349',155:'ffefcd',1285:'524536',89:'ffce72',5:'795543',866:'8e8477',173:'272324'}
+out=[]
+shade=h.copy()
+for j in range(1,43):
+ dz,dx=round(j*.55),round(j*.82)
+ shade[dz:,dx:]=np.maximum(shade[dz:,dx:],h[:-dz,:-dx]-j)
+for k,(axis,s) in enumerate([(0,1),(1,1),(1,-1),(2,1),(2,-1)]):
+ y,z,x=np.where((V>0)&(np.roll(V,-s,axis)==0))
+ v=V[y,z,x]
+ c=np.array([list(bytes.fromhex(colors[int(i)])) for i in v])
+ sh=shade[z,x]>np.maximum(y,h[z,x])
+ c=(c*np.where(sh[:,None],.73,1)*np.random.default_rng(k).uniform(.94,1.055,(len(v),1))).clip(0,255)
+ out.append(np.column_stack([x,x>>8,z,z>>8,y,np.full_like(y,k),c]).astype('uint8'))
+raw=h.astype('uint8').tobytes()+np.concatenate(out).tobytes()
+open('data','w').write(base64.b64encode(gzip.compress(raw,5)).decode())

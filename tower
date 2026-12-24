@@ -1,0 +1,57 @@
+const tower=new T.Group();scene.add(tower);tower.position.set(219.5,0,135);tower.rotation.y=-Math.PI/2;
+scene.add(new T.HemisphereLight(0xfff6ea,0xd7c8b8,1.8));
+const sun=new T.DirectionalLight(0xffefd7,2.1);sun.position.set(-6,9,2);scene.add(sun);
+function part(geo,mat,x,y,z,parent=tower){let o=new T.Mesh(geo,mat.isMaterial?mat:new T.MeshStandardMaterial({color:mat}));parent.add(o);o.position.set(x,y,z);return o}
+function box(w,h,d,m,x,y,z,par){return part(new T.BoxGeometry(w,h,d),m,x,y,z,par)}
+function paint(N,fn){let cvs=document.createElement('canvas');cvs.width=cvs.height=N;fn(cvs.getContext('2d'),N);let t=new T.CanvasTexture(cvs);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
+let seed=38;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const rock=paint(1024,(c,n)=>{
+ c.fillStyle='#817667';c.fillRect(0,0,n,n);
+ for(let y=0;y<n;y+=64)for(let x=-70;x<n;){
+ let w=65+Math.floor(rnd()*125),v=154+Math.floor(rnd()*55),t=4+rnd()*6;
+ c.beginPath();c.moveTo(x+4,y+t);c.lineTo(x+w-9,y+3);c.lineTo(x+w-2,y+12);c.lineTo(x+w-4,y+55);c.lineTo(x+w-13,y+62);c.lineTo(x+7,y+59);c.lineTo(x+2,y+47);c.closePath();c.fillStyle='rgb('+v+','+(v-13)+','+(v-32)+')';c.fill();
+ c.strokeStyle='#ffefd990';c.lineWidth=4;c.beginPath();c.moveTo(x+6,y+t+1);c.lineTo(x+w-10,y+5);c.stroke();
+ for(let j=0;j<175;j++){c.fillStyle=rnd()<.48?'#3b2a1c16':'#fff3df20';c.fillRect(x+rnd()*w,y+rnd()*64,rnd()*15,rnd()*8)}x+=w}
+});
+rock.wrapS=rock.wrapT=T.RepeatWrapping;
+function stone(geo,x,y,z,parent){let uv=geo.attributes.uv,pt=geo.attributes.position,n=geo.attributes.normal;for(let i=0;i<uv.count;i++)uv.setXY(i,(Math.abs(n.getX(i))>.7?pt.getZ(i):pt.getX(i))/5.4,(pt.getY(i)+y)/5.4);return part(geo,new T.MeshStandardMaterial({map:rock,bumpMap:rock,bumpScale:.14}),x,y,z,parent)}
+const trim=0xb9a78c,iron=0x332e28;
+stone(new T.BoxGeometry(5.5,21.5,5),0,10.75,0);
+box(5.68,.42,5.18,trim,0,.21,0);
+box(5.58,.12,5.08,0x806e59,0,20.44,0);
+box(5.86,.28,5.36,trim,0,21.45,0);
+box(6,.12,5.48,0x887863,0,21.65,0);
+for(let i=0;i<4;i++){
+ let side=new T.Group();tower.add(side);side.rotation.y=i*Math.PI/2;
+ let w=i%2?5:5.5,z=i%2?2.75:2.5;
+ for(let j=0;j<7;j++){
+ let x=w*(j-3)/7;
+ box(.17,.48,.21,trim,x,21.08,z+.065,side);
+ part(new T.CylinderGeometry(.16,.055,.25,8),trim,x,20.79,z+.07,side);
+ if(j<6)part(new T.TorusGeometry(w/14,.068,8,18,Math.PI),trim,x+w/14,20.92,z+.045,side)
+ }
+}
+for(let s of [-1,1]){
+ stone(new T.BoxGeometry(1.37,5.42,3.98),s*1.72,24.42,0);
+ for(let j=0;j<6;j++)box(.026,1.1,.026,iron,j*.36-.9,22.26,s*1.98)
+ box(2.12,.04,.05,iron,0,22.79,s*1.98)
+}
+let arch=new T.Shape();arch.moveTo(-1.04,25.25);arch.absarc(0,25.25,1.04,Math.PI,0,true);arch.lineTo(1.04,27.13);arch.lineTo(-1.04,27.13);arch.closePath();
+stone(new T.ExtrudeGeometry(arch,{depth:3.98,bevelEnabled:false}),0,0,-1.99);
+for(let j=0;j<13;j++)part(new T.RingGeometry(1.04,1.35,4,1,j*Math.PI/13,.232),j%2?trim:0xa08c70,0,25.25,2.002)
+box(2.3,.22,.33,iron,0,25.2,0);
+let bronze=new T.MeshStandardMaterial({color:0x493e2e,metalness:.48,roughness:.48,side:T.DoubleSide});
+part(new T.LatheGeometry([[.04,1.94],[.17,1.91],[.24,1.75],[.43,1.68],[.5,1.59],[.55,.91],[.68,.45],[.87,.17],[.91,.08],[.88,.02],[.78,.02],[.55,.39]].map(q=>new T.Vector2(...q)),48),bronze,0,23.21,0);
+for(let y of [23.38,23.45,24.72])part(new T.TorusGeometry(y>24?.51:.85,.022,6,40),bronze,0,y,0).rotation.x=Math.PI/2;
+box(.11,.88,.11,iron,0,23.06,0);part(new T.SphereGeometry(.145),iron,0,22.92,0);
+box(5.95,.19,5.05,0x503b2e,0,27.2,0);
+let roof=part(new T.ConeGeometry(4.35,.76,4),0x91492e,0,27.67,0);roof.rotation.y=Math.PI/4;roof.scale.z=1;roof.geometry.rotateY(Math.PI/4);roof.rotation.y=0;roof.scale.z=.85;
+box(.046,1.8,.046,iron,0,28.69,0);box(.85,.05,.05,iron,0,29.03,0);
+let dial=paint(768,(c,N)=>{
+c.translate(384,384);c.fillStyle='#f9f4df';c.fillRect(-384,-384,N,N);c.fillStyle=c.strokeStyle='#292826';c.textAlign='center';c.textBaseline='middle';c.font='bold 80px Georgia';
+for(let j=0;j<60;j++){c.fillRect(-3,-370,6,16);if(j%5===0)c.fillText('XII I II III IV V VI VII VIII IX X XI'.split(' ')[j/5],0,-299);c.rotate(Math.PI/30)}
+for(let [a,len] of [[4.19,279],[2.43,202]]){c.save();c.rotate(a);c.fillRect(-8,-len,16,len+70);c.beginPath();c.arc(0,-len*.67,19,0,7);c.fill();c.restore()}c.beginPath();c.arc(0,0,24,0,7);c.fill()
+});
+box(1.96,1.96,.14,0x514b43,.37,16.3,2.55);box(1.84,1.84,.12,0x948979,.37,16.3,2.62);
+part(new T.CircleGeometry(.82,80),new T.MeshBasicMaterial({map:dial}),.37,16.3,2.69);
+part(new T.TorusGeometry(.825,.036,10,70),iron,.37,16.3,2.7);
