@@ -1,6 +1,8 @@
 exec(open('build.py').read().split('save(A,')[0])
 import base64,gzip
 V=A[63:100].copy()
+hall=mask([point(*v) for i,d,t,P in W if i==438754590 for v in P])
+V[1:,hall]=0;V[0,hall]=4
 V[1:]=np.where((V[1:]==0)&(np.maximum.accumulate(V[:0:-1],axis=0)[::-1]>0),98,V[1:])
 h=len(V)-1-(V[::-1]>0).argmax(0)
 np.save('/tmp/h',h)
