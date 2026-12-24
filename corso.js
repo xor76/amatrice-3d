@@ -30,7 +30,7 @@ function lamp(x,z){
 const palette=[0xe9c999,0xefdbbd,0xd38760,0xe6b3a2,0xf5cd82,0xdfc9af,0xe0b68a];
 for(let [id,H,P,name] of frontages){
  const church=/San Giuseppe|Santa Maria|Agostino/.test(name),bar=id===438795093,cafe=id===438754556;
- const color=church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
+ const record=blocks[id],kind=record?.[2];const color=record?record[0]:church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
  let pts=P.slice(0,-1).map(([x,z])=>new T.Vector2(x,z));
  if(!T.ShapeUtils.isClockWise(pts))pts.reverse();
  const shape=new T.Shape(pts);
@@ -55,13 +55,32 @@ for(let [id,H,P,name] of frontages){
  if(church){
  if(e!==principal)continue;
  B(L/2,2,.09,2.7,4,.28,stoneTrim);B(L/2,1.87,.25,2.25,3.74,.12,wood);
+ if(kind==='whitechurch'||kind==='suffragio'){
+ for(let side of [-1,1]){
+ B(L/2+side*1.57,2,.22,.34,4.15,.42,stoneTrim);
+ if(kind==='suffragio')B(L/2+side*3.1,8.48,.21,1.24,2.76,.18,0x514b42)
+ }
+ let arch=part(new T.RingGeometry(1.35,1.72,24,1,0,Math.PI),stoneTrim,x+c*L/2-s*.23,4,z+s*L/2+c*.23,scene);arch.rotation.y=angle;
+ if(kind==='suffragio'){let med=part(new T.CircleGeometry(1,24),0xaa8060,x+c*L/2-s*.15,7.3,z+s*L/2+c*.15,scene);med.rotation.y=angle;med.scale.y=1.3}
+ continue
+ }
  for(let [r,d,m] of [[1.82,.1,stoneTrim],[1.5,.15,0x424044],[.33,.23,stoneTrim]]){
  let rosette=part(new T.CircleGeometry(r,36),m,x+c*L/2-s*d,H*.61,z+s*L/2+c*d,scene);rosette.rotation.y=angle}
  for(let k=0;k<8;k++){let arm=part(new T.BoxGeometry(.09,3,.1),stoneTrim,x+c*L/2-s*.2,H*.61,z+s*L/2+c*.2,scene);arm.rotation.set(0,angle,k*Math.PI/8,'YXZ')}
  continue
  }
- let front=near<12||e===principal, bays=Math.max(1,Math.round(L/(2.95+.29*(id%5)))),pitch=L/bays;
+ const known=record&&e===principal;let front=near<12||e===principal, bays=Math.max(1,Math.round(L/(2.95+.29*(id%5)))),pitch=L/bays;
  if(L<2.1)continue;
+ if(known){
+ bays=record[1].split('|').length;pitch=L/bays;
+ if(kind==='cafe'){bays=7;pitch=L/bays}
+ if(kind==='palace'||kind==='stonebase'||kind==='antiques'||kind==='weathered'){
+ let height=kind==='stonebase'?3.55:H-.18,width=kind==='antiques'?L/2:L;
+ let wall=new T.PlaneGeometry(width,height),uv=wall.attributes.uv;
+ for(let q=0;q<4;q++)uv.setXY(q,uv.getX(q)*width/5.4,uv.getY(q)*height/5.4);
+ part(wall,masonry,x+c*width/2-s*.094,height/2,z+s*width/2+c*.094,scene).rotation.y=angle
+ }
+ }
  let levels=Math.max(2,Math.round(H/3.55)),storey=H/levels;
  if(front){
  B(L/2,storey/2,.03,L,storey,.09,bar?0xcbbba7:0xbcae9c);
@@ -77,7 +96,7 @@ for(let [id,H,P,name] of frontages){
  let o=part(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),x+c*u-s*d,y,z+s*u+c*d,scene);
  o.rotation.y=angle
  }
- if(front&&L>10){
+ if(!record&&front&&L>10){
  let tint=[0xe8c69f,0xe3aa7b,0xf2dba9,0xc98d72,0xf1dfc7][style%5];
  if(!bar&&!cafe&&id!==438754545&&id!==438754589){
  if(style===4||style===7){
@@ -88,16 +107,25 @@ for(let [id,H,P,name] of frontages){
  }
  if(j>0&&j%(2+id%3)===0)B(u-pitch/2,H/2,.135,.105,H,.125,0x654b3f)
  }
+ let slot=c>0?j:bays-1-j,word=known&&record[1].split('|')[slot];
+ if(known)shop=!!word||(bar&&j<3)||(cafe&&j>=bays-2)||kind==='rieti'||kind==='etruria'||kind==='hardware'&&slot===2||kind==='antiques'&&slot===1;
  let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
  let top=Math.min(storey-.13,2.65+.14*(style%4));
  if(shop){
  B(u,top/2,.11,w+.26,top,.18,stoneTrim);
- panel(top/2-.06,.215,w,top-.12,shopTextures[bar?(j<3?1:3):cafe?5:(style+3*j)%6]);
+ let display=bar&&j<3?1:cafe?5:(style+3*j)%6;
+ if(known){
+  display=word==='PIZZERIA'||word==='ALIMENTARI'||word==='FRUTTERIA'?0:
+   word==='PROFUMERIA'||word==='FARMACIA'||word==='ANTIQUARIATO MOBILI'||word==='BAR'?1:
+   word==='Il Messaggero'||word==='GIONI'?4:word==='PESCHERIA'||word==='Sapori di Mare'||kind==='etruria'?5:3;
+  if(word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||bar&&j<3)display=1;
+ }
+ panel(top/2-.06,.215,w,top-.12,shopTextures[display]);
  B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
- let canopy=bar||cafe||style===1||style===6||style===9;
+ let canopy=known?(bar&&j<3||cafe||kind==='grocer'||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
  if(canopy){
- if(!bar&&!cafe&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
- let aw=bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
+ if(!known&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
+ let aw=kind==="antiques"?0x847f79:word==='FARMACIA'?0x137969:kind==='antiques'?0x88868b:known&&!bar&&!cafe?0xe5d6bd:bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
  let depth=bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
@@ -114,7 +142,7 @@ for(let [id,H,P,name] of frontages){
  for(let r=-3;r<=3;r++)B(u+r*.18,1.72,.27,.031,1.58,.04,metal);
  B(u,.89,.23,1.69,.13,.43,stoneTrim)
  }else{
- let arched=front&&pitch>2.6&&n%2===0;
+ let arched=front&&pitch>2.6&&(kind==="arch"||kind==="gateway"&&slot===1||n%2===0);
  let y=arched?top-w/2:top-.12;
  B(u,y/2,.115,w+.28,y,.17,stoneTrim);B(u,y/2,.205,w,y,.085,wood);
  if(arched){
@@ -127,6 +155,7 @@ for(let [id,H,P,name] of frontages){
  }
  B(u,.06,.36,w+.32,.1,.55,stoneTrim)
  }
+ if(known)historicBay(B,x,z,c,s,angle,u,slot,bays,pitch,id,record);
  junctionDetail(B,x,z,c,s,angle,u,j,bays,pitch,id,e===principal);
  for(let f=1;f<levels;f++){
  let y=(f+.44+.035*(style%3))*storey,balcony=front&&(f===1&&(bar||j===Math.floor(bays/2)&&style!==4)||style===3&&j%2===1),h=balcony?storey*.8:storey*(.43+.06*(style%4));
@@ -148,7 +177,7 @@ for(let [id,H,P,name] of frontages){
  if(n%2)for(let r=-4;r<=4;r++)B(u+r*.16,y-h/2+.28,.5,.028,.7,.035,metal);
  if(n%2)B(u,y-h/2+.63,.5,1.44,.05,.05,metal)
  }
- if(balcony){
+ if(balcony&&!(kind==="credit"&&f===1)){
  let Y=y-h/2-.05,W=bar?pitch:2.16;
  B(u,Y,.54,W,.16,1.08,stoneTrim);
  for(let k=0;k<12;k++)B(u+(k/11-.5)*W,Y+.55,1.04,.032,1,.04,metal);
@@ -215,7 +244,7 @@ for(let k=1;k<spine.length;k++){
  }
 }
 for(let x of [214,224])for(let i=-4;i<=4;i++)cuboid(x,.06,143.4+i*.7,2.3,.018,.34,0xede7d7);
-for(let x of [48,78,115,157,184,211,225,249,277,309,340,371,404,445,484]){
+for(let x of [48,78,115,157,180,211,225,249,277,309,340,371,404,445,484]){
  let k=spine.findIndex(p=>p[0]>=x),[u,v]=spine[k-1],[X,Z]=spine[k];
  lamp(x,v+(Z-v)*(x-u)/(X-u)+(x%2?3.63:-3.63))
 }

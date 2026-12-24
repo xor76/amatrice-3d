@@ -6,9 +6,9 @@ body{margin:0;overflow:hidden;font:14px system-ui;color:#fff;background:#233939}
 </style>
 <div id=msg>Opening Amatrice…</div>
 <header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small></div><canvas id=mini width=512 height=288 title="Click to fly here"></canvas></header>
-<div class=panel><button id=tour>Walk Corso</button><button id=home>Overview</button><select id=places aria-label="Go to street"><option disabled selected>Walk a street…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option><option>Corso · West</option><option>Corso · East</option><option>Corso · Via Roma</option><option>Caffè · Tabacchi</option><option>Via Roma · Farmacia</option><option>Bar · Corso</option><option>Torre · Memorial</option></select><button id=fly>Fly</button><button id=info>About</button></div>
+<div class=panel><button id=tour>Walk Corso</button><button id=home>Overview</button><select id=places aria-label="Go to street"><option disabled selected>Walk a street…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option><option>Corso · West</option><option>Corso · East</option><option>Corso · Via Roma</option><option>Caffè · Tabacchi</option><option>Via Roma · Farmacia</option><option>Bar · Corso</option><option>Torre · Memorial</option><option>Credito Cooperativo</option><option>Bar Tazza d’Oro</option><option>Alimentari · Frutteria</option><option>Tito Capriccioli</option><option>PESCHERIA</option><option>Cassa di Risparmio</option><option>Antiquariato</option><option>Bar La Lanterna</option></select><button id=fly>Fly</button><button id=info>About</button></div>
 <footer><span class=box>Drag to look · WASD or arrows to move · E up / Q down · R reset</span><a class=box href=https://www.openstreetmap.org/copyright target=_blank>© OpenStreetMap contributors</a></footer>
-<dialog id=about><h2>Amatrice before August 2016</h2>Explore a reconstruction in progress. The January 2016 OpenStreetMap extract confirms the street layout. The January 2017 extract supplies footprints, including damaged buildings shown here standing. Only 45 of 366 outlines have recorded heights. Other heights, façades, roofs and distant hills are illustrative. Terrain is flat. Palazzo Comunale follows OSM ways 438754590 and 438805064. The arcade, colours, windows and flags are interpretive. See <a href="https://commons.wikimedia.org/wiki/File:Amatrice.JPG">Corso photograph</a>. September 2008 and December 2011 Google Street View at 95 Corso Umberto I informed the central arcade, doors, awnings, lamps and crossings. At Via Roma, BAR, WINE, TABACCHI and FARMACIA reflect visible wording. Shop positions and sign designs are approximate. Other façades, trades, roof shapes and street furniture positions are illustrative. No panorama pixels are included.<p>Walk Corso follows the full route. Drag to stop and look around. Click the little map to fly to a location. Choose a street to return to walking height. Hold Shift to speed up.</p><p>Map data © OpenStreetMap contributors, ODbL via <a href="https://download.geofabrik.de/europe/italy/centro.html">Geofabrik</a>. Rendered with Three.js.</p><button onclick="about.close()">Return to town</button></dialog>
+<dialog id=about><h2>Amatrice before August 2016</h2>Explore a reconstruction in progress. The January 2016 OpenStreetMap extract confirms the street layout. The January 2017 extract supplies footprints, including damaged buildings shown here standing. Only 45 of 366 outlines have recorded heights. Other heights, façades, roofs and distant hills are illustrative. Terrain is flat. Palazzo Comunale follows OSM ways 438754590 and 438805064. The arcade, colours, windows and flags are interpretive. See <a href="https://commons.wikimedia.org/wiki/File:Amatrice.JPG">Corso photograph</a>. September 2008 and December 2011 Google Street View at 95 Corso Umberto I informed the central arcade, doors, awnings, lamps and crossings. At Via Roma, BAR, WINE, TABACCHI and FARMACIA reflect visible wording. Shop positions and sign designs are approximate. December 2011 Street View also informed the route from the theatre to Sant’Agostino. Lettering is redrawn. Shop boundaries, colours and window displays are estimates. Unreadable signs are omitted. No panorama pixels are included.<p>Walk Corso follows the full route. Drag to stop and look around. Click the little map to fly to a location. Choose a street to return to walking height. Hold Shift to speed up.</p><p>Map data © OpenStreetMap contributors, ODbL via <a href="https://download.geofabrik.de/europe/italy/centro.html">Geofabrik</a>. Rendered with Three.js.</p><button onclick="about.close()">Return to town</button></dialog>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -373,6 +373,95 @@ function civicDetails(){
  }
 }
 civicDetails();
+// West to east within each footprint. Blank bays are intentionally unlettered.
+// Entries specify plaster, bay sequence, and optional façade type.
+const blocks={
+438772705:[0xe48473,'|||||','theatre'],
+438772568:[0xe6d6ba,'|'],438772570:[0xe0d5c2,'|RISTORANTE · ALBERGO|'],
+438939964:[0xf2e5d6,'||','arch'],438770464:[0xe6d7bd,'|'],
+438770465:[0xe2c499,'||'],438939966:[0xe4ddca,'||RISTORANTE|','stonebase'],
+438746929:[0xeee6d4,'','whitechurch'],438939972:[0xe1d2b9,'|'],
+438939973:[0xf3e7d5,'|','arch'],438746934:[0xde9068,'|||||','arch'],
+438939974:[0xe4c3b4,'||||','credit'],438939975:[0xece3d6,'||||||'],
+438769217:[0xe1b087,'BAR|'],438746930:[0xe6cf9e,'||'],
+438769219:[0xe6cdab,'PRO LOCO'],438939982:[0xe7dacc,'||Maria Sport|'],
+438746924:[0xe9cf9e,'','suffragio'],438939981:[0xdedbc9,"BAR TAZZA D’ORO||",'sisal'],
+438769220:[0xe1c59c,''],438754544:[0xd4c4ae,'|','etruria'],
+438754558:[0xe4aa97,'|||BAR|','weathered'],438754542:[0xe1cfab,'|Il Messaggero|PROFUMERIA','news'],
+438754560:[0xc89181,'|'],438754543:[0xd5a45d,'|TITO CAPRICCIOLI||PIZZERIA|BAR','hardware'],
+438754555:[0xcabda6,'||ALIMENTARI|FRUTTERIA|','grocer'],
+438754556:[0xe0a065,'||||||','cafe'],438754545:[0xc4784e,'vodafone||||||||','gateway'],
+438795093:[0xe4aca2,'|||PESCHERIA|||BAR TABACCHI|FARMACIA','wine'],
+438982514:[0xe6d7b6,'|'],438754589:[0xb86044,'||','rieti'],
+438795094:[0xe5b197,'||'],438754588:[0xe6c79c,'||'],
+438795095:[0xbca78f,'ANTIQUARIATO MOBILI|||ALIMENTARI|ALIMENTARI|','antiques'],
+438754587:[0xece8d9,'||'],438795096:[0xe4b377,'||'],
+438795098:[0xe4ba74,'|'],438754597:[0xd8b28a,'GIONI|||','souvenir'],
+438795099:[0xe7e2d7,'|'],438759290:[0xf0dda0,'||||'],
+438795101:[0xe7a181,'|||'],438795102:[0xe9c9b9,'||'],
+438759297:[0xb2a58f,'|||||','palace'],438795103:[0xe5c7ac,'|'],
+438795104:[0xeacaae,'||'],438759304:[0xf2e6d6,'Sapori di Mare||||','sea'],
+439798316:[0xdfd3c3,''],438794059:[0xe1ccae,''],
+438794058:[0xead6b8,'|'],438759306:[0xe18c52,'BAR LA LANTERNA||'],
+439798310:[0xe3c7ac,'Trattoria||','arch'],438756503:[0xeddabd,'||||','arch'],
+438756504:[0xe8c69e,'|'],438743996:[0xb5a28a,'','agostino']
+};
+function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
+ const [tone,names,kind]=record,label=names.split('|')[j];
+ function plaque(text,y,width,h,bg,fg,depth=.34,offset=0){
+  let map=lettering(text,bg,fg,width/h);
+  let face=part(new T.PlaneGeometry(width,h),new T.MeshBasicMaterial({map}),x+c*(u+offset)-s*depth,y,z+s*(u+offset)+c*depth,scene);
+  face.rotation.y=angle
+ }
+ const w=Math.min(2.82,pitch-.22);
+ if(label){
+ let [paper,ink]=({
+ 'vodafone':['#bf1630','#fff'],'PESCHERIA':['#206b90','#fff'],'ALIMENTARI':['#213465','#faf5db'],
+ 'Il Messaggero':['#202149','#fff'],'FARMACIA':['#00755a','#f7e498'],'Maria Sport':['#694632','#fff'],
+ 'PRO LOCO':['#ebe4c2','#315670'],'ANTIQUARIATO MOBILI':['#965839','#f2d4a0'],
+ 'GIONI':['#faf4e5','#303c62'],'Sapori di Mare':['#fff7e6','#273952'],
+ 'Trattoria':['#36363b','#f2deb4'],'BAR TABACCHI':['#f5e1b5','#356047']
+ })[label]||['#efe3c9','#453832'];
+ if(kind==='grocer'){paper='#fff6dd';ink=j===2?'#a23229':'#315d42'}
+ if(label!=="TITO CAPRICCIOLI")plaque(label,3.22,w,.41,paper,ink);
+ if(kind==='grocer'){
+  let depth=1.04+.14*((id*7+Math.floor(j/(2+id%3))*5)%11%3);
+  plaque(label,2.81-depth*.19,w,.225,paper,ink,depth+.2)
+ }
+ if(label==='GIONI')plaque('SOUVENIR',2.52,w,.3,paper,ink);
+ if(label==='Sapori di Mare')plaque('Sapori di Mare',3.65,w,.62,'#aa463b','#fff5d5');
+ if(label==='RISTORANTE · ALBERGO')plaque('ALBERGO',3.62,w,.51,'#fff7e9','#512e2c');
+ }
+ if(kind==='hardware'&&j===1){
+ for(let q=0;q<15;q++)B(u,.14+q*.17,.32,pitch-.21,.155,.05,0x948e80);
+ plaque('TITO   CAPRICCIOLI',3.19,pitch*1.52,.62,'#c7b89e','#514536');
+ plaque('MOBILI   FERRAMENTA',3.19,pitch*.92,.55,'#c7b89e','#514536',.34,-pitch*1.22)
+ }
+ if(kind==='news'&&j===1)plaque('IL TEMPO',3.54,1.53,.39,'#9b1d21','#fff');
+ if(kind==='credit'&&j===2){
+ plaque('BANCA DI CREDITO COOPERATIVO',4.54,10,.53,'#d7b49f','#343236');
+ plaque('AMATRICE',3.97,6,.42,'#d7b49f','#343236')
+ }
+ if(kind==='etruria'){
+ B(u,3.78,.41,pitch,.85,.85,0xb5ad9e);
+ for(let side of [-1,1])B(u+side*pitch*.29,3.18,.38,.42,1.14,.55,0xb4a897,.35);
+ if(!j)plaque('BancaEtruria',3.78,5,.64,'#c1baad','#24395c',.86,pitch*.5)
+ }
+ if(kind==='rieti'){
+ B(u,1.61,.34,pitch-.51,3.1,.19,0x232425);
+ B(u,1.54,.46,pitch-.89,2.77,.06,0x536065);
+ B(u,4.35,.61,pitch,.24,1.29,0xafa391);
+ for(let r=0;r<17;r++)B(u+(r-8)*pitch/17,4.94,1.2,.03,1,.04,metal);
+ B(u,5.46,1.2,pitch,.055,.05,metal);
+ if(j===1)plaque('CASSA DI RISPARMIO DI RIETI',3.57,10.5,.57,'#ac9882','#241e18')
+ }
+ if(kind==='sisal'&&!j)plaque('Sisal',3.96,1.24,.49,'#1b3450','#fff');
+ if(kind==='antiques'&&j===3)B(u,5,.04,pitch,8,.1,0xda8466);
+ if(kind==='antiques'&&j>=4)B(u,5,.04,pitch,8,.1,0xe7daba);
+ if(label==='FARMACIA'){
+ B(u+1,3.96,.45,.82,.22,.21,0x14794a);B(u+1,3.96,.45,.22,.82,.21,0x14794a)
+ }
+}
 // Plan coordinates in metres, with positive z toward Piazza Orsini.
 const frontages=[[438743996, 15, [[431.74, 126.99], [432.72, 127.69], [430.33, 130.96], [431.92, 132.02], [420.74, 147.65], [408.94, 139.44], [422.43, 120.16], [427.49, 112.93], [440.07, 120.56], [438.4, 123.16], [435.79, 121.32], [431.74, 126.99]], "Chiesa di Sant'Agostino"], [438745004, 11, [[481.26, 179.07], [495.77, 170.06], [499.56, 171.13], [498.56, 174.52], [503.17, 181.37], [487.81, 189.99], [481.26, 179.07]], ""], [438746924, 14, [[133.4, 148.18], [143.77, 148.38], [143.69, 152.11], [143.46, 163.38], [143.43, 164.47], [133.06, 164.27], [133.09, 163.07], [133.4, 148.18]], "Santa Maria del Suffragio"], [438746929, 14, [[70.68, 149.54], [82.92, 149.4], [83.16, 176.13], [70.93, 176.27], [70.68, 149.54]], "San Giuseppe"], [438746930, 8, [[121.23, 148.53], [129.79, 148.56], [129.7, 163.42], [121.14, 163.38], [121.23, 148.53]], ""], [438746934, 11, [[87.95, 148.73], [111.76, 148.24], [111.53, 154.04], [103.4, 154.2], [103.34, 161.28], [95.86, 161.32], [95.72, 162.62], [88.22, 162.9], [87.95, 148.73]], ""], [438754542, 7, [[162.03, 147.37], [170.93, 147.06], [171.71, 158.77], [171.95, 162.56], [168.63, 162.77], [164.13, 163.05], [162.03, 147.37]], ""], [438754543, 12, [[170.93, 147.06], [188.55, 147.12], [188.54, 157.26], [188.54, 158.62], [179.48, 158.7], [171.71, 158.77], [170.93, 147.06]], ""], [438754544, 7, [[162.03, 147.37], [153.07, 147.5], [156.7, 174.8], [166.52, 174.8], [166.38, 169.74], [165.04, 169.67], [164.89, 168.56], [164.13, 163.05], [162.03, 147.37]], ""], [438754545, 12, [[188.55, 147.12], [214.52, 147.07], [220.22, 174.65], [195.66, 174.88], [195.59, 168.79], [207.55, 168.82], [206.81, 162.2], [195.6, 161.92], [194.98, 161.91], [194.86, 157.57], [188.54, 157.26], [188.55, 147.12]], ""], [438754555, 9, [[175.8, 123.27], [185.47, 122.8], [189.31, 122.62], [189.49, 126.4], [190.07, 137.36], [176.53, 136.92], [175.83, 123.63], [175.8, 123.27]], ""], [438754556, 9, [[190.07, 137.36], [211.27, 137.61], [207.71, 117.29], [196.85, 117.93], [197.31, 125.95], [189.49, 126.4], [190.07, 137.36]], ""], [438754558, 7, [[151.59, 127.66], [159.54, 127.45], [165.07, 127.29], [164.91, 124.02], [171.38, 123.79], [171.8, 136.31], [151.87, 136.95], [151.59, 127.66]], ""], [438754560, 7, [[171.38, 123.79], [175.83, 123.63], [176.53, 136.92], [171.83, 137.35], [171.8, 136.31], [171.38, 123.79]], ""], [438754587, 10, [[274.6, 149.48], [283.66, 149.6], [285.3, 162.83], [275.29, 162.92], [274.6, 149.48]], ""], [438754588, 9, [[261.24, 148.98], [274.6, 149.48], [275.29, 162.92], [263.1, 162.66], [261.24, 148.98]], ""], [438754589, 15, [[261.24, 148.98], [261.12, 148.2], [247.88, 148.1], [250.55, 158.87], [251.25, 161.9], [263.1, 162.66], [261.24, 148.98]], "palazzo rosso"], [438754597, 12, [[292.3, 149.89], [306.71, 150.34], [308.25, 164.38], [302.24, 164.28], [302.09, 163.19], [293.94, 163.49], [292.3, 149.89]], ""], [438756503, 10, [[381.9, 133.04], [378.97, 138.29], [374.97, 145.46], [392.92, 148.31], [395.49, 143.82], [389.83, 139.33], [384.4, 135.03], [381.9, 133.04]], ""], [438756504, 9, [[395.19, 131.73], [389.83, 139.33], [395.49, 143.82], [397.19, 145.36], [402.06, 138.13], [395.19, 131.73]], ""], [438759290, 11, [[306.71, 150.34], [322.73, 150.75], [324.46, 162.16], [321.12, 162.61], [308.25, 164.38], [306.71, 150.34]], ""], [438759297, 9, [[322.73, 150.75], [345.63, 150.77], [345.09, 158.71], [343.16, 158.65], [333.29, 158.44], [333.55, 162.66], [331.89, 162.62], [324.74, 162.62], [324.46, 162.16], [322.73, 150.75]], ""], [438759304, 6, [[345.63, 150.77], [365.24, 152.9], [362.43, 161.42], [357.68, 175.82], [347.65, 175.54], [348.19, 168.99], [344.44, 168.46], [344.2, 163.6], [343.07, 163.63], [343.16, 158.65], [345.09, 158.71], [345.63, 150.77]], ""], [438759306, 9, [[365.24, 152.9], [375.73, 153.78], [371.4, 164.22], [362.43, 161.42], [365.24, 152.9]], ""], [438769217, 11, [[112.56, 148.61], [112.6, 154.24], [116.81, 154.22], [116.85, 163.42], [121.14, 163.38], [121.23, 148.53], [112.56, 148.61]], ""], [438769219, 10, [[129.79, 148.56], [133.4, 148.18], [133.09, 163.07], [129.7, 163.42], [129.79, 148.56]], ""], [438769220, 8, [[143.69, 152.11], [146.83, 151.99], [147.03, 157.05], [149.22, 156.95], [149.94, 163.46], [143.46, 163.38], [143.69, 152.11]], ""], [438770464, 11, [[53.42, 150.25], [61.41, 150.09], [62.19, 163.81], [53.72, 163.95], [53.42, 150.25]], ""], [438770465, 12, [[61.41, 150.09], [69.34, 150.01], [69.63, 163.67], [62.19, 163.81], [61.41, 150.09]], ""], [438772568, 11, [[44.01, 164.05], [43.96, 160.9], [43.93, 158.91], [43.78, 150.37], [37.67, 150.49], [37.91, 164.17], [44.01, 164.05]], ""], [438772570, 12, [[43.93, 158.91], [48.63, 159.07], [48.68, 161.01], [48.76, 165.21], [53.95, 165.31], [53.72, 163.95], [53.42, 150.25], [43.78, 150.37], [43.93, 158.91]], ""], [438772705, 11, [[16.29, 150.43], [34.28, 150.9], [33.7, 171.49], [29.81, 171.39], [29.69, 176.04], [13.01, 175.6], [13.23, 167.66], [15.8, 167.73], [16.29, 150.43]], "Cinema Teatro Comunale Giuseppe Garibaldi"], [438794058, 8, [[367.69, 135.31], [365.0, 143.82], [358.91, 142.83], [362.52, 131.78], [364.19, 126.68], [370.05, 128.1], [367.69, 135.31]], ""], [438794059, 8, [[362.52, 131.78], [358.91, 142.83], [354.52, 142.26], [356.57, 135.76], [358.27, 130.41], [362.52, 131.78]], ""], [438795093, 15, [[224.27, 124.83], [226.37, 137.67], [256.37, 138.43], [256.19, 125.13], [224.27, 124.83]], ""], [438795094, 9, [[256.37, 138.43], [268.56, 138.24], [268.38, 124.94], [265.54, 124.99], [256.19, 125.13], [256.37, 138.43]], ""], [438795095, 9, [[268.56, 138.24], [285.77, 138.25], [285.14, 129.56], [284.75, 124.26], [280.39, 124.18], [277.94, 124.33], [268.38, 124.94], [268.56, 138.24]], ""], [438795096, 9, [[285.77, 138.25], [294.57, 138.24], [294.86, 130.06], [295.01, 125.98], [286.79, 126.41], [286.93, 129.57], [285.14, 129.56], [285.77, 138.25]], ""], [438795098, 7, [[301.94, 130.05], [301.73, 138.47], [294.57, 138.24], [294.86, 130.06], [301.94, 130.05]], ""], [438795099, 9, [[301.73, 138.47], [308.45, 138.69], [308.55, 130.66], [305.16, 130.34], [301.94, 130.05], [301.73, 138.47]], ""], [438795101, 9, [[308.45, 138.69], [321.37, 139.32], [322.72, 126.45], [308.65, 126.28], [308.55, 130.66], [308.45, 138.69]], ""], [438795102, 8, [[321.37, 139.32], [331.98, 140.27], [333.43, 125.05], [328.26, 124.6], [328.2, 126.09], [322.67, 125.6], [322.72, 126.45], [321.37, 139.32]], ""], [438795103, 9, [[331.98, 140.27], [338.75, 140.4], [341.41, 126.26], [336.59, 125.22], [333.43, 125.05], [331.98, 140.27]], ""], [438795104, 8, [[338.75, 140.4], [350.61, 141.77], [352.22, 134.5], [353.47, 128.87], [349.24, 127.95], [345.96, 127.24], [341.41, 126.26], [338.75, 140.4]], ""], [438939964, 10, [[44.14, 130.85], [44.97, 141.74], [57.53, 142.27], [56.2, 130.01], [51.57, 130.33], [44.14, 130.85]], ""], [438939966, 10, [[59.93, 130.49], [61.68, 141.19], [75.53, 140.96], [73.74, 129.01], [66.37, 129.84], [59.93, 130.49]], ""], [438939972, 11, [[74.29, 126.25], [73.74, 129.01], [75.53, 140.96], [81.38, 140.25], [81.1, 126.18], [74.29, 126.25]], ""], [438939973, 8, [[81.1, 126.18], [86.32, 125.7], [86.8, 130.81], [87.67, 139.95], [81.38, 140.25], [81.1, 126.18]], ""], [438939974, 12, [[86.8, 130.81], [99.86, 129.71], [100.83, 128.08], [100.96, 118.33], [107.6, 118.95], [107.43, 124.39], [106.98, 138.73], [87.67, 139.95], [86.8, 130.81]], ""], [438939975, 8, [[107.43, 124.39], [112.27, 124.34], [112.18, 119.75], [112.07, 113.64], [119.49, 113.35], [119.95, 124.37], [125.98, 124.16], [126.13, 129.84], [126.35, 138.05], [106.98, 138.73], [107.43, 124.39]], ""], [438939981, 11, [[147.31, 123.77], [147.85, 136.61], [139.16, 136.94], [137.99, 124.34], [147.31, 123.77]], ""], [438939982, 12, [[137.99, 124.34], [133.38, 124.17], [130.92, 124.16], [131.87, 129.39], [126.13, 129.84], [126.35, 138.05], [139.16, 136.94], [137.99, 124.34]], ""], [438982514, 7, [[247.88, 148.1], [238.4, 148.46], [240.54, 156.68], [245.52, 156.46], [246.04, 159.29], [250.49, 158.78], [247.88, 148.1]], ""], [439798310, 7, [[367.69, 135.31], [378.97, 138.29], [374.97, 145.46], [365.0, 143.82], [367.69, 135.31]], ""], [439798316, 7, [[352.22, 134.5], [356.57, 135.76], [354.52, 142.26], [350.61, 141.77], [352.22, 134.5]], ""], [438746922, 8, [[22.23, 81.05], [45.41, 80.08], [45.82, 90.53], [24.17, 96.31], [22.23, 81.05]], ""], [438763521, 10, [[6.33, 132.23], [6.43, 143.9], [15.63, 144.01], [15.78, 132.07], [6.33, 132.23]], ""], [438763523, 6, [[9.52, 120.57], [9.31, 126.16], [14.13, 126.12], [14.61, 120.78], [9.52, 120.57]], ""], [438765977, 6, [[30.65, 98.1], [25.72, 99.89], [26.98, 104.42], [33.45, 104.19], [30.65, 98.1]], ""]], spine=[[10, 79], [19, 100], [18, 122], [24, 137], [37, 145], [53.95, 145.95], [60.59, 145.7], [149.61, 142.33], [155.38, 142.29], [214.75, 143.42], [216.34, 143.43], [225.23, 143.44], [268.46, 143.91], [311.67, 144.81], [341.65, 145.67], [351.62, 146.42], [380.51, 150.86], [404.51, 154.14], [410.5, 154.87], [420.9, 156.21], [423.34, 156.5], [450.72, 159.79], [487.12, 164.16], [516.07, 170.14], [528.23, 172.64]];
 const batches=[],unit=new T.Object3D();
@@ -405,7 +494,7 @@ function lamp(x,z){
 const palette=[0xe9c999,0xefdbbd,0xd38760,0xe6b3a2,0xf5cd82,0xdfc9af,0xe0b68a];
 for(let [id,H,P,name] of frontages){
  const church=/San Giuseppe|Santa Maria|Agostino/.test(name),bar=id===438795093,cafe=id===438754556;
- const color=church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
+ const record=blocks[id],kind=record?.[2];const color=record?record[0]:church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
  let pts=P.slice(0,-1).map(([x,z])=>new T.Vector2(x,z));
  if(!T.ShapeUtils.isClockWise(pts))pts.reverse();
  const shape=new T.Shape(pts);
@@ -430,13 +519,32 @@ for(let [id,H,P,name] of frontages){
  if(church){
  if(e!==principal)continue;
  B(L/2,2,.09,2.7,4,.28,stoneTrim);B(L/2,1.87,.25,2.25,3.74,.12,wood);
+ if(kind==='whitechurch'||kind==='suffragio'){
+ for(let side of [-1,1]){
+ B(L/2+side*1.57,2,.22,.34,4.15,.42,stoneTrim);
+ if(kind==='suffragio')B(L/2+side*3.1,8.48,.21,1.24,2.76,.18,0x514b42)
+ }
+ let arch=part(new T.RingGeometry(1.35,1.72,24,1,0,Math.PI),stoneTrim,x+c*L/2-s*.23,4,z+s*L/2+c*.23,scene);arch.rotation.y=angle;
+ if(kind==='suffragio'){let med=part(new T.CircleGeometry(1,24),0xaa8060,x+c*L/2-s*.15,7.3,z+s*L/2+c*.15,scene);med.rotation.y=angle;med.scale.y=1.3}
+ continue
+ }
  for(let [r,d,m] of [[1.82,.1,stoneTrim],[1.5,.15,0x424044],[.33,.23,stoneTrim]]){
  let rosette=part(new T.CircleGeometry(r,36),m,x+c*L/2-s*d,H*.61,z+s*L/2+c*d,scene);rosette.rotation.y=angle}
  for(let k=0;k<8;k++){let arm=part(new T.BoxGeometry(.09,3,.1),stoneTrim,x+c*L/2-s*.2,H*.61,z+s*L/2+c*.2,scene);arm.rotation.set(0,angle,k*Math.PI/8,'YXZ')}
  continue
  }
- let front=near<12||e===principal, bays=Math.max(1,Math.round(L/(2.95+.29*(id%5)))),pitch=L/bays;
+ const known=record&&e===principal;let front=near<12||e===principal, bays=Math.max(1,Math.round(L/(2.95+.29*(id%5)))),pitch=L/bays;
  if(L<2.1)continue;
+ if(known){
+ bays=record[1].split('|').length;pitch=L/bays;
+ if(kind==='cafe'){bays=7;pitch=L/bays}
+ if(kind==='palace'||kind==='stonebase'||kind==='antiques'||kind==='weathered'){
+ let height=kind==='stonebase'?3.55:H-.18,width=kind==='antiques'?L/2:L;
+ let wall=new T.PlaneGeometry(width,height),uv=wall.attributes.uv;
+ for(let q=0;q<4;q++)uv.setXY(q,uv.getX(q)*width/5.4,uv.getY(q)*height/5.4);
+ part(wall,masonry,x+c*width/2-s*.094,height/2,z+s*width/2+c*.094,scene).rotation.y=angle
+ }
+ }
  let levels=Math.max(2,Math.round(H/3.55)),storey=H/levels;
  if(front){
  B(L/2,storey/2,.03,L,storey,.09,bar?0xcbbba7:0xbcae9c);
@@ -452,7 +560,7 @@ for(let [id,H,P,name] of frontages){
  let o=part(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),x+c*u-s*d,y,z+s*u+c*d,scene);
  o.rotation.y=angle
  }
- if(front&&L>10){
+ if(!record&&front&&L>10){
  let tint=[0xe8c69f,0xe3aa7b,0xf2dba9,0xc98d72,0xf1dfc7][style%5];
  if(!bar&&!cafe&&id!==438754545&&id!==438754589){
  if(style===4||style===7){
@@ -463,16 +571,25 @@ for(let [id,H,P,name] of frontages){
  }
  if(j>0&&j%(2+id%3)===0)B(u-pitch/2,H/2,.135,.105,H,.125,0x654b3f)
  }
+ let slot=c>0?j:bays-1-j,word=known&&record[1].split('|')[slot];
+ if(known)shop=!!word||(bar&&j<3)||(cafe&&j>=bays-2)||kind==='rieti'||kind==='etruria'||kind==='hardware'&&slot===2||kind==='antiques'&&slot===1;
  let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
  let top=Math.min(storey-.13,2.65+.14*(style%4));
  if(shop){
  B(u,top/2,.11,w+.26,top,.18,stoneTrim);
- panel(top/2-.06,.215,w,top-.12,shopTextures[bar?(j<3?1:3):cafe?5:(style+3*j)%6]);
+ let display=bar&&j<3?1:cafe?5:(style+3*j)%6;
+ if(known){
+  display=word==='PIZZERIA'||word==='ALIMENTARI'||word==='FRUTTERIA'?0:
+   word==='PROFUMERIA'||word==='FARMACIA'||word==='ANTIQUARIATO MOBILI'||word==='BAR'?1:
+   word==='Il Messaggero'||word==='GIONI'?4:word==='PESCHERIA'||word==='Sapori di Mare'||kind==='etruria'?5:3;
+  if(word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||bar&&j<3)display=1;
+ }
+ panel(top/2-.06,.215,w,top-.12,shopTextures[display]);
  B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
- let canopy=bar||cafe||style===1||style===6||style===9;
+ let canopy=known?(bar&&j<3||cafe||kind==='grocer'||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
  if(canopy){
- if(!bar&&!cafe&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
- let aw=bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
+ if(!known&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
+ let aw=kind==="antiques"?0x847f79:word==='FARMACIA'?0x137969:kind==='antiques'?0x88868b:known&&!bar&&!cafe?0xe5d6bd:bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
  let depth=bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
@@ -489,7 +606,7 @@ for(let [id,H,P,name] of frontages){
  for(let r=-3;r<=3;r++)B(u+r*.18,1.72,.27,.031,1.58,.04,metal);
  B(u,.89,.23,1.69,.13,.43,stoneTrim)
  }else{
- let arched=front&&pitch>2.6&&n%2===0;
+ let arched=front&&pitch>2.6&&(kind==="arch"||kind==="gateway"&&slot===1||n%2===0);
  let y=arched?top-w/2:top-.12;
  B(u,y/2,.115,w+.28,y,.17,stoneTrim);B(u,y/2,.205,w,y,.085,wood);
  if(arched){
@@ -502,6 +619,7 @@ for(let [id,H,P,name] of frontages){
  }
  B(u,.06,.36,w+.32,.1,.55,stoneTrim)
  }
+ if(known)historicBay(B,x,z,c,s,angle,u,slot,bays,pitch,id,record);
  junctionDetail(B,x,z,c,s,angle,u,j,bays,pitch,id,e===principal);
  for(let f=1;f<levels;f++){
  let y=(f+.44+.035*(style%3))*storey,balcony=front&&(f===1&&(bar||j===Math.floor(bays/2)&&style!==4)||style===3&&j%2===1),h=balcony?storey*.8:storey*(.43+.06*(style%4));
@@ -523,7 +641,7 @@ for(let [id,H,P,name] of frontages){
  if(n%2)for(let r=-4;r<=4;r++)B(u+r*.16,y-h/2+.28,.5,.028,.7,.035,metal);
  if(n%2)B(u,y-h/2+.63,.5,1.44,.05,.05,metal)
  }
- if(balcony){
+ if(balcony&&!(kind==="credit"&&f===1)){
  let Y=y-h/2-.05,W=bar?pitch:2.16;
  B(u,Y,.54,W,.16,1.08,stoneTrim);
  for(let k=0;k<12;k++)B(u+(k/11-.5)*W,Y+.55,1.04,.032,1,.04,metal);
@@ -590,7 +708,7 @@ for(let k=1;k<spine.length;k++){
  }
 }
 for(let x of [214,224])for(let i=-4;i<=4;i++)cuboid(x,.06,143.4+i*.7,2.3,.018,.34,0xede7d7);
-for(let x of [48,78,115,157,184,211,225,249,277,309,340,371,404,445,484]){
+for(let x of [48,78,115,157,180,211,225,249,277,309,340,371,404,445,484]){
  let k=spine.findIndex(p=>p[0]>=x),[u,v]=spine[k-1],[X,Z]=spine[k];
  lamp(x,v+(Z-v)*(x-u)/(X-u)+(x%2?3.63:-3.63))
 }
@@ -602,7 +720,7 @@ let p=cam.position,yaw,pitch,flying,dirty=true,keys={},drag=null;
 function mode(v){flying=v;fly.textContent=v?'Land':'Fly';dirty=true}
 function reset(){p.set(174,1.75,143);yaw=1.57;pitch=.14;places.selectedIndex=1;mode(false)}
 reset();home.onclick=()=>{p.set(147,62,222);yaw=.74;pitch=-.49;places.selectedIndex=0;mode(true)};info.onclick=()=>about.showModal();
-places.onchange=()=>{let [x,z,t]=[[174,143,1.57],[197,143,1.18],[106,178,1.57],[100,205,1.57],[181,228,1.57],[100,109,1.57],[217,143,3.0],[221.6,139,2.954],[49,145,1.55],[395,153,-1.43],[221,143,1.58],[205,144,.29],[220,153,-1.69],[229,145,.23],[219,144,0]][places.selectedIndex-1];p.set(x+.5,1.75,z+.5);yaw=t;pitch=places.selectedIndex>=12?.135:places.selectedIndex===8?.23:places.selectedIndex===2?.48:.23;mode(false)};
+places.onchange=()=>{let [x,z,t]=[[174,143,1.57],[197,143,1.18],[106,178,1.57],[100,205,1.57],[181,228,1.57],[100,109,1.57],[217,143,3.0],[221.6,139,2.954],[49,145,1.55],[395,153,-1.43],[221,143,1.58],[205,144,.29],[220,153,-1.69],[229,145,.23],[219,144,0],[97,146,0],[141,145,0],[184,145,0],[177,140,3.14],[239,145,0],[253,140,3.14],[272,146,0],[366,147,2.95]][places.selectedIndex-1];p.set(x+.5,1.75,z+.5);yaw=t;pitch=places.selectedIndex>=12?.135:places.selectedIndex===8?.23:places.selectedIndex===2?.48:.23;mode(false)};
 function height(x,z){let h=hallHeight(x,z);if(h!==null)return h;return a[Math.floor(z)*512+Math.floor(x)]||0}
 fly.onclick=()=>{if(!flying){p.y=36;pitch=-.54;mode(true)}else{for(let i=0;i<60&&height(p.x,p.z);i++)p.z+=p.z>240?-1:1;if(!height(p.x,p.z)){p.y=1.75;pitch=0;mode(false)}}};
 mini.onclick=e=>{p.set(e.offsetX*512/mini.clientWidth,48,e.offsetY*288/mini.clientHeight);pitch=-1.38;mode(true)};
