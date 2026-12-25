@@ -33,3 +33,9 @@ The [26 February 2012 photograph](https://commons.wikimedia.org/wiki/File:Chiesa
 ![Sant’Agostino](Sant-Agostino.jpg)
 
 OSM ways 438743996 and 438790785 locate the nave and bell tower. The [façade photograph](https://commons.wikimedia.org/wiki/File:Chiesa_sant_agostino_(amatrice).JPG) and [portal detail](https://commons.wikimedia.org/wiki/File:Sant_agostino_amatrice_portale.jpg) informed the exterior, benches and crossing. The [architectural description](https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Agostino_(Amatrice)) gives 34 metres for the tower, compared with 30 in OSM. This reconstruction uses 34 metres to approximate the photographed silhouette. Tracery, carvings, dimensions, bell, roof and side windows are interpretive. The last strand of seasonal lights ends before the church to leave the view clear. Rebuild with python pack.py and python refine.py.
+
+## Piazza Cacciatori del Tevere and San Giovanni
+
+![Piazza Cacciatori del Tevere](Piazza-Cacciatori.jpg)
+
+OpenStreetMap ways 299122307, 438794976 and 438807401 identify the square, church footprint and entrance steps. [Node 4364709470](https://www.openstreetmap.org/node/4364709470) marks drinking water at 42.6293362 N, 13.2892120 E. The reconstruction combines that location with a recollection of a fountain in the square. The octagonal basin, four spouts, church elevation, lighting, paving and nearby façades are illustrative. No period photograph of these details was verified for this pass.
