@@ -1,5 +1,13 @@
 exec(open('build.py').read().split('save(A,')[0])
 import base64,gzip
+# Encode horizontal runs of road cells before replacing the building meshes.
+roads=np.isin(A[63],[1,4])
+runs=[]
+for z,row in enumerate(roads):
+ edges=np.flatnonzero(np.diff(np.r_[False,row,False]))
+ runs.extend([int(x),z,int(end)] for x,end in edges.reshape(-1,2))
+assert sum(end-x for x,z,end in runs)==roads.sum()
+open("roads.json","w").write(json.dumps(runs,separators=(",",":")))
 V=A[63:100].copy()
 hall=mask([point(*v) for i,d,t,P in W if i==438754590 for v in P])
 V[1:,hall]=0;V[0,hall]=4

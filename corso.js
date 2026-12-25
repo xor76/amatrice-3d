@@ -232,21 +232,50 @@ for(let x of [214.035,214.205]){
  cuboid(x,3.03,146.32,.025,.79,.18,0x42c66f);
  cuboid(x,3.03,146.32,.025,.18,.79,0x42c66f)
 }
-// Surface grain and edge shading keep the carriageway readable around bends.
-let asphalt=paint(512,(c,n)=>{
- let g=c.createLinearGradient(0,0,0,n);
- for(let [q,hue] of [[0,'#635f59'],[.16,'#827e78'],[.6,'#88857d'],[.88,'#77746e'],[1,'#565450']])g.addColorStop(q,hue);
- c.fillStyle=g;c.fillRect(0,0,n,n);
- for(let k=0;k<70000;k++){c.fillStyle=k%2?'#ffffff17':'#251d171c';c.fillRect(rnd()*n,rnd()*n,1.5,1.5)}
+// Dark volcanic setts at 12.5 cm pitch. Keep one world-space pattern through junctions.
+const setts=paint(1024,(c,n)=>{
+ let state=721;
+ const rand=()=>((state=state*16807%2147483647)/2147483647);
+ c.fillStyle='#484541';c.fillRect(0,0,n,n);
+ for(let j=0;j<32;j++)for(let i=0;i<32;i++){
+  const x=i*32+(j%2)*16,y=j*32,v=85+Math.floor(rand()*54);
+  const pts=[[3,2],[28,2],[31,6],[30,27],[26,30],[5,30],[1,26],[1,6]].map(([u,w])=>[u+rand()*2-1,w+rand()*2-1]);
+  for(let offset of x>n-32?[x,x-n]:[x]){
+   c.save();c.translate(offset,y);
+   c.beginPath();for(let point of pts)c.lineTo(...point);c.closePath();
+   c.fillStyle='rgb('+v+','+(v+1)+','+(v+4)+')';c.fill();
+   c.clip();c.lineWidth=3;c.strokeStyle='#22202455';c.stroke();
+   c.fillStyle='#fff5db35';c.fillRect(2,2,28,2);
+   for(let q=0;q<80;q++){c.fillStyle=q%2?'#ffffff1c':'#201c1733';c.fillRect(rand()*32,rand()*32,2,2)}
+   c.restore();
+  }
+ }
 });
-asphalt.wrapS=T.RepeatWrapping;
-const pavement=new T.MeshBasicMaterial({map:asphalt});
+setts.wrapS=setts.wrapT=T.RepeatWrapping;
+const pavement=new T.MeshBasicMaterial({map:setts});
+{
+ const pos=[],uv=[],indices=[];
+ for(const [x,z,end] of ROADRUNS){
+  const k=pos.length/3;
+  for(const [u,v] of [[x,z],[x,z+1],[end,z+1],[end,z]]){
+   pos.push(u,.029,v);uv.push(u/4,-v/4);
+  }
+  indices.push(k,k+1,k+2,k,k+2,k+3);
+ }
+ const mesh=new T.BufferGeometry();
+ mesh.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ mesh.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ mesh.setIndex(indices);scene.add(new T.Mesh(mesh,pavement));
+}
 // Continuous street surface with stone edge courses
 for(let k=1;k<spine.length;k++){
  let [x,z]=spine[k-1],[X,Z]=spine[k],a=Math.atan2(Z-z,X-x),L=Math.hypot(X-x,Z-z);
  cuboid((x+X)/2,.009,(z+Z)/2,L+.4,.014,11.4,0xa9a294,-a);
  let strip=new T.PlaneGeometry(L+.1,6.86),uv=strip.attributes.uv;
- for(let k=0;k<4;k++)uv.setX(k,uv.getX(k)*L/7);
+ for(let i=0;i<4;i++){
+  let u=(uv.getX(i)-.5)*(L+.1),v=(.5-uv.getY(i))*6.86;
+  uv.setXY(i,((x+X)/2+u*Math.cos(a)-v*Math.sin(a))/4,-((z+Z)/2+u*Math.sin(a)+v*Math.cos(a))/4);
+ }
  part(strip,pavement,(x+X)/2,.046,(z+Z)/2,scene).rotation.set(-Math.PI/2,-a,0,'YXZ');
  for(let d of [0,-3.49,3.49,-3.08,3.08]){
  cuboid((x+X)/2-Math.sin(a)*d,d===0?.025:.051,(z+Z)/2+Math.cos(a)*d,L+.16,.033,d===0?6.86:d===3.49||d===-3.49?.22:.06,d===0?0x807d79:0xd9d3be,-a)

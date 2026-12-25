@@ -41,3 +41,7 @@ OSM ways 438743996 and 438790785 locate the nave and bell tower. The [façade ph
 OpenStreetMap ways 299122307, 438794976 and 438807401 identify the square, church footprint and entrance steps. [Node 4364709470](https://www.openstreetmap.org/node/4364709470) marks drinking water at 42.6293362 N, 13.2892120 E. The July 2011 Street View screenshot supplied by the user informed the upright fountain, tap and trough, the salmon plaster and stone trim of San Giovanni, curved steps, paving, benches and flowered balcony. Dimensions, hidden details and the opposite side of the façade remain estimates. The screenshot is not embedded.
 
 ![San Giovanni](San-Giovanni.jpg)
+
+## Sampietrini
+
+The browser viewer uses a continuous 12.5 cm sett pattern on mapped streets. The size and colour are artistic estimates. Running python pack.py regenerates roads.json from the road mask. Run python refine.py afterwards.
