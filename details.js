@@ -1,5 +1,5 @@
 // Reusable illustrated display windows. These are generic trades, not a shop census.
-const shopPaints=['#592e27','#304e46','#633a2c','#253745','#873d3d','#534a39'];
+const shopPaints=['#592e27','#304e46','#633a2c','#253745','#873d3d','#534a39','#483839','#38513e'];
 const shopTextures=shopPaints.map((frame,i)=>paint(384,(c,N)=>{
  function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
  rect(0,0,N,N,frame);
@@ -10,7 +10,29 @@ const shopTextures=shopPaints.map((frame,i)=>paint(384,(c,N)=>{
  rect(x,16,2,34,'#161516');rect(x-12,50,26,6,'#ffd991');
  let halo=c.createRadialGradient(x,58,1,x,58,49);halo.addColorStop(0,'#ffdc8777');halo.addColorStop(1,'#ffdc8700');rect(x-50,16,100,95,halo)
  }
- if(i===2){
+ if(i===6){
+  for(let row=0;row<3;row++){
+   for(let j=0;j<7;j++){
+    const x=21+j*49,y=88+row*79;
+    rect(x,y,44,68,'#f3ead4');
+    rect(x+2,y+3,40,9,['#822732','#1d395f','#45756e'][(row+j)%3]);
+    rect(x+3,y+17,38,27,['#536f78','#b08057','#6c7760'][(row*2+j)%3]);
+    for(let k=0;k<4;k++)rect(x+3,y+48+k*4,36,2,'#787269');
+   }
+   rect(15,156+row*79,354,7,'#997454');
+  }
+ }else if(i===7){
+  for(let row=0;row<3;row++)for(let j=0;j<4;j++){
+   let x=19+j*87,y=147+row*73;
+   rect(x,y-38,83,52,'#53331f');
+   for(let k=0;k<12;k++){
+    c.fillStyle=['#a6ac5a','#c34d32','#f3ac40','#799459'][(row+j)%4];
+    c.beginPath();c.arc(x+10+16*(k%5)+(k>=10?23:0),y-13-14*Math.floor(k/5),9,0,Math.PI*2);c.fill();
+   }
+   rect(x,y-5,83,20,'#b98146');rect(x+31,y,23,11,'#ffefcc');
+  }
+ }else if(i===2){
+
  for(let x of [75,189,290]){
  rect(x,77,2,49,'#b3a581');rect(x-43,129,86,20,'#e1cda8');
  c.fillStyle=x===75?'#a44740':x===189?'#d2a35d':'#4d6876';

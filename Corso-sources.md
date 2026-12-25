@@ -32,3 +32,7 @@ The visual notes cover more details than the model currently depicts. Shop bay a
 [Six rendered views of the model](Corso-010.jpg), in reading order, show the hotel sign, vertical restaurant sign, striped bar awning, Sisal sign, tobacconist and pharmacy, and Bar La Lanterna. The street-level camera positions (model x, z, yaw in radians) are (41,144,2.1), (78,145,-1), (108,144,2.25), (135,143,1), (258,144,-1) and the existing La Lanterna stop.
 
 This pass used the December 2011 observations above. The links preserve panorama IDs. Google controls availability and the opening direction may vary. Board dimensions, paint shades, brackets, stripe spacing and lettering are interpretations. The Christmas lighting is a separate artistic layer.
+
+## Versione 017
+
+[Four street-level views](Corso-017.jpg) show the new stops Edicola, Portone in legno, Palazzo · Balconata and Trattoria. This pass used the December 2011 survey notes above for the newspaper titles, timber carriage gate near Vodafone, pale stone balustrade and grilles, and curved trattoria sign. The window merchandise, newspaper stand, crates, gate ironwork, dimensions and stone profiles are illustrative. No new panorama was inspected for this pass.

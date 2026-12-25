@@ -77,10 +77,50 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  'Trattoria':['#36363b','#f2deb4'],'BAR TABACCHI':['#f5e1b5','#356047']
  })[label]||['#efe3c9','#453832'];
  if(kind==='grocer'){paper='#fff6dd';ink=j===2?'#a23229':'#315d42'}
- if(!["TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
+ if(!["Trattoria","TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
  if(kind==='grocer'){
   let depth=1.04+.14*((id*7+Math.floor(j/(2+id%3))*5)%11%3);
   plaque(label,2.81-depth*.19,w,.225,paper,ink,depth+.2)
+ }
+ if(label==='Trattoria'){
+  const map=paint(512,(g,N)=>{
+   g.scale(1,3.8);
+   g.fillStyle='#35312b';g.strokeStyle='#d9bf85';g.lineWidth=3;
+   g.beginPath();g.moveTo(6,125);g.lineTo(6,62);g.quadraticCurveTo(256,-48,506,62);
+   g.lineTo(506,125);g.closePath();g.fill();g.stroke();
+   g.font='italic bold 90px Georgia';g.textAlign='center';g.fillStyle='#fff0c8';
+   g.fillText(label,256,105,446);
+  });
+  const sign=part(new T.PlaneGeometry(w,w/3.8),new T.MeshBasicMaterial({map,alphaTest:.5}),x+c*u-s*.49,3.16,z+s*u+c*.49,scene);
+  sign.rotation.y=angle;
+ }
+ if(label==='Il Messaggero'){
+  // Illustrative newsprint, using only the two documented mastheads.
+  for(let k=0;k<2;k++){
+   const name=k?'IL TEMPO':'Il Messaggero',a=u+(k-.5)*.54;
+   let map=paint(256,(g,N)=>{
+    g.fillStyle='#e7e1cd';g.fillRect(0,0,N,N);
+    g.fillStyle=k?'#92242a':'#242947';g.font='bold 30px Georgia';g.fillText(name,7,32,242);
+    g.fillStyle='#484648';g.fillRect(6,39,244,4);
+    g.fillStyle=k?'#756151':'#636f77';g.fillRect(7,53,156,91);
+    g.fillStyle='#716c65';
+    for(let i=0;i<3;i++)for(let r=i===2?52:154;r<248;r+=7)g.fillRect(8+82*i,r,70,3);
+   });
+   B(a,.56,.61,.54,1.1,.12,metal);
+   part(new T.PlaneGeometry(.49,.69),new T.MeshBasicMaterial({map}),x+c*a-s*.68,.71,z+s*a+c*.68,scene).rotation.y=angle;
+   B(a,.09,.62,.54,.11,.44,metal);
+  }
+ }
+ if(kind==='grocer'&&label==='FRUTTERIA'){
+  for(let k=-1;k<=1;k++){
+   let a=u+k*.66;
+   B(a,.32,.73,.61,.6,.54,0x80552f);
+   for(let q=0;q<4;q++)B(a,.12+q*.14,1.01,.63,.1,.035,0xc79962);
+   for(let r=0;r<4;r++)for(let t=0;t<3;t++){
+    const A=a+(r-1.5)*.136,d=.73+(t-1)*.142;
+    part(new T.IcosahedronGeometry(.081,1),[0xa6af58,0xd58432,0xad4130][k+1],x+c*A-s*d,.62+.034*Math.sin(r+t),z+s*A+c*d,scene);
+   }
+  }
  }
  if(label==='GIONI')plaque('SOUVENIR',2.52,w,.3,paper,ink);
  if(label==='Sapori di Mare'){
