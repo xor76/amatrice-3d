@@ -1,6 +1,6 @@
 // Seasonal dressing only. Remove this include to return to the daytime model.
 {
- scene.background.set(0x435786);
+
  scene.fog.color.set(0x938eae);
  sun.intensity=1.05;
  scene.children.forEach(o=>{

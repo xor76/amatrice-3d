@@ -45,3 +45,18 @@ OpenStreetMap ways 299122307, 438794976 and 438807401 identify the square, churc
 ## Sampietrini
 
 The browser viewer uses a continuous 12.5 cm sett pattern on mapped streets. The size and colour are artistic estimates. Running python pack.py regenerates roads.json from the road mask. Run python refine.py afterwards.
+
+## Monti della Laga
+
+![Mountain panorama](Monti-della-Laga.jpg)
+
+Select **Monti della Laga** for an elevated, narrower-angle view. The same 3D terrain surrounds all street views. The 35.84 km square uses an 80 m grid from [Copernicus DEM GLO-30, N42 E013](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E013_00_DEM/Copernicus_DSM_COG_10_N42_00_E013_00_DEM.tif). The town remains level, blending into the measured landscape between 430 and 980 m from the model origin. Winter snow, lighting, vegetation and haze are artistic estimates. Photographs informed the palette and snow pattern and are not embedded.
+
+- [Amatrice side, August 2023](https://commons.wikimedia.org/wiki/File:Catena_Monti_Della_Laga_%28versante_Amatriciano%29.jpg)
+- [Winter panorama from Foltrone, January 2024](https://commons.wikimedia.org/wiki/File:Monti_della_Laga,_panorama_dalla_vestta_del_Foltrone.jpg)
+- [Cima della Laghetta, April 2025](https://commons.wikimedia.org/wiki/File:Panorama_dall%27anticima_nord_della_Cima_della_Laghetta.jpg)
+- [Macera della Morte, June 2025](https://commons.wikimedia.org/wiki/File:Macera_della_Morte,_Monti_della_Laga,_Italy.jpg)
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. [Dataset and licence](https://registry.opendata.aws/copernicus-dem/).
+
+To regenerate terrain.json, run python terrain.py with the downloaded GeoTIFF path, then python refine.py. Requires gdal_translate, NumPy, SciPy and Pillow. Normal viewer builds use the checked-in terrain.json.
