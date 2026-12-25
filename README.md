@@ -27,3 +27,9 @@ The top-left build number advances when refine.py changes the viewer. Keep the e
 ![San Francesco](San-Francesco.jpg)
 
 The [26 February 2012 photograph](https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Francesco,_Amatrice.jpg) informed the stone façade, gridded circular window, carved portal and convent gate. OSM ways 438759237, 438798658, 438789362 and 439074101 locate the church, steps and forecourt. The adjoining buildings (438759240 and 438759242) extend past the southern map boundary. Their visible portions are simplified. Rooflines, heights, ornaments, paving, lamps and neighbouring façades are estimates. Exterior only. Run python pack.py followed by python refine.py to rebuild.
+
+## Sant’Agostino
+
+![Sant’Agostino](Sant-Agostino.jpg)
+
+OSM ways 438743996 and 438790785 locate the nave and bell tower. The [façade photograph](https://commons.wikimedia.org/wiki/File:Chiesa_sant_agostino_(amatrice).JPG) and [portal detail](https://commons.wikimedia.org/wiki/File:Sant_agostino_amatrice_portale.jpg) informed the exterior, benches and crossing. The [architectural description](https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Agostino_(Amatrice)) gives 34 metres for the tower, compared with 30 in OSM. This reconstruction uses 34 metres to approximate the photographed silhouette. Tracery, carvings, dimensions, bell, roof and side windows are interpretive. The last strand of seasonal lights ends before the church to leave the view clear. Rebuild with python pack.py and python refine.py.

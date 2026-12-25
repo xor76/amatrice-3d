@@ -32,7 +32,7 @@
    if(j%3===1)bulb(a,h+.045,z-.125,.044,gold)
   }
  }
- for(let x=45;x<410;x+=20){
+ for(let x=45;x<400;x+=20){
   const i=spine.findIndex(q=>q[0]>x),[u,v]=spine[i-1],[X,Z]=spine[i];
   const z=v+(x-u)*(Z-v)/(X-u);
   for(let j=-38;j<=38;j++){
