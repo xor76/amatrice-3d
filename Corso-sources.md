@@ -36,3 +36,7 @@ This pass used the December 2011 observations above. The links preserve panorama
 ## Versione 017
 
 [Four street-level views](Corso-017.jpg) show the new stops Edicola, Portone in legno, Palazzo · Balconata and Trattoria. This pass used the December 2011 survey notes above for the newspaper titles, timber carriage gate near Vodafone, pale stone balustrade and grilles, and curved trattoria sign. The window merchandise, newspaper stand, crates, gate ironwork, dimensions and stone profiles are illustrative. No new panorama was inspected for this pass.
+
+## Versione 019
+
+[Distributore ERG](ERG.jpg) follows OSM fuel node 4364624061 opposite the theatre. [Giardini pubblici](Giardini.jpg) follows park 438808253, fence 438808254 and footways 438808670 and 438808672–675. The December 2011 notes above record the pink theatre and trees near Sant’Agostino. Google verification prevented a new panorama check. The pump island, canopy, colours, gateposts, lighting, benches and individual tree locations are interpretations pending closer views.
