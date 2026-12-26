@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amatrice · 2011 field notes</title>
+<style>
+body{background:#f5f2e9;color:#183735;font:16px/1.5 system-ui;max-width:760px;margin:auto;padding:20px}
+h1{font:36px Georgia;margin-bottom:8px}article{padding:18px;border:1px solid #d5d4c6;border-radius:14px;background:white;margin:16px 0}
+a,button{display:inline-block;background:#174944;color:white;border:0;border-radius:8px;padding:10px;font:inherit;text-decoration:none;margin:3px}
+a.secondary{background:#ece7d9;color:#183735}input{box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #aeb8af;border-radius:6px;margin:6px 0}
+output{display:block;color:#805021;font-size:14px}footer{position:sticky;bottom:0;background:#f5f2e9;padding:10px 0}h2{font-size:19px;margin:0}
+</style>
+<h1>Amatrice · 2011 field notes</h1>
+<p>Open a viewpoint and select <b>See more dates → December 2011</b> where available. Centre the same feature in neighbouring views. Keep the horizon level. Return here and paste the full Maps address from <b>⌘L, ⌘C</b>. Short share links omit camera details.</p>
+<p>Enter the date actually displayed. Leave it empty if unavailable. Record visible details and uncertainties. Optionally pair an existing reference image by filename. Only the name is recorded. Keep the original file and its attribution separately.</p>
+<p>Suggested points are approximate. Maps may move you to a nearby camera. The two saved links provide context and may open at a different location. Notes stay in this browser on this device. Export a copy before clearing browser data.</p>
+<main></main><footer><button id="save">Download JSON</button> <span id="status"></span></footer>
+<script>
+const shots=[
+ ['ERG-01','Theatre approach · canopy and sign',42.6296954,13.2870236,298,'P4AbgxFcBpYWtyG_-PrMZw'],
+ ['ERG-02','Across the road · pumps and columns',42.6297108,13.2869663,301],
+ ['ERG-03','At the bend · pump island and kerb',42.6297854,13.2869382,245],
+ ['ERG-04','Reverse approach · rear of canopy',42.6298769,13.2869184,200],
+ ['PAR-01','Church approach · fence and tree line',42.6283425,13.2915621,141,'45oCDfTwDiuItUwKBqALrg'],
+ ['PAR-02','Garden entrance · posts and paths',42.6282763,13.2917371,208],
+ ['PAR-03','East approach · fence and benches',42.6282132,13.2919008,273]];
+const key='amatrice-field-2011-v1',statusLine=document.querySelector('#status');
+let records={};
+try{records=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function camera(raw){
+ try{
+  const url=new URL(raw);
+  if(url.protocol!=='https:'||! /^(www\.|maps\.)?google\.(com|it|co\.uk)$/.test(url.hostname))return null;
+  const path=decodeURIComponent(url.pathname);
+  const match=path.match(/@(-?[\d.]+),(-?[\d.]+),3a,([\d.]+)y,(-?[\d.]+)h,(-?[\d.]+)t/);
+  if(!match)return null;
+  const [lat,lon,fov,heading,tilt]=match.slice(1).map(Number);
+  if(![lat,lon,fov,heading,tilt].every(Number.isFinite))return null;
+  const pano=path.match(/!1s([\w-]{15,100})(?:!|$)/)?.[1]||null;
+  return {lat,lon,fov,heading,tilt,pano};
+ }catch{return null}
+}
+function save(){
+ const count=Object.values(records).filter(r=>r.camera&&r.date).length;
+ try{localStorage.setItem(key,JSON.stringify(records));statusLine.textContent=count+' / 7 dated views saved locally'}
+ catch{statusLine.textContent='Storage unavailable. Download before leaving.'}
+}
+for(const [id,title,lat,lon,heading,pano] of shots){
+ const row=document.createElement('article');
+ const link='https://www.google.com/maps/@?api=1&map_action=pano&';
+ row.innerHTML='<h2>'+id+' · '+title+'</h2><a target="_blank" rel="noopener" href="'+link+'viewpoint='+lat+','+lon+'&heading='+heading+'&pitch=0&fov=75">Open viewpoint ↗</a>'+
+ (pano?'<a class="secondary" target="_blank" rel="noopener" href="'+link+'pano='+pano+'">Saved 2011 context ↗</a>':'')+
+ '<input type="url" aria-label="Full Maps address" placeholder="Paste full Street View address"><output></output><label>Date shown <input type="month"></label><input aria-label="Observations" placeholder="Visible details or missing coverage"><label>Optional reference filename <input type="file" accept="image/*"></label><small></small>';
+ document.querySelector('main').append(row);
+ const [url,date,notes,file]=row.querySelectorAll('input'),out=row.querySelector('output');
+ const r=records[id]??={title,target:{lat,lon,heading},context:pano||null};
+ date.value=r.date||'';notes.value=r.notes||'';
+ function show(){
+  const c=r.camera;
+  out.textContent=c?[c.lat,c.lon,'heading '+c.heading+'°','FOV '+c.fov+'°',c.pano||'ID unavailable'].join(' · ')+(Math.hypot((c.lat-lat)*111100,(c.lon-lon)*82000)>30?' · Check location, over 30 m away':''):'Camera unavailable. Paste a full /maps/@…3a address.';
+  if(r.date&&!r.date.startsWith('2011'))out.textContent+=' · Different year';
+  row.querySelector('small').textContent=r.filename||'';
+ }
+ url.oninput=()=>{r.camera=camera(url.value.trim());show();save()};
+ date.oninput=()=>{r.date=date.value;show();save()};
+ notes.oninput=()=>{r.notes=notes.value;save()};
+ file.onchange=()=>{r.filename=file.files[0]?.name||'';show();save()};
+ show();
+}
+document.querySelector('#save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));
+ link.download='Amatrice-2011.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+save();
+</script></html>
