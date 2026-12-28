@@ -118,7 +118,7 @@ for(let [id,H,P,name] of frontages){
  if(j>0&&j%(2+id%3)===0)B(u-pitch/2,H/2,.135,.105,H,.125,0x654b3f)
  }
  let slot=c>0?j:bays-1-j,word=known&&record[1].split('|')[slot];
- if(known)shop=!!word||(bar&&j<3)||(cafe&&j>=bays-2)||kind==='rieti'||kind==='etruria'||kind==='hardware'&&slot===2||kind==='antiques'&&slot===1;
+ if(known)shop=!!word||(bar&&j<3)||(cafe&&j>=bays-2)||kind==='rieti'||kind==='etruria'||kind==='hardware'&&slot<=2||kind==='antiques'&&slot===1;
  const carriage=known&&kind==='gateway'&&slot===1;
  const palazzo=known&&kind==='palace';
  let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
@@ -212,14 +212,16 @@ for(let [id,H,P,name] of frontages){
  if(word==='Maria Sport')display=2;
  panel(top/2-.06,.215,w,top-.12,shopTextures[display]);
  B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
- let canopy=known?(word==='GIOCHI'||bar&&j<3||cafe||kind==='grocer'||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
+ let canopy=known?(word==='GIOCHI'||bar&&j<3||cafe&&slot>=5||kind==='grocer'&&slot>=3||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
  if(canopy){
  if(!known&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
  let aw=kind==="antiques"?0x847f79:word==='FARMACIA'?0x137969:kind==='antiques'?0x88868b:known&&!bar&&!cafe?0xe5d6bd:bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
- let depth=kind==='sisal'||word==='GIOCHI'||id===438769217?1:bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
+ let depth=word==='BAR TABACCHI'?1:kind==='sisal'||word==='GIOCHI'||id===438769217?1:bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
- if(id===438769217){
+ if(word==='FARMACIA'||bar){
+  B(u,2.81-depth*.19,depth+.2,pitch-.14,.035,.04,0xf5dfc1);
+ }else if(id===438769217){
   const stripe=(pitch-.12)/15;
   for(let k=-7;k<=7;k+=2){
    B(u+k*stripe,2.936,depth/2+.18,stripe,.016,depth+.13,0xc89283,.38);
@@ -271,6 +273,14 @@ for(let [id,H,P,name] of frontages){
  B(u+.09*side,1.06,.31,.06,.12,.07,0xd3a354)
  }
  B(u,.06,.36,w+.32,.1,.55,stoneTrim)
+ }
+ if(known&&kind==='rieti'&&!j){
+  for(let r=0;r<Math.floor((H-4.42)/.19);r++)
+   B(L/2,4.42+r*.19,.018,L,.016,.018,0xd18c6f);
+ }
+ if(known&&kind==='wine'&&slot>=3){
+  for(let side of [-1,1])for(let q=0;q<6;q++)
+   B(u+side*(pitch*.5-.16),.25+q*.5,.16,.31,.48,.21,0xc8bfab);
  }
  if(known)historicBay(B,x,z,c,s,angle,u,slot,bays,pitch,id,record);
  junctionDetail(B,x,z,c,s,angle,u,j,bays,pitch,id,e===principal);
@@ -332,7 +342,7 @@ for(let [id,H,P,name] of frontages){
   continue;
  }
  if(balcony&&!(kind==="credit"&&f===1)){
- let Y=y-h/2-.05,W=bar||id===438772570?pitch:Math.min(2.16,pitch-.12);
+ let Y=y-h/2-.05,W=bar||id===438982514||id===438772570?pitch:Math.min(2.16,pitch-.12);
  B(u,Y,.54,W,.16,1.08,stoneTrim);
  for(let k=0;k<12;k++)B(u+(k/11-.5)*W,Y+.55,1.04,.032,1,.04,metal);
  for(let Y2 of [.23,1.06])B(u,Y+Y2,1.04,W,.044,.05,metal);

@@ -55,3 +55,12 @@ Rilettura delle panoramiche di dicembre 2011 elencate sopra. Altri riferimenti [
 - 90 e 86 — sostegni biforcati della banca e insegna blu con simbolo verde.
 
 Le sequenze in survey2011 sono una ricostruzione per singola facciata. I tratti coperti, i piani superiori fuori campo, i colori e le misure sono approssimativi. Gli indirizzi di Google indicano la fotocamera.
+
+## Versione 022 · dal civico 86 alla farmacia
+
+- Vista 107, lato sud — tre campate della ferramenta, Caffè Patrizia, Pasticceria, Tavola Calda e Pizzeria. Lato nord — Biancheria, inferriata e Lavanderia.
+- Viste 80 e 99 — serrande, Rosticceria del Corso, Associazione culturale Cola dell’Amatrice e, di fronte, arco e piccolo negozio di moda. La lettura «Sì Moda» è incerta.
+- Viste 70, 87 e 81 — Gelateria e Bar sulle tende bordeaux, Pescheria Natalino, portone, Arte, Elettricità e Tabacchi. Di fronte, balcone continuo e negozio con decorazioni floreali, banca in mattoni e sportello.
+- Vista 50 verso ovest — tenda verde della farmacia.
+
+I testi piccoli, gli arredi, l’esatta profondità delle vetrine e la suddivisione delle botteghe restano indicativi.

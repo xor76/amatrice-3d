@@ -35,7 +35,7 @@ function junctionDetail(B,x,z,c,s,angle,u,j,bays,pitch,id,main){
   face(2.59,1.51,pitch-.12,.27,checkCloth)
  }
  if(nw&&j===bays-1)face(2.59,1.55,2.4,.225,lettering('BAR    TABACCHI','#f5e8ce','#442a24',10));
- if(ne&&j<3)face(2.52,1.71,2.56,.225,lettering(['BAR','WINE','BAR'][j],'#922c3c','#f4e1bf',10));
+ if(ne&&j<3)face(2.52,1.71,2.56,.225,lettering(['GELATERIA','BAR','WINE BAR'][j],'#922c3c','#f4e1bf',10));
  if(nw&&j===bays-1||ne&&j===1){
   B(u,1.23,.29,1.32,2.45,.12,0x522f26);
   for(let side of [-1,1]){
