@@ -12,7 +12,7 @@ const blocks={
 438769219:[0xe6cdab,'PRO LOCO'],438939982:[0xe7dacc,'||Maria Sport|'],
 438746924:[0xe9cf9e,'','suffragio'],438939981:[0xdedbc9,"BAR TAZZA D’ORO||",'sisal'],
 438769220:[0xe1c59c,''],438754544:[0xd4c4ae,'|','etruria'],
-438754558:[0xe4aa97,'|||BAR|','weathered'],438754542:[0xe1cfab,'|Il Messaggero|PROFUMERIA','news'],
+438754558:[0xe4aa97,'|||BAR|','weathered'],438754542:[0xcdb993,'Il Messaggero|PROFUMERIA|','news'],
 438754560:[0xc89181,'|'],438754543:[0xd5a45d,'|TITO CAPRICCIOLI||PIZZERIA|BAR','hardware'],
 438754555:[0xcabda6,'||ALIMENTARI|FRUTTERIA|','grocer'],
 438754556:[0xe0a065,'||||||','cafe'],438754545:[0xc4784e,'vodafone||||||||','gateway'],
@@ -77,7 +77,8 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  'Trattoria':['#36363b','#f2deb4'],'BAR TABACCHI':['#f5e1b5','#356047']
  })[label]||['#efe3c9','#453832'];
  if(kind==='grocer'){paper='#fff6dd';ink=j===2?'#a23229':'#315d42'}
- if(!["Trattoria","TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
+ if(kind==='news')plaque(label,j===0?2.77:3.26,j===0?1.86:2.33,j===0?.45:.54,paper,ink);
+ else if(!["Trattoria","TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
  if(kind==='grocer'){
   let depth=1.04+.14*((id*7+Math.floor(j/(2+id%3))*5)%11%3);
   plaque(label,2.81-depth*.19,w,.225,paper,ink,depth+.2)
@@ -93,23 +94,6 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
   });
   const sign=part(new T.PlaneGeometry(w,w/3.8),new T.MeshBasicMaterial({map,alphaTest:.5}),x+c*u-s*.49,3.16,z+s*u+c*.49,scene);
   sign.rotation.y=angle;
- }
- if(label==='Il Messaggero'){
-  // Illustrative newsprint, using only the two documented mastheads.
-  for(let k=0;k<2;k++){
-   const name=k?'IL TEMPO':'Il Messaggero',a=u+(k-.5)*.54;
-   let map=paint(256,(g,N)=>{
-    g.fillStyle='#e7e1cd';g.fillRect(0,0,N,N);
-    g.fillStyle=k?'#92242a':'#242947';g.font='bold 30px Georgia';g.fillText(name,7,32,242);
-    g.fillStyle='#484648';g.fillRect(6,39,244,4);
-    g.fillStyle=k?'#756151':'#636f77';g.fillRect(7,53,156,91);
-    g.fillStyle='#716c65';
-    for(let i=0;i<3;i++)for(let r=i===2?52:154;r<248;r+=7)g.fillRect(8+82*i,r,70,3);
-   });
-   B(a,.56,.61,.54,1.1,.12,metal);
-   part(new T.PlaneGeometry(.49,.69),new T.MeshBasicMaterial({map}),x+c*a-s*.68,.71,z+s*a+c*.68,scene).rotation.y=angle;
-   B(a,.09,.62,.54,.11,.44,metal);
-  }
  }
  if(kind==='grocer'&&label==='FRUTTERIA'){
   for(let k=-1;k<=1;k++){
@@ -138,7 +122,7 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  plaque('TITO   CAPRICCIOLI',3.19,pitch*1.52,.62,'#c7b89e','#514536');
  plaque('MOBILI   FERRAMENTA',3.19,pitch*.92,.55,'#c7b89e','#514536',.34,-pitch*1.22)
  }
- if(kind==='news'&&j===1)plaque('IL TEMPO',3.54,1.53,.39,'#9b1d21','#fff');
+
  if(kind==='credit'&&j===2){
  plaque('BANCA DI CREDITO COOPERATIVO',4.54,10,.53,'#d7b49f','#343236');
  plaque('AMATRICE',3.97,6,.42,'#d7b49f','#343236')

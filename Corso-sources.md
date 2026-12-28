@@ -40,3 +40,7 @@ This pass used the December 2011 observations above. The links preserve panorama
 ## Versione 019
 
 [Distributore ERG](ERG.jpg) follows OSM fuel node 4364624061 opposite the theatre. [Giardini pubblici](Giardini.jpg) follows park 438808253, fence 438808254 and footways 438808670 and 438808672–675. The December 2011 notes above record the pink theatre and trees near Sant’Agostino. Google verification prevented a new panorama check. The pump island, canopy, colours, gateposts, lighting, benches and individual tree locations are interpretations pending closer views.
+
+## Versione 020
+
+[Edicola, civico 86](Edicola.jpg) — [dicembre 2011](https://www.google.com/maps/@?api=1&map_action=pano&pano=rDYfZ9xi9OZ46HRY5gbCEw&heading=218.51&fov=75). Guardando la facciata, da sinistra, si distinguono il portone ad arco con oculo, la targa Il Tempo sopra la cassetta postale, la profumeria e la vetrina rialzata sotto Il Messaggero accanto alla banca. Il marchio della profumeria non è certo. Dimensioni, caratteri, merce e locandine sono interpretativi.

@@ -115,7 +115,61 @@ for(let [id,H,P,name] of frontages){
  let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
  let top=Math.min(storey-.13,2.65+.14*(style%4));
  if(carriage){w=pitch-.56;top=3.45}
- if(shop){
+ const edicola=known&&kind==='news';
+ if(edicola){
+  // Western end of the row is next to the bank. Distances along the wall in metres.
+  u=[7.31,4.64,.98][slot];
+  const trim=0xddd0b6,frame=0x383232;
+  if(slot===2){
+   B(L/2,1.75,.096,L,3.5,.034,color);
+   B(L/2,3.5,.18,L,.2,.16,color);
+   for(const [r,m,d] of [[.85,trim,.18],[.68,0x56352c,.22]]){
+    B(u,.88,d,2*r,1.76,.06,m);
+    part(new T.CircleGeometry(r,32,0,Math.PI),m,x+c*u-s*d,1.76,z+s*u+c*d,scene).rotation.y=angle;
+   }
+   for(const side of [-1,1]){
+    for(let k=0;k<3;k++)B(u+side*.33,.32+k*.56,.263,.53,.46,.05,0x684137);
+    B(u+side*.09,1,.31,.05,.14,.05,0xba9250);
+   }
+   B(u,2.58,.22,.21,.23,.17,trim);
+   for(const [r,m,d] of [[.26,trim,.17],[.21,frame,.21]]){
+    const eye=part(new T.CircleGeometry(r,28),m,x+c*u-s*d,3.01,z+s*u+c*d,scene);
+    eye.scale.x=.7;eye.rotation.y=angle;
+   }
+   u=2.58;
+   panel(2.42,.26,1.64,.44,lettering('IL TEMPO','#ae192e','#fff',3.73));
+   panel(2.14,.26,1.64,.13,lettering('IL QUOTIDIANO INDIPENDENTE','#ae192e','#fff',12.6));
+   B(u,1.06,.29,.49,.95,.32,0xa62924);
+   B(u,1.52,.29,.54,.08,.39,0xbb342a);
+   B(u,1.34,.46,.35,.055,.03,frame);
+   B(u,1.14,.46,.23,.12,.02,trim);
+   u=1.99;panel(1.95,.26,.23,.18,lettering('86','#ded2b7','#352d25',1.28));
+   u=.98;
+  }else{
+   const news=slot===0,W=news?1.94:2.29,Y=news?1.54:1.39,h=news?1.38:2.78;
+   B(u,Y,.19,W,h,.15,frame);
+   panel(Y,.27,W-.12,h-.14,shopTextures[news?6:1]);
+   B(u,Y,.29,.065,h,.06,frame);
+   B(u,Y-h/2,.27,W+.1,.09,.32,frame);
+   if(news){
+    for(const side of [-1,1]){
+     const a=u+side*.35;
+     B(a,.45,.65,.59,.9,.09,0xb7a052);
+     B(a,.05,.65,.63,.08,.43,frame);
+     u=a;
+     panel(.77,.71,.55,.13,lettering(side<0?'Il Messaggero':'IL TEMPO','#fff1b1','#452735',4.23));
+     for(let k=0;k<7;k++)B(a,.18+k*.075,.71,.38+.082*Math.cos(k),.035,.02,k%3?frame:0x9b2622);
+     u-=side*.35;
+    }
+   }
+   // Evergreen trim below the two fascia boards.
+   for(let k=0;k<19;k++){
+    const a=u+(k-9)*W/18,y=Y+h/2+.11+.035*Math.sin(k*4);
+    B(a,y,.32,.16,.18,.18,k%2?0x224c32:0x365a30);
+    if(k%3===1)B(a,y,.43,.09,.1,.09,k%2?0xb92427:0xf4cb76);
+   }
+  }
+ }else if(shop){
  B(u,top/2,.11,w+.26,top,.18,stoneTrim);
  let display=bar&&j<3?1:cafe?5:(style+3*j)%6;
  if(known){
@@ -193,11 +247,20 @@ for(let [id,H,P,name] of frontages){
  junctionDetail(B,x,z,c,s,angle,u,j,bays,pitch,id,e===principal);
  for(let f=1;f<levels;f++){
  let y=(f+.44+.035*(style%3))*storey,balcony=front&&(f===1&&(bar||j===Math.floor(bays/2)&&style!==4)||style===3&&j%2===1),h=balcony?storey*.8:storey*(.43+.06*(style%4));
+ if(edicola){
+  if(slot===2)continue;
+  balcony=false;y=4.26;h=1.27;
+ }
  if(palazzo){balcony=f===1&&(slot===2||slot===3);h=balcony?storey*.8:1.75;y=balcony?storey+.18+h/2:(f+.45)*storey}
  B(u,y,.065,1.55,h+.24,.16,stoneTrim);
  B(u,y,.16,1.21,h,.08,[0x344048,0x5b6971,0x344146,0x807d72][(n+f)%4]);
  B(u,y,.21,.066,h,.04,wood);B(u,y+.19,.21,1.22,.058,.04,wood);
  B(u,y-h/2-.09,.21,1.77,.13,.47,stoneTrim);
+ if(edicola){
+  for(let k=-2;k<=2;k++)B(u+k*.22,y,.27,.034,h,.04,metal);
+  for(let k=-1;k<=1;k++)B(u,y+k*.34,.27,1.22,.034,.04,metal);
+  continue;
+ }
  if(!front)continue;
  if((n+f)%5===0){
  B(u,y,.263,1.22,h,.075,blind);
