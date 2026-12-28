@@ -28,7 +28,7 @@ dialog{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;padding:20px
 #build{display:block;color:#ffdfaa;font:600 12px/1.3 system-ui;letter-spacing:.07em;margin-top:5px;font-variant-numeric:tabular-nums}
 </style>
 <div id=msg>Caricamento di Amatrice…</div>
-<header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small><span id="build">Versione 020</span></div><canvas id=mini width=512 height=288 title="Vai a questo punto"></canvas></header>
+<header><div class=box><b>Amatrice</b><small>CENTRO STORICO</small><span id="build">Versione 021</span></div><canvas id=mini width=512 height=288 title="Vai a questo punto"></canvas></header>
 <div class=panel><button id=tour>Passeggia sul Corso</button><button id=home>Panoramica</button><select id=places aria-label="Scegli una località"><option disabled selected>Scegli una meta…</option><option>Corso Umberto I</option><option>Torre Civica</option><option>Via Antonio Nibbi</option><option>Via Conte Caponi</option><option>Via Teatro Vecchio</option><option>Via Cola</option><option>Via Roma</option><option>Palazzo Comunale</option><option>Corso · Ovest</option><option>Corso · Est</option><option>Corso · Via Roma</option><option>Caffè · Tabacchi</option><option>Via Roma · Farmacia</option><option>Bar · Corso</option><option>Torre · Lapide commemorativa</option><option>Credito Cooperativo</option><option>Bar Tazza d’Oro</option><option>Alimentari · Frutteria</option><option>Tito Capriccioli</option><option>PESCHERIA</option><option>Cassa di Risparmio</option><option>Antiquariato</option><option>Bar La Lanterna</option><option>San Francesco · Piazza</option><option>Sant’Agostino</option><option>Piazza Cacciatori del Tevere</option><option>San Giovanni</option><option>Edicola</option><option>Portone in legno</option><option>Palazzo · Balconata</option><option>Trattoria</option><option>Monti della Laga</option><option>Distributore ERG</option><option>Giardini pubblici</option></select><button id=fly>Vola</button><button id=info>Info</button></div>
 <div id=passi><button data-step="w"><strong>↑</strong>Avanti</button><button data-step="s"><strong>↓</strong>Indietro</button></div>
 <footer><span class=box>Trascina per guardarti intorno · WASD o frecce per muoverti · E sali · Q scendi · R ricomincia</span><a class=box href=https://www.openstreetmap.org/copyright target=_blank>© Collaboratori di OpenStreetMap</a></footer>
@@ -483,17 +483,17 @@ civicDetails();
 // Entries specify plaster, bay sequence, and optional façade type.
 const blocks={
 438772705:[0xe48473,'|||||','theatre'],
-438772568:[0xe6d6ba,'|'],438772570:[0xe0d5c2,'|RISTORANTE · ALBERGO|'],
+438772568:[0xe6d6ba,'|'],438772570:[0xd8c6b7,'|RISTORANTE · ALBERGO|'],
 438939964:[0xf2e5d6,'||','arch'],438770464:[0xe6d7bd,'|'],
 438770465:[0xe2c499,'||'],438939966:[0xe4ddca,'||RISTORANTE|','stonebase'],
-438746929:[0xeee6d4,'','whitechurch'],438939972:[0xe1d2b9,'|'],
+438746929:[0xeee6d4,'','whitechurch'],438939972:[0xbdb6a9,'|'],
 438939973:[0xf3e7d5,'|','arch'],438746934:[0xde9068,'|||||','arch'],
 438939974:[0xe4c3b4,'||||','credit'],438939975:[0xece3d6,'||||||'],
-438769217:[0xe1b087,'BAR|'],438746930:[0xe6cf9e,'||'],
+438769217:[0xcdbca7,'BAR|BAR|'],438746930:[0xe6cf9e,'||'],
 438769219:[0xe6cdab,'PRO LOCO'],438939982:[0xe7dacc,'||Maria Sport|'],
-438746924:[0xe9cf9e,'','suffragio'],438939981:[0xdedbc9,"BAR TAZZA D’ORO||",'sisal'],
+438746924:[0xe9cf9e,'','suffragio'],438939981:[0xe1b48a,"BAR TAZZA D’ORO||",'sisal'],
 438769220:[0xe1c59c,''],438754544:[0xd4c4ae,'|','etruria'],
-438754558:[0xe4aa97,'|||BAR|','weathered'],438754542:[0xcdb993,'Il Messaggero|PROFUMERIA|','news'],
+438754558:[0xd9937b,'GIOCHI|||BAR|','weathered'],438754542:[0xcdb993,'Il Messaggero|PROFUMERIA|','news'],
 438754560:[0xc89181,'|'],438754543:[0xd5a45d,'|TITO CAPRICCIOLI||PIZZERIA|BAR','hardware'],
 438754555:[0xcabda6,'||ALIMENTARI|FRUTTERIA|','grocer'],
 438754556:[0xe0a065,'||||||','cafe'],438754545:[0xc4784e,'vodafone||||||||','gateway'],
@@ -511,6 +511,32 @@ const blocks={
 438794058:[0xead6b8,'|'],438759306:[0xe18c52,'BAR LA LANTERNA||'],
 439798310:[0xe3c7ac,'Trattoria||','arch'],438756503:[0xeddabd,'||||','arch'],
 438756504:[0xe8c69e,'|'],438743996:[0xb5a28a,'','agostino']
+};
+// Ground-floor openings and first-floor balcony positions, west to east.
+// S grey shutter, B brown shutter, G grille, A arched timber, F fanlight,
+// D straight door, H half-round light. Dots preserve the shop or existing bay.
+// Each tuple also gives the shutter colour and optional lower wall finish.
+const survey2011={
+ 438772705:['DGDDGD','',0x563832,0xe68270],
+ 438772568:['DA','',0x704738,0xcabda9],
+ 438772570:['D.S','012',0x825c40,0xddd4c9],
+ 438939964:['AFG','',0x514839,0xe0e0d6],
+ 438770464:['DS','01',0x604735,0xd3c9b8],
+ 438770465:['AGD','',0x5e493f],
+ 438939966:['G.D','2',0x433f37],
+ 438939972:['BD','01',0x553b30,0xada99d],
+ 438939973:['AD','',0x604b36,0xe4dfd6],
+ 438746934:['AFDAGD','03',0x8e5737,0xd18d66],
+ 438939974:['GDDGD','',0x443f34],
+ 438939975:['AHHDGDA','',0x554539,0xe5ccab],
+ 438769217:['..D','1',0x75513b,0xc7b7a3],
+ 438746930:['DSG','',0x35352f,0xb7aa96],
+ 438769219:['.','',0x594634,0xe7d2ab],
+ 438939982:['DA.S','1',0x795442,0xdbc2a4],
+ 438939981:['.SS','1',0x725742,0xd49377],
+ 438769220:['DA','0',0x906344,0xe4be92],
+ 438754544:['..','',0x443d32,0xc2b7a7],
+ 438754558:['.DG.A','04',0x674137,0xcdbbab],
 };
 function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  const [tone,names,kind]=record,label=names.split('|')[j];
@@ -558,7 +584,9 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  'Trattoria':['#36363b','#f2deb4'],'BAR TABACCHI':['#f5e1b5','#356047']
  })[label]||['#efe3c9','#453832'];
  if(kind==='grocer'){paper='#fff6dd';ink=j===2?'#a23229':'#315d42'}
- if(kind==='news')plaque(label,j===0?2.77:3.26,j===0?1.86:2.33,j===0?.45:.54,paper,ink);
+ if(kind==='sisal'||label==='GIOCHI'||id===438769217){
+   if(kind==='sisal')plaque(label,2.52,w,.24,'#f1e7d0','#232630',1.25);
+  }else if(kind==='news')plaque(label,j===0?2.77:3.26,j===0?1.86:2.33,j===0?.45:.54,paper,ink);
  else if(!["Trattoria","TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
  if(kind==='grocer'){
   let depth=1.04+.14*((id*7+Math.floor(j/(2+id%3))*5)%11%3);
@@ -587,6 +615,7 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
    }
   }
  }
+ if(label==='GIOCHI')plaque(label,2.51,w,.23,'#eee1c8','#34271e',1.25);
  if(label==='GIONI')plaque('SOUVENIR',2.52,w,.3,paper,ink);
  if(label==='Sapori di Mare'){
   let map=paint(512,(g,N)=>{
@@ -604,14 +633,28 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  plaque('MOBILI   FERRAMENTA',3.19,pitch*.92,.55,'#c7b89e','#514536',.34,-pitch*1.22)
  }
 
+ if(kind==='sisal'&&j===1)plaque('GIOIE',2.45,1.08,.29,'#d49377','#443631',.39,pitch/2);
+ if(id===438769217&&j===0)plaque('BAR',2.46,1,.22,'#eccab7','#623c32',1.25);
  if(kind==='credit'&&j===2){
  plaque('BANCA DI CREDITO COOPERATIVO',4.54,10,.53,'#d7b49f','#343236');
  plaque('AMATRICE',3.97,6,.42,'#d7b49f','#343236')
  }
  if(kind==='etruria'){
  B(u,3.78,.41,pitch,.85,.85,0xb5ad9e);
- for(let side of [-1,1])B(u+side*pitch*.29,3.18,.38,.42,1.14,.55,0xb4a897,.35);
- if(!j)plaque('BancaEtruria',3.78,5,.64,'#c1baad','#24395c',.86,pitch*.5)
+ for(let side of [-1,1]){
+  const a=u+side*pitch*.33;
+  B(a,1.22,.39,.48,2.44,.78,0xb6ab99);
+  for(let k=0;k<8;k++)B(a,.24+k*.29,.79,.49,.022,.035,0x827965);
+  for(let dir of [-1,1]){
+   const b=a+dir*.28;
+   const brace=part(new T.BoxGeometry(.32,1.22,.64),0xafa596,x+c*b-s*.39,2.93,z+s*b+c*.39,scene);
+   brace.rotation.set(0,angle,-dir*.51,'YXZ');
+  }
+ }
+ if(!j){
+  plaque('BancaEtruria',3.78,4,.64,'#c1baad','#24395c',.86,-pitch*.5);
+  plaque('B',3.78,.6,.64,'#248562','#fff',.87,-pitch*.5-2.31)
+ }
  }
  if(kind==='rieti'){
  B(u,1.61,.34,pitch-.51,3.1,.19,0x232425);
@@ -692,6 +735,14 @@ for(let [id,H,P,name] of frontages){
  if(kind==='suffragio')B(L/2+side*3.1,8.48,.21,1.24,2.76,.18,0x514b42)
  }
  let arch=part(new T.RingGeometry(1.35,1.72,24,1,0,Math.PI),stoneTrim,x+c*L/2-s*.23,4,z+s*L/2+c*.23,scene);arch.rotation.y=angle;
+ for(let row=0;row<5;row++)for(let col=-1.5;col<=1.5;col++)
+  B(L/2+col*.51,.43+row*.7,.34,.45,.61,.09,0x683824);
+ for(let side of [-1,1])for(let y of [.38,3.78,4.03])
+  B(L/2+side*1.57,y,.28,.52,.18,.57,stoneTrim);
+ if(kind==='whitechurch'){
+  B(L/2,4.13,.25,3.89,.23,.55,stoneTrim);
+  B(L/2,5.51,.32,.52,.58,.34,stoneTrim);
+ }
  if(kind==='suffragio'){let med=part(new T.CircleGeometry(1,24),0xaa8060,x+c*L/2-s*.15,7.3,z+s*L/2+c*.15,scene);med.rotation.y=angle;med.scale.y=1.3}
  continue
  }
@@ -713,8 +764,9 @@ for(let [id,H,P,name] of frontages){
  }
  }
  let levels=Math.max(2,Math.round(H/3.55)),storey=H/levels;
+ const profile=known?survey2011[id]:undefined;
  if(front){
- B(L/2,storey/2,.03,L,storey,.09,bar?0xcbbba7:0xbcae9c);
+ B(L/2,storey/2,.03,L,storey,.09,profile?.[3]??(bar?0xcbbba7:0xbcae9c));
  B(L/2,storey,.12,L,.17,.25,stoneTrim);
  B(.14,H/2,.11,.09,H,.12,0x523b30);
  if(bar||id===438754545)for(let k=0;k<10;k++)for(let end of [.3,L-.3])B(end,k*.39+.2,.13,.61,.364,.26,0xd8c6ae);
@@ -745,6 +797,8 @@ for(let [id,H,P,name] of frontages){
  let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
  let top=Math.min(storey-.13,2.65+.14*(style%4));
  if(carriage){w=pitch-.56;top=3.45}
+ const opening=profile?.[0][slot];
+ if(profile)blind=profile[2];
  const edicola=known&&kind==='news';
  if(edicola){
   // Western end of the row is next to the bank. Distances along the wall in metres.
@@ -799,6 +853,24 @@ for(let [id,H,P,name] of frontages){
     if(k%3===1)B(a,y,.43,.09,.1,.09,k%2?0xb92427:0xf4cb76);
    }
   }
+ }else if(opening==='S'||opening==='B'){
+  const W=Math.min(pitch-.32,2.56);
+  B(u,1.4,.15,W+.24,2.8,.18,stoneTrim);
+  B(u,1.34,.26,W,2.68,.09,opening==='S'?0x888d90:0x684937);
+  for(let k=1;k<22;k++)B(u,k*.12,.32,W,.018,.024,opening==='S'?0x505456:0x42322b);
+  B(u,.13,.35,.29,.05,.06,metal);
+ }else if(opening==='H'||opening==='F'){
+  const R=Math.min(.76,pitch*.38),Y=opening==='H'?1.93:2.06;
+  for(const [r,m,d] of [[R+.15,0x9c9587,.18],[R,0x383432,.23]]){
+   const cap=part(new T.CircleGeometry(r,24,0,Math.PI),m,x+c*u-s*d,Y,z+s*u+c*d,scene);
+   cap.rotation.y=angle;
+   B(u,Y-(opening==='H'?.09:Y/2),d,r*2,opening==='H'?.19:Y,.065,m);
+  }
+  for(let k=-4;k<=4;k++){
+   const a=k*.31,b=u+Math.sin(a)*R/2;
+   part(new T.BoxGeometry(.032,R,.036),0x928478,x+c*b-s*.29,Y+Math.cos(a)*R/2,z+s*b+c*.29,scene).rotation.set(0,angle,-a,'YXZ');
+  }
+  if(opening==='F')for(let k=-3;k<=3;k++)B(u+k*R/4,1,.31,.033,2,.03,metal);
  }else if(shop){
  B(u,top/2,.11,w+.26,top,.18,stoneTrim);
  let display=bar&&j<3?1:cafe?5:(style+3*j)%6;
@@ -813,18 +885,18 @@ for(let [id,H,P,name] of frontages){
  if(word==='Maria Sport')display=2;
  panel(top/2-.06,.215,w,top-.12,shopTextures[display]);
  B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
- let canopy=known?(bar&&j<3||cafe||kind==='grocer'||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
+ let canopy=known?(word==='GIOCHI'||bar&&j<3||cafe||kind==='grocer'||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
  if(canopy){
  if(!known&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
  let aw=kind==="antiques"?0x847f79:word==='FARMACIA'?0x137969:kind==='antiques'?0x88868b:known&&!bar&&!cafe?0xe5d6bd:bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
- let depth=bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
+ let depth=kind==='sisal'||word==='GIOCHI'||id===438769217?1:bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
  if(id===438769217){
   const stripe=(pitch-.12)/15;
   for(let k=-7;k<=7;k+=2){
-   B(u+k*stripe,2.936,depth/2+.18,stripe,.016,depth+.13,0x923c32,.38);
-   B(u+k*stripe,2.81-depth*.19,depth+.2,stripe,.23,.022,0x923c32);
+   B(u+k*stripe,2.936,depth/2+.18,stripe,.016,depth+.13,0xc89283,.38);
+   B(u+k*stripe,2.81-depth*.19,depth+.2,stripe,.23,.022,0xc89283);
   }
  }else if(word==='BAR LA LANTERNA'){
   panel(2.81-depth*.19,depth+.2,pitch-.18,.22,lettering(word,'#efe4ce','#4b3027',(pitch-.18)/.22));
@@ -836,13 +908,13 @@ for(let [id,H,P,name] of frontages){
  let board=part(new T.PlaneGeometry(bar?1.12:.59,bar?.61:1.14),new T.MeshBasicMaterial({map:sign,side:T.DoubleSide}),x+c*u-s*1.03,bar?3.4:3.58,z+s*u+c*1.03,scene);board.rotation.y=angle+Math.PI/2;
  let back=board.clone();back.rotation.y+=Math.PI;back.material=board.material;back.position.x-=c*.01;back.position.z-=s*.01;scene.add(back);board.material.side=T.FrontSide;
  }
- }else if(!carriage&&(palazzo?slot!==2:j%3===1&&bays>2)){
+ }else if(!carriage&&(opening&&opening!=="."?opening==="G":palazzo?slot!==2:j%3===1&&bays>2)){
  B(u,1.72,.1,1.52,1.79,.16,stoneTrim);B(u,1.72,.2,1.28,1.54,.06,0x384347);
  for(let r=-3;r<=3;r++)B(u+r*.18,1.72,.27,.031,1.58,.04,metal);
  if(palazzo)for(let k=-2;k<=2;k++)B(u,1.72+k*.29,.28,1.27,.033,.05,metal);
  B(u,.89,.23,1.69,.13,.43,stoneTrim)
  }else{
- let arched=front&&pitch>2.6&&(kind==="arch"||kind==="gateway"&&slot===1||n%2===0);
+ let arched=opening&&opening!=="."?opening==="A":front&&pitch>2.6&&(kind==="arch"||kind==="gateway"&&slot===1||n%2===0);
  let y=arched?top-w/2:top-.12;
  B(u,y/2,.115,w+.28,y,.17,stoneTrim);B(u,y/2,.205,w,y,.085,wood);
  if(arched){
@@ -880,6 +952,11 @@ for(let [id,H,P,name] of frontages){
  if(edicola){
   if(slot===2)continue;
   balcony=false;y=4.26;h=1.27;
+ }
+ if(profile){
+  balcony=f===1&&profile[1].includes(String(slot));
+  h=balcony?storey*.75:Math.min(1.7,storey*.49);
+  y=balcony?storey+.19+h/2:(f+.46)*storey;
  }
  if(palazzo){balcony=f===1&&(slot===2||slot===3);h=balcony?storey*.8:1.75;y=balcony?storey+.18+h/2:(f+.45)*storey}
  B(u,y,.065,1.55,h+.24,.16,stoneTrim);
@@ -928,7 +1005,7 @@ for(let [id,H,P,name] of frontages){
   continue;
  }
  if(balcony&&!(kind==="credit"&&f===1)){
- let Y=y-h/2-.05,W=bar?pitch:2.16;
+ let Y=y-h/2-.05,W=bar||id===438772570?pitch:Math.min(2.16,pitch-.12);
  B(u,Y,.54,W,.16,1.08,stoneTrim);
  for(let k=0;k<12;k++)B(u+(k/11-.5)*W,Y+.55,1.04,.032,1,.04,metal);
  for(let Y2 of [.23,1.06])B(u,Y+Y2,1.04,W,.044,.05,metal);

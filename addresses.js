@@ -2,17 +2,17 @@
 // Entries specify plaster, bay sequence, and optional façade type.
 const blocks={
 438772705:[0xe48473,'|||||','theatre'],
-438772568:[0xe6d6ba,'|'],438772570:[0xe0d5c2,'|RISTORANTE · ALBERGO|'],
+438772568:[0xe6d6ba,'|'],438772570:[0xd8c6b7,'|RISTORANTE · ALBERGO|'],
 438939964:[0xf2e5d6,'||','arch'],438770464:[0xe6d7bd,'|'],
 438770465:[0xe2c499,'||'],438939966:[0xe4ddca,'||RISTORANTE|','stonebase'],
-438746929:[0xeee6d4,'','whitechurch'],438939972:[0xe1d2b9,'|'],
+438746929:[0xeee6d4,'','whitechurch'],438939972:[0xbdb6a9,'|'],
 438939973:[0xf3e7d5,'|','arch'],438746934:[0xde9068,'|||||','arch'],
 438939974:[0xe4c3b4,'||||','credit'],438939975:[0xece3d6,'||||||'],
-438769217:[0xe1b087,'BAR|'],438746930:[0xe6cf9e,'||'],
+438769217:[0xcdbca7,'BAR|BAR|'],438746930:[0xe6cf9e,'||'],
 438769219:[0xe6cdab,'PRO LOCO'],438939982:[0xe7dacc,'||Maria Sport|'],
-438746924:[0xe9cf9e,'','suffragio'],438939981:[0xdedbc9,"BAR TAZZA D’ORO||",'sisal'],
+438746924:[0xe9cf9e,'','suffragio'],438939981:[0xe1b48a,"BAR TAZZA D’ORO||",'sisal'],
 438769220:[0xe1c59c,''],438754544:[0xd4c4ae,'|','etruria'],
-438754558:[0xe4aa97,'|||BAR|','weathered'],438754542:[0xcdb993,'Il Messaggero|PROFUMERIA|','news'],
+438754558:[0xd9937b,'GIOCHI|||BAR|','weathered'],438754542:[0xcdb993,'Il Messaggero|PROFUMERIA|','news'],
 438754560:[0xc89181,'|'],438754543:[0xd5a45d,'|TITO CAPRICCIOLI||PIZZERIA|BAR','hardware'],
 438754555:[0xcabda6,'||ALIMENTARI|FRUTTERIA|','grocer'],
 438754556:[0xe0a065,'||||||','cafe'],438754545:[0xc4784e,'vodafone||||||||','gateway'],
@@ -30,6 +30,32 @@ const blocks={
 438794058:[0xead6b8,'|'],438759306:[0xe18c52,'BAR LA LANTERNA||'],
 439798310:[0xe3c7ac,'Trattoria||','arch'],438756503:[0xeddabd,'||||','arch'],
 438756504:[0xe8c69e,'|'],438743996:[0xb5a28a,'','agostino']
+};
+// Ground-floor openings and first-floor balcony positions, west to east.
+// S grey shutter, B brown shutter, G grille, A arched timber, F fanlight,
+// D straight door, H half-round light. Dots preserve the shop or existing bay.
+// Each tuple also gives the shutter colour and optional lower wall finish.
+const survey2011={
+ 438772705:['DGDDGD','',0x563832,0xe68270],
+ 438772568:['DA','',0x704738,0xcabda9],
+ 438772570:['D.S','012',0x825c40,0xddd4c9],
+ 438939964:['AFG','',0x514839,0xe0e0d6],
+ 438770464:['DS','01',0x604735,0xd3c9b8],
+ 438770465:['AGD','',0x5e493f],
+ 438939966:['G.D','2',0x433f37],
+ 438939972:['BD','01',0x553b30,0xada99d],
+ 438939973:['AD','',0x604b36,0xe4dfd6],
+ 438746934:['AFDAGD','03',0x8e5737,0xd18d66],
+ 438939974:['GDDGD','',0x443f34],
+ 438939975:['AHHDGDA','',0x554539,0xe5ccab],
+ 438769217:['..D','1',0x75513b,0xc7b7a3],
+ 438746930:['DSG','',0x35352f,0xb7aa96],
+ 438769219:['.','',0x594634,0xe7d2ab],
+ 438939982:['DA.S','1',0x795442,0xdbc2a4],
+ 438939981:['.SS','1',0x725742,0xd49377],
+ 438769220:['DA','0',0x906344,0xe4be92],
+ 438754544:['..','',0x443d32,0xc2b7a7],
+ 438754558:['.DG.A','04',0x674137,0xcdbbab],
 };
 function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  const [tone,names,kind]=record,label=names.split('|')[j];
@@ -77,7 +103,9 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  'Trattoria':['#36363b','#f2deb4'],'BAR TABACCHI':['#f5e1b5','#356047']
  })[label]||['#efe3c9','#453832'];
  if(kind==='grocer'){paper='#fff6dd';ink=j===2?'#a23229':'#315d42'}
- if(kind==='news')plaque(label,j===0?2.77:3.26,j===0?1.86:2.33,j===0?.45:.54,paper,ink);
+ if(kind==='sisal'||label==='GIOCHI'||id===438769217){
+   if(kind==='sisal')plaque(label,2.52,w,.24,'#f1e7d0','#232630',1.25);
+  }else if(kind==='news')plaque(label,j===0?2.77:3.26,j===0?1.86:2.33,j===0?.45:.54,paper,ink);
  else if(!["Trattoria","TITO CAPRICCIOLI","RISTORANTE · ALBERGO","RISTORANTE","BAR LA LANTERNA","Sapori di Mare"].includes(label))plaque(label,3.22,w,.41,paper,ink);
  if(kind==='grocer'){
   let depth=1.04+.14*((id*7+Math.floor(j/(2+id%3))*5)%11%3);
@@ -106,6 +134,7 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
    }
   }
  }
+ if(label==='GIOCHI')plaque(label,2.51,w,.23,'#eee1c8','#34271e',1.25);
  if(label==='GIONI')plaque('SOUVENIR',2.52,w,.3,paper,ink);
  if(label==='Sapori di Mare'){
   let map=paint(512,(g,N)=>{
@@ -123,14 +152,28 @@ function historicBay(B,x,z,c,s,angle,u,j,bays,pitch,id,record){
  plaque('MOBILI   FERRAMENTA',3.19,pitch*.92,.55,'#c7b89e','#514536',.34,-pitch*1.22)
  }
 
+ if(kind==='sisal'&&j===1)plaque('GIOIE',2.45,1.08,.29,'#d49377','#443631',.39,pitch/2);
+ if(id===438769217&&j===0)plaque('BAR',2.46,1,.22,'#eccab7','#623c32',1.25);
  if(kind==='credit'&&j===2){
  plaque('BANCA DI CREDITO COOPERATIVO',4.54,10,.53,'#d7b49f','#343236');
  plaque('AMATRICE',3.97,6,.42,'#d7b49f','#343236')
  }
  if(kind==='etruria'){
  B(u,3.78,.41,pitch,.85,.85,0xb5ad9e);
- for(let side of [-1,1])B(u+side*pitch*.29,3.18,.38,.42,1.14,.55,0xb4a897,.35);
- if(!j)plaque('BancaEtruria',3.78,5,.64,'#c1baad','#24395c',.86,pitch*.5)
+ for(let side of [-1,1]){
+  const a=u+side*pitch*.33;
+  B(a,1.22,.39,.48,2.44,.78,0xb6ab99);
+  for(let k=0;k<8;k++)B(a,.24+k*.29,.79,.49,.022,.035,0x827965);
+  for(let dir of [-1,1]){
+   const b=a+dir*.28;
+   const brace=part(new T.BoxGeometry(.32,1.22,.64),0xafa596,x+c*b-s*.39,2.93,z+s*b+c*.39,scene);
+   brace.rotation.set(0,angle,-dir*.51,'YXZ');
+  }
+ }
+ if(!j){
+  plaque('BancaEtruria',3.78,4,.64,'#c1baad','#24395c',.86,-pitch*.5);
+  plaque('B',3.78,.6,.64,'#248562','#fff',.87,-pitch*.5-2.31)
+ }
  }
  if(kind==='rieti'){
  B(u,1.61,.34,pitch-.51,3.1,.19,0x232425);

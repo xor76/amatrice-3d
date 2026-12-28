@@ -62,6 +62,14 @@ for(let [id,H,P,name] of frontages){
  if(kind==='suffragio')B(L/2+side*3.1,8.48,.21,1.24,2.76,.18,0x514b42)
  }
  let arch=part(new T.RingGeometry(1.35,1.72,24,1,0,Math.PI),stoneTrim,x+c*L/2-s*.23,4,z+s*L/2+c*.23,scene);arch.rotation.y=angle;
+ for(let row=0;row<5;row++)for(let col=-1.5;col<=1.5;col++)
+  B(L/2+col*.51,.43+row*.7,.34,.45,.61,.09,0x683824);
+ for(let side of [-1,1])for(let y of [.38,3.78,4.03])
+  B(L/2+side*1.57,y,.28,.52,.18,.57,stoneTrim);
+ if(kind==='whitechurch'){
+  B(L/2,4.13,.25,3.89,.23,.55,stoneTrim);
+  B(L/2,5.51,.32,.52,.58,.34,stoneTrim);
+ }
  if(kind==='suffragio'){let med=part(new T.CircleGeometry(1,24),0xaa8060,x+c*L/2-s*.15,7.3,z+s*L/2+c*.15,scene);med.rotation.y=angle;med.scale.y=1.3}
  continue
  }
@@ -83,8 +91,9 @@ for(let [id,H,P,name] of frontages){
  }
  }
  let levels=Math.max(2,Math.round(H/3.55)),storey=H/levels;
+ const profile=known?survey2011[id]:undefined;
  if(front){
- B(L/2,storey/2,.03,L,storey,.09,bar?0xcbbba7:0xbcae9c);
+ B(L/2,storey/2,.03,L,storey,.09,profile?.[3]??(bar?0xcbbba7:0xbcae9c));
  B(L/2,storey,.12,L,.17,.25,stoneTrim);
  B(.14,H/2,.11,.09,H,.12,0x523b30);
  if(bar||id===438754545)for(let k=0;k<10;k++)for(let end of [.3,L-.3])B(end,k*.39+.2,.13,.61,.364,.26,0xd8c6ae);
@@ -115,6 +124,8 @@ for(let [id,H,P,name] of frontages){
  let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
  let top=Math.min(storey-.13,2.65+.14*(style%4));
  if(carriage){w=pitch-.56;top=3.45}
+ const opening=profile?.[0][slot];
+ if(profile)blind=profile[2];
  const edicola=known&&kind==='news';
  if(edicola){
   // Western end of the row is next to the bank. Distances along the wall in metres.
@@ -169,6 +180,24 @@ for(let [id,H,P,name] of frontages){
     if(k%3===1)B(a,y,.43,.09,.1,.09,k%2?0xb92427:0xf4cb76);
    }
   }
+ }else if(opening==='S'||opening==='B'){
+  const W=Math.min(pitch-.32,2.56);
+  B(u,1.4,.15,W+.24,2.8,.18,stoneTrim);
+  B(u,1.34,.26,W,2.68,.09,opening==='S'?0x888d90:0x684937);
+  for(let k=1;k<22;k++)B(u,k*.12,.32,W,.018,.024,opening==='S'?0x505456:0x42322b);
+  B(u,.13,.35,.29,.05,.06,metal);
+ }else if(opening==='H'||opening==='F'){
+  const R=Math.min(.76,pitch*.38),Y=opening==='H'?1.93:2.06;
+  for(const [r,m,d] of [[R+.15,0x9c9587,.18],[R,0x383432,.23]]){
+   const cap=part(new T.CircleGeometry(r,24,0,Math.PI),m,x+c*u-s*d,Y,z+s*u+c*d,scene);
+   cap.rotation.y=angle;
+   B(u,Y-(opening==='H'?.09:Y/2),d,r*2,opening==='H'?.19:Y,.065,m);
+  }
+  for(let k=-4;k<=4;k++){
+   const a=k*.31,b=u+Math.sin(a)*R/2;
+   part(new T.BoxGeometry(.032,R,.036),0x928478,x+c*b-s*.29,Y+Math.cos(a)*R/2,z+s*b+c*.29,scene).rotation.set(0,angle,-a,'YXZ');
+  }
+  if(opening==='F')for(let k=-3;k<=3;k++)B(u+k*R/4,1,.31,.033,2,.03,metal);
  }else if(shop){
  B(u,top/2,.11,w+.26,top,.18,stoneTrim);
  let display=bar&&j<3?1:cafe?5:(style+3*j)%6;
@@ -183,18 +212,18 @@ for(let [id,H,P,name] of frontages){
  if(word==='Maria Sport')display=2;
  panel(top/2-.06,.215,w,top-.12,shopTextures[display]);
  B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
- let canopy=known?(bar&&j<3||cafe||kind==='grocer'||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
+ let canopy=known?(word==='GIOCHI'||bar&&j<3||cafe||kind==='grocer'||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
  if(canopy){
  if(!known&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
  let aw=kind==="antiques"?0x847f79:word==='FARMACIA'?0x137969:kind==='antiques'?0x88868b:known&&!bar&&!cafe?0xe5d6bd:bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
- let depth=bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
+ let depth=kind==='sisal'||word==='GIOCHI'||id===438769217?1:bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
  if(id===438769217){
   const stripe=(pitch-.12)/15;
   for(let k=-7;k<=7;k+=2){
-   B(u+k*stripe,2.936,depth/2+.18,stripe,.016,depth+.13,0x923c32,.38);
-   B(u+k*stripe,2.81-depth*.19,depth+.2,stripe,.23,.022,0x923c32);
+   B(u+k*stripe,2.936,depth/2+.18,stripe,.016,depth+.13,0xc89283,.38);
+   B(u+k*stripe,2.81-depth*.19,depth+.2,stripe,.23,.022,0xc89283);
   }
  }else if(word==='BAR LA LANTERNA'){
   panel(2.81-depth*.19,depth+.2,pitch-.18,.22,lettering(word,'#efe4ce','#4b3027',(pitch-.18)/.22));
@@ -206,13 +235,13 @@ for(let [id,H,P,name] of frontages){
  let board=part(new T.PlaneGeometry(bar?1.12:.59,bar?.61:1.14),new T.MeshBasicMaterial({map:sign,side:T.DoubleSide}),x+c*u-s*1.03,bar?3.4:3.58,z+s*u+c*1.03,scene);board.rotation.y=angle+Math.PI/2;
  let back=board.clone();back.rotation.y+=Math.PI;back.material=board.material;back.position.x-=c*.01;back.position.z-=s*.01;scene.add(back);board.material.side=T.FrontSide;
  }
- }else if(!carriage&&(palazzo?slot!==2:j%3===1&&bays>2)){
+ }else if(!carriage&&(opening&&opening!=="."?opening==="G":palazzo?slot!==2:j%3===1&&bays>2)){
  B(u,1.72,.1,1.52,1.79,.16,stoneTrim);B(u,1.72,.2,1.28,1.54,.06,0x384347);
  for(let r=-3;r<=3;r++)B(u+r*.18,1.72,.27,.031,1.58,.04,metal);
  if(palazzo)for(let k=-2;k<=2;k++)B(u,1.72+k*.29,.28,1.27,.033,.05,metal);
  B(u,.89,.23,1.69,.13,.43,stoneTrim)
  }else{
- let arched=front&&pitch>2.6&&(kind==="arch"||kind==="gateway"&&slot===1||n%2===0);
+ let arched=opening&&opening!=="."?opening==="A":front&&pitch>2.6&&(kind==="arch"||kind==="gateway"&&slot===1||n%2===0);
  let y=arched?top-w/2:top-.12;
  B(u,y/2,.115,w+.28,y,.17,stoneTrim);B(u,y/2,.205,w,y,.085,wood);
  if(arched){
@@ -250,6 +279,11 @@ for(let [id,H,P,name] of frontages){
  if(edicola){
   if(slot===2)continue;
   balcony=false;y=4.26;h=1.27;
+ }
+ if(profile){
+  balcony=f===1&&profile[1].includes(String(slot));
+  h=balcony?storey*.75:Math.min(1.7,storey*.49);
+  y=balcony?storey+.19+h/2:(f+.46)*storey;
  }
  if(palazzo){balcony=f===1&&(slot===2||slot===3);h=balcony?storey*.8:1.75;y=balcony?storey+.18+h/2:(f+.45)*storey}
  B(u,y,.065,1.55,h+.24,.16,stoneTrim);
@@ -298,7 +332,7 @@ for(let [id,H,P,name] of frontages){
   continue;
  }
  if(balcony&&!(kind==="credit"&&f===1)){
- let Y=y-h/2-.05,W=bar?pitch:2.16;
+ let Y=y-h/2-.05,W=bar||id===438772570?pitch:Math.min(2.16,pitch-.12);
  B(u,Y,.54,W,.16,1.08,stoneTrim);
  for(let k=0;k<12;k++)B(u+(k/11-.5)*W,Y+.55,1.04,.032,1,.04,metal);
  for(let Y2 of [.23,1.06])B(u,Y+Y2,1.04,W,.044,.05,metal);

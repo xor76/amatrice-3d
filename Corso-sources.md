@@ -44,3 +44,14 @@ This pass used the December 2011 observations above. The links preserve panorama
 ## Versione 020
 
 [Edicola, civico 86](Edicola.jpg) — [dicembre 2011](https://www.google.com/maps/@?api=1&map_action=pano&pano=rDYfZ9xi9OZ46HRY5gbCEw&heading=218.51&fov=75). Guardando la facciata, da sinistra, si distinguono il portone ad arco con oculo, la targa Il Tempo sopra la cassetta postale, la profumeria e la vetrina rialzata sotto Il Messaggero accanto alla banca. Il marchio della profumeria non è certo. Dimensioni, caratteri, merce e locandine sono interpretativi.
+
+## Versione 021 · tratto occidentale
+
+Rilettura delle panoramiche di dicembre 2011 elencate sopra. Altri riferimenti [90 SS260](https://www.google.com/maps/@?api=1&map_action=pano&pano=YqrgjEwLY837K2-71j1x3w) e il lato della banca nella vista del civico 86.
+
+- 136 e 130 — teatro rosa, portone e finestra con inferriata a raggiera, balconata sopra la serranda grigia, serranda marrone e due balconi, portale di San Giuseppe.
+- 112 — coppia di finestre semicircolari e, di fronte, tenda a righe e balconcino del bar.
+- 125 e 121 — portale del Suffragio, tenda Tazza d’Oro, scritta GIOIE fra le serrande, tenda GIOCHI oltre la traversa. Le posizioni rispetto ai confini catastali restano stimate.
+- 90 e 86 — sostegni biforcati della banca e insegna blu con simbolo verde.
+
+Le sequenze in survey2011 sono una ricostruzione per singola facciata. I tratti coperti, i piani superiori fuori campo, i colori e le misure sono approssimativi. Gli indirizzi di Google indicano la fotocamera.
