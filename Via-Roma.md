@@ -11,3 +11,11 @@ This pass uses the previously reviewed [Google Street View location](https://www
 | Tower 438785811 | Two pale memorial panels on the side facing the Corso. | Panel geometry only. No invented inscriptions. |
 
 The frontage widths, colours, fittings and interior displays are estimates. The dates predate the earthquake by several years and do not establish which businesses were still trading in August 2016.
+
+## TV-01 · Torre Civica, 95 Corso Umberto I
+
+User-shared Google Street View marker, December 2011. Panorama VmO-4q96_AV4UnDDweGNsQ, 42.6291627 N, 13.2891422 E, heading 29.19°, field of view 90°, tilt 92.83°.
+
+- Centre — rough brown-grey masonry. Two pale memorial panels with dark fasteners and a green-patinated eagle with spread wings above the central seam. A van obscures the base. Individual names cannot be reliably read.
+- Right — salmon plaster over pale stone cladding, brown shutters, long iron balcony on stone brackets, broken pediment above the balcony door. Burgundy scalloped awnings with pale piping and WINE BAR lettering. Stacked white chairs and planters.
+- Left — ochre plaster, narrow iron balconies, wall lanterns, hanging star and scroll decorations, white parking lines on dark paving. Shop lettering needs a closer view.
