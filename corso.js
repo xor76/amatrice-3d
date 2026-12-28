@@ -27,6 +27,18 @@ function lamp(x,z){
  cuboid(x+q,y-.31,z,.29,.11,.29,metal)
  }
 }
+// Low tiled wall between the fruit shop and Gioni.
+{
+ const wall=part(new T.PlaneGeometry(7.7,2.47),masonry,288.16,1.235,149.83,scene);
+ wall.rotation.y=Math.PI;
+ cuboid(288.16,2.52,149.97,7.76,.14,.53,0x824733);
+ for(let k=0;k<48;k++)cuboid(284.4+k*.16,2.61,149.96,.122,.11,.58,0xb36a4a);
+ for(const [r,m,z] of [[.98,0xb3a38b,149.76],[.78,0x56372e,149.66]]){
+  cuboid(288.16,.83,z,2*r,1.66,.08,m);
+  part(new T.CircleGeometry(r,28,0,Math.PI),m,288.16,1.66,z,scene).rotation.y=Math.PI;
+ }
+ for(let k=0;k<5;k++)cuboid(288.16,.27+k*.35,149.58,1.52,.04,.055,metal);
+}
 const palette=[0xe9c999,0xefdbbd,0xd38760,0xe6b3a2,0xf5cd82,0xdfc9af,0xe0b68a];
 for(let [id,H,P,name] of frontages){
  if(id===438743996)continue; // Dedicated Sant’Agostino model
@@ -83,8 +95,8 @@ for(let [id,H,P,name] of frontages){
  if(known){
  bays=record[1].split('|').length;pitch=L/bays;
  if(kind==='cafe'){bays=7;pitch=L/bays}
- if(kind==='palace'||kind==='stonebase'||kind==='antiques'||kind==='weathered'){
- let height=kind==='stonebase'?3.55:H-.18,width=kind==='antiques'?L/2:L;
+ if(id===438795098||id===438795101||kind==='palace'||kind==='stonebase'||kind==='antiques'||kind==='weathered'){
+ let height=kind==='stonebase'||id===438795101?3.55:H-.18,width=kind==='antiques'?L*.8:L;
  let wall=new T.PlaneGeometry(width,height),uv=wall.attributes.uv;
  for(let q=0;q<4;q++)uv.setXY(q,uv.getX(q)*width/5.4,uv.getY(q)*height/5.4);
  part(wall,masonry,x+c*width/2-s*.094,height/2,z+s*width/2+c*.094,scene).rotation.y=angle
@@ -123,6 +135,7 @@ for(let [id,H,P,name] of frontages){
  const palazzo=known&&kind==='palace';
  let w=shop?Math.min(1.95+style%3*.28,pitch-.38):Math.min(1.25+.19*(n%3),pitch-.24);
  let top=Math.min(storey-.13,2.65+.14*(style%4));
+ if(word==='Trattoria'){w=1.65;top=2.92}
  if(carriage){w=pitch-.56;top=3.45}
  const opening=profile?.[0][slot];
  if(profile)blind=profile[2];
@@ -198,25 +211,30 @@ for(let [id,H,P,name] of frontages){
    part(new T.BoxGeometry(.032,R,.036),0x928478,x+c*b-s*.29,Y+Math.cos(a)*R/2,z+s*b+c*.29,scene).rotation.set(0,angle,-a,'YXZ');
   }
   if(opening==='F')for(let k=-3;k<=3;k++)B(u+k*R/4,1,.31,.033,2,.03,metal);
- }else if(shop){
+ }else if(shop&&word!=='Trattoria'){
  B(u,top/2,.11,w+.26,top,.18,stoneTrim);
  let display=bar&&j<3?1:cafe?5:(style+3*j)%6;
  if(known){
   display=word==='PIZZERIA'||word==='ALIMENTARI'||word==='FRUTTERIA'?0:
    word==='PROFUMERIA'||word==='FARMACIA'||word==='ANTIQUARIATO MOBILI'||word==='BAR'?1:
-   word==='Il Messaggero'||word==='GIONI'?4:word==='PESCHERIA'||word==='Sapori di Mare'||kind==='etruria'?5:3;
+   word==='Il Messaggero'||word==='GIONI'?4:word==='PESCHERIA'||word==='Sapore di Mare'||kind==='etruria'?5:3;
   if(word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||bar&&j<3)display=1;
  }
  if(word==='Il Messaggero')display=6;
  if(word==='FRUTTERIA')display=7;
- if(word==='Maria Sport')display=2;
+ if(word==='Maria Sport'||word==='BIANCHERIA'||word==='Sì Moda')display=2;
+ if(kind==='hardware')display=slot<3?9:slot===5?8:10;
+ if(word==='FERRAMENTA')display=9;
+ if(word==='GIONI'||word==='CENTRO STAMPA & SERVIZI')display=11;
+ if(word==='ACCONCIATORE')display=12;
+ if(word==='Sapore di Mare'||word==='RISTORANTE'||word==='PESCHERIA'||word==='BAR LA LANTERNA'||word==='ARTE')display=10;
  panel(top/2-.06,.215,w,top-.12,shopTextures[display]);
  B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
  let canopy=known?(word==='GIOCHI'||bar&&j<3||cafe&&slot>=5||kind==='grocer'&&slot>=3||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
  if(canopy){
  if(!known&&style===6)B(u,2.68,.37,w,.24,.065,0xe3c583);
  let aw=kind==="antiques"?0x847f79:word==='FARMACIA'?0x137969:kind==='antiques'?0x88868b:known&&!bar&&!cafe?0xe5d6bd:bar?0x9c303e:cafe?0xf9edce:[0x587260,0xdcad61,0xaf4934][style%3];
- let depth=word==='BAR TABACCHI'?1:kind==='sisal'||word==='GIOCHI'||id===438769217?1:bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
+ let depth=word==='ACCONCIATORE'?1.43:word==='BAR TABACCHI'?1:kind==='sisal'||word==='GIOCHI'||id===438769217?1:bar?1.49:cafe?(j===0?1.04:1.32):1.04+.14*(style%3);
  B(u,2.88,depth/2+.18,pitch-.12,.09,depth+.13,aw,.38);
  B(u,2.81-depth*.19,depth+.16,pitch-.12,.23,.06,aw);
  if(word==='FARMACIA'||bar){
@@ -239,8 +257,14 @@ for(let [id,H,P,name] of frontages){
  }
  }else if(!carriage&&(opening&&opening!=="."?opening==="G":palazzo?slot!==2:j%3===1&&bays>2)){
  B(u,1.72,.1,1.52,1.79,.16,stoneTrim);B(u,1.72,.2,1.28,1.54,.06,0x384347);
- for(let r=-3;r<=3;r++)B(u+r*.18,1.72,.27,.031,1.58,.04,metal);
- if(palazzo)for(let k=-2;k<=2;k++)B(u,1.72+k*.29,.28,1.27,.033,.05,metal);
+ if(!palazzo)for(let r=-3;r<=3;r++)B(u+r*.18,1.72,.27,.031,1.58,.04,metal);
+ if(palazzo){
+  for(let side of [-1,1])for(let k=-2;k<=2;k++){
+   const a=u+k*.25;
+   part(new T.BoxGeometry(.033,1.56-Math.abs(k)*.35,.035),metal,x+c*a-s*.31,1.72,z+s*a+c*.31,scene).rotation.set(0,angle,side*.67,'YXZ');
+  }
+  B(u,.29,.15,.87,.41,.13,0x423e38);
+ }
  B(u,.89,.23,1.69,.13,.43,stoneTrim)
  }else{
  let arched=opening&&opening!=="."?opening==="A":front&&pitch>2.6&&(kind==="arch"||kind==="gateway"&&slot===1||n%2===0);
@@ -250,7 +274,15 @@ for(let [id,H,P,name] of frontages){
  for(let [rad,m,d] of [[w/2+.14,stoneTrim,.19],[w/2,wood,.24]]){
  let arch=part(new T.CircleGeometry(rad,26,0,Math.PI),m,x+c*u-s*d,y,z+s*u+c*d,scene);arch.rotation.y=angle}
  }
- if(carriage){
+ if(word==='Trattoria'){
+  for(let side of [-1,1]){
+   B(u+side*.4,y/2,.27,.76,y,.08,0x874624);
+   for(let k=0;k<3;k++)B(u+side*.4,.35+.69*k,.32,.6,.54,.07,0x69391f);
+   B(u+side*.1,1.05,.38,.07,.18,.09,0xb7884f);
+  }
+  part(new T.CircleGeometry(.71,28,0,Math.PI),0x241e1a,x+c*u-s*.31,y,z+s*u+c*.31,scene).rotation.y=angle;
+  B(u,y+.33,.34,.09,.72,.07,wood);
+ }else if(carriage){
   // Double timber leaves with a planked arch and two iron ring pulls.
   for(let k=0;k<16;k++){
    const a=w*((k+.5)/16-.5),h=y+Math.sqrt(w*w/4-(Math.abs(a)+w/32)**2);
@@ -291,11 +323,11 @@ for(let [id,H,P,name] of frontages){
   balcony=false;y=4.26;h=1.27;
  }
  if(profile){
-  balcony=f===1&&profile[1].includes(String(slot));
+  balcony=(f===1||id===438754588)&&profile[1].includes(String(slot));
   h=balcony?storey*.75:Math.min(1.7,storey*.49);
   y=balcony?storey+.19+h/2:(f+.46)*storey;
  }
- if(palazzo){balcony=f===1&&(slot===2||slot===3);h=balcony?storey*.8:1.75;y=balcony?storey+.18+h/2:(f+.45)*storey}
+ if(palazzo){balcony=f===1&&(slot===1||slot===4);h=balcony?storey*.8:1.75;y=balcony?storey+.18+h/2:(f+.45)*storey}
  B(u,y,.065,1.55,h+.24,.16,stoneTrim);
  B(u,y,.16,1.21,h,.08,[0x344048,0x5b6971,0x344146,0x807d72][(n+f)%4]);
  B(u,y,.21,.066,h,.04,wood);B(u,y+.19,.21,1.22,.058,.04,wood);
@@ -306,6 +338,11 @@ for(let [id,H,P,name] of frontages){
   continue;
  }
  if(!front)continue;
+ if(id===438795103||id===438795102){
+  B(u,y-h/2+.62,.49,1.46,.06,.06,metal);
+  for(let k=-5;k<=5;k++)B(u+.135*k,y-h/2+.29,.49,.027,.69,.038,metal);
+  continue;
+ }
  if((n+f)%5===0){
  B(u,y,.263,1.22,h,.075,blind);
  for(let r=1;r<12;r++)B(u,y-h/2+r*h/12,.309,1.17,.029,.02,0x302d29);
@@ -320,8 +357,8 @@ for(let [id,H,P,name] of frontages){
  if(n%2)B(u,y-h/2+.63,.5,1.44,.05,.05,metal)
  }
  // December 2011: grilled openings and a projecting stone balustrade.
- if(palazzo&&f===1&&(slot===2||slot===3)){
-  const Y=storey+.08,W=pitch;
+ if(palazzo&&f===1&&(slot===1||slot===4)){
+  const Y=storey+.08,W=Math.min(pitch,2.77);
   B(u,Y,.74,W,.22,1.48,stoneTrim);
   B(u,Y+.2,1.32,W,.15,.28,0xb6a48c);
   B(u,Y+1.06,1.32,W,.14,.31,stoneTrim);
@@ -336,9 +373,10 @@ for(let [id,H,P,name] of frontages){
    B(u+side*W*.33,Y-.53,.38,.22,.21,.56,stoneTrim);
    B(u+side*W*.48,Y+.59,1.32,.19,1,.28,stoneTrim);
   }
-  let end=u+(j<3?-1:1)*(W/2-.08);
+  for(let end of [u-W/2+.08,u+W/2-.08]){
   B(end,Y+1.06,.74,.24,.14,1.38,stoneTrim);
   for(let k=0;k<4;k++)B(end,Y+.56,.38+k*.26,.14,.98,.14,stoneTrim);
+  }
   continue;
  }
  if(balcony&&!(kind==="credit"&&f===1)){

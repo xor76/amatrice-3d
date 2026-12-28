@@ -64,3 +64,16 @@ Le sequenze in survey2011 sono una ricostruzione per singola facciata. I tratti 
 - Vista 50 verso ovest — tenda verde della farmacia.
 
 I testi piccoli, gli arredi, l’esatta profondità delle vetrine e la suddivisione delle botteghe restano indicativi.
+
+## Versione 023 · tratto orientale
+
+Verifica incrociata delle viste di dicembre 2011 in entrambi i sensi. Le indicazioni si riferiscono alle panoramiche in tabella, non alla numerazione ricostruita.
+
+- 50 e 46 — Antiquariato Mobili, Acconciatore sotto la tenda grigia, nicchia e porta nel muro di pietra. Sul lato opposto, Frutteria, portoncino ad arco e serrande sotto balconi sovrapposti.
+- 59 — Alimentari su fondo blu, Elettrosystem con grata chiara, portale e finestra a lunetta. Di fronte, muretto con coppi e porta fra Frutteria e Gioni.
+- 18 e 29 — Vittoria Assicurazioni, Ferramenta e Centro Stampa & Servizi. Sul palazzo due portali con balconi distinti e due finestre con grate diagonali fra loro. Scritta ALEX nel fabbricato giallo.
+- 8 e 6 — correzione della precedente lettura in «Sapore di Mare». Serranda con avvisi, trattoria con portone di legno e piante, tenda del Bar La Lanterna. Le scritte illeggibili sono omesse.
+
+Le viste di scorcio consentono di stimare ordine e materiali, ma non di assegnare con certezza ogni apertura a un edificio. In particolare i tratti residenziali fra Gioni e il palazzo e dopo la trattoria sono indicativi. Le facciate laterali non sono state rilevate.
+
+Le vetrine di pasticceria, ferramenta, parrucchiere e souvenir sono illustrazioni di fantasia coerenti con il tipo di attività. Per il confronto nel menu scegliere Caffè Patrizia, Gioni e muro in pietra, Vittoria e Ferramenta oppure Sapore di Mare.

@@ -1,5 +1,5 @@
 // Reusable illustrated display windows. These are generic trades, not a shop census.
-const shopPaints=['#592e27','#304e46','#633a2c','#253745','#873d3d','#534a39','#483839','#38513e'];
+const shopPaints=['#592e27','#304e46','#633a2c','#253745','#873d3d','#534a39','#483839','#38513e','#844133','#544635','#674329','#845336','#403c3d'];
 const shopTextures=shopPaints.map((frame,i)=>paint(384,(c,N)=>{
  function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
  rect(0,0,N,N,frame);
@@ -10,7 +10,51 @@ const shopTextures=shopPaints.map((frame,i)=>paint(384,(c,N)=>{
  rect(x,16,2,34,'#161516');rect(x-12,50,26,6,'#ffd991');
  let halo=c.createRadialGradient(x,58,1,x,58,49);halo.addColorStop(0,'#ffdc8777');halo.addColorStop(1,'#ffdc8700');rect(x-50,16,100,95,halo)
  }
- if(i===6){
+ if(i===8){
+  // Pastry counter with brass rails.
+  rect(15,162,352,165,'#594534');
+  for(let row=0;row<3;row++){
+   const y=197+row*52;
+   rect(15,y,352,6,'#cfb26e');
+   for(let j=0;j<7;j++){
+    const x=41+j*49;
+    c.fillStyle=['#b66a34','#e4bc7c','#763e2a'][(j+row)%3];
+    c.beginPath();c.ellipse(x,y-10,19,10,0,0,7);c.fill();
+    rect(x-9,y-19,18,4,'#ffdea4');
+   }
+  }
+ }else if(i===9){
+  // Tool board.
+  rect(14,101,356,219,'#79624b');
+  for(let j=0;j<8;j++){
+   const x=31+j*43;
+   rect(x,126,8,79,j%2?'#e7b271':'#a63827');
+   rect(x-12,122,32,14,'#b3bfc0');
+   rect(x-7,246,30,54,['#ad4e36','#ceb47b','#46615d'][j%3]);
+   rect(x-9,241,34,7,'#c7c6ba');
+  }
+ }else if(i===10){
+  // Timber glazed entrance with notices.
+  rect(13,102,358,223,'#352822');
+  for(let x of [22,201]){
+   rect(x,110,159,166,'#504340');
+   rect(x,282,159,35,'#744932');
+   rect(x+71,186,35,57,'#ffecd3');
+   rect(x+74,194,29,9,'#ac3925');
+  }
+ }else if(i===11){
+  for(let row=0;row<3;row++)for(let j=0;j<6;j++){
+   let x=22+j*57,y=104+row*74;
+   rect(x,y,49,64,'#f1e4c4');
+   rect(x+3,y+3,43,39,['#538198','#99523d','#738052'][(j+row)%3]);
+   rect(x+7,y+49,34,4,'#756347');
+   rect(x-6,y+62,58,8,frame);
+  }
+ }else if(i===12){
+  rect(33,104,121,161,'#b7bbaa');rect(38,109,111,151,'#758888');
+  rect(179,165,149,91,'#662e25');rect(195,254,119,35,'#8e4838');
+  rect(247,289,14,30,'#d7cdb1');rect(219,314,70,6,'#d7cdb1');
+ }else if(i===6){
   for(let row=0;row<3;row++){
    for(let j=0;j<7;j++){
     const x=21+j*49,y=88+row*79;
