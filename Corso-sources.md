@@ -83,3 +83,7 @@ Le vetrine di pasticceria, ferramenta, parrucchiere e souvenir sono illustrazion
 ## Versione 024
 
 [44 prospetti laterali](laterali.json) associati alle viste L01–L27. Ogni riga indica riferimento, orientamento della parete, finitura, sequenza di aperture e balconi. Sono ricostruzioni indicative, anche nei casi in cui un unico punto di ripresa mostra più edifici. Quote, piani alti e confini dei negozi restano stimati. Le decorazioni natalizie appartengono alla scena di dicembre.
+
+## Versione 025
+
+Altri 26 prospetti in via dei Bastioni, via Teatro Vecchio, via della Madonnella e via Garibaldi. [Registro aggiornato](Laterali.md) con 40 viste da 33 punti. I numeri L28–L40 includono anche riferimenti di contesto privi di un prospetto dedicato. Le sequenze sono interpretazioni, in particolare per aperture non visibili, balconi e finiture.

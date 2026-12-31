@@ -58,7 +58,7 @@ for(let [id,H,P,name] of frontages){
  });
  let principal=edges.filter(e=>e.L>3).sort((a,b)=>a.near-b.near)[0];
  const lane=laneSurvey[id];
- const sideEdge=lane&&edges.filter(e=>({S:e.c,N:-e.c,E:-e.s,W:e.s})[lane[1]]>.8)
+ const sideEdge=lane&&edges.filter(e=>({S:e.c,N:-e.c,E:-e.s,W:e.s,NE:-(e.c+e.s)*.707,SW:(e.c+e.s)*.707})[lane[1]]>.8)
   .sort((a,b)=>b.L-a.L)[0];
  for(let e of edges){
  const {x,z,L,c,s,near}=e;

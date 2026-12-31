@@ -2,7 +2,7 @@
 // G grille, D timber door, A arch, F grilled arch, S/B roller, M salon,
 // E beauty shop, P pharmacy, V games room. L08 has the butcher at the corner.
 const laneSurvey=LANE_DATA;
-const finishes={stone:0xb4a48b,white:0xeee7d9,sand:0xd9bf99,coral:0xd98968,
+const finishes={brick:0xbd7655,stone:0xb4a48b,white:0xeee7d9,sand:0xd9bf99,coral:0xd98968,
  peach:0xe6b69b,gold:0xe3b469,grey:0xc2bdb2};
 function laneFace(B,e,H,id,record){
  const [ref,dir,tone,pattern,balconies]=record;
@@ -20,9 +20,9 @@ function laneFace(B,e,H,id,record){
   place(new T.IcosahedronGeometry(.2,1),0x415633,u,y+.38,d);
   for(let k=-1;k<=1;k++)B(u+k*.12,y+.53,d,.092,.1,.11,k?0xc9283d:0xf65e74);
  }
- function grille(u,y,w,h,d){
-  for(let r=-3;r<=3;r++)B(u+w*r/8,y,d,.028,h,.032,metal);
-  for(let r=-2;r<=2;r++)B(u,y+r*h/5,d,w,.03,.035,metal);
+ function grille(u,y,w,h,d,tint=metal){
+  for(let r=-3;r<=3;r++)B(u+w*r/8,y,d,.028,h,.032,tint);
+  for(let r=-2;r<=2;r++)B(u,y+r*h/5,d,w,.03,.035,tint);
  }
  if(tone==='stone'){
   const geo=new T.PlaneGeometry(L,H),uv=geo.attributes.uv;
@@ -31,6 +31,12 @@ function laneFace(B,e,H,id,record){
  }else{
   B(L/2,H/2,.05,L,H,.045,finishes[tone]);
   B(L/2,.47,.093,L,.94,.045,tone==='coral'?0x998e84:0xb3a99b);
+ }
+ if(tone==='brick')for(let k=1;k<H/.21;k++)B(L/2,k*.21,.086,L,.016,.018,0xefbc94);
+ if(ref==='L39'&&dir==='N'){
+  const geo=new T.PlaneGeometry(L,1.55),uv=geo.attributes.uv;
+  for(let k=0;k<4;k++)uv.setXY(k,uv.getX(k)*L/4,uv.getY(k)*.4);
+  place(geo,masonry,L/2,.775,.124);
  }
  B(.13,H/2,.17,.085,H,.09,0x684f41);
  for(let i=0;i<pattern.length;i++){
@@ -44,7 +50,7 @@ function laneFace(B,e,H,id,record){
   B(u,base,.235,w,h,.066,code==='D'||code==='A'?0x593724:0x353c3e);
   if(arch)for(const [r,m,d] of [[w/2+.13,trim,.218],[w/2,0x332c28,.255]])
    place(new T.CircleGeometry(r,24,0,Math.PI),m,u,h,d);
-  if('GF'.includes(code))grille(u,base,w,h,.32);
+  if('GF'.includes(code))grille(u,base,w,h,.32,ref==='L40'?0x23614c:metal);
   if('AD'.includes(code)&&!(ref==='L16'&&i<3)){
    for(let side of [-1,1]){
     for(let k=0;k<3;k++)B(u+side*w*.24,h*(k+.5)/3,.286,w*.4,h*.26,.044,0x754933);
@@ -56,7 +62,7 @@ function laneFace(B,e,H,id,record){
    }
   }
   if(salon||'SB'.includes(code)){
-   B(u,h/2,.29,w,h,.06,code==='B'?0x864939:0x818583);
+   B(u,h/2,.29,w,h,.06,ref==='L33'?0x396047:code==='B'?0x864939:0x818583);
    for(let k=.14;k<h;k+=.14)B(u,k,.33,w,.016,.024,0x484441);
    if(salon)pot(u-w*.55,0,.49);
   }
@@ -97,17 +103,17 @@ function laneFace(B,e,H,id,record){
    B(u,cy,.3,.065,wh,.045,0x604231);
    B(u,cy-wh/2,.32,1.45,.09,.38,trim);
    if(pitch>2.54&&tone!=='stone')for(let side of [-1,1]){
-    const a=u+side*.92,tint=['L04','L26'].includes(ref)?0x355d49:ref==='L22'?0x617784:0x67493b;
+    const a=u+side*.92,tint=['L04','L26','L35','L40'].includes(ref)?0x355d49:ref==='L22'?0x617784:0x67493b;
     B(a,cy,.19,.53,wh,.09,tint);
     for(let k=-4;k<=4;k++)B(a,cy+k*wh/10,.25,.49,.026,.03,metal);
    }
    if(balcony){
-    const span=ref==='L19'||ref==='L27'?pitch:Math.min(2.42,pitch-.1);
+    const span=['L19','L27','L35','L38'].includes(ref)?pitch:Math.min(2.42,pitch-.1);
     B(u,Y,.5,span,.15,1,trim);
     B(u,Y+1,.97,span,.064,.06,metal);
     for(let k=0;k<12;k++)B(u+span*(k/11-.5),Y+.51,.97,.027,.99,.032,metal);
     for(let side of [-1,1])B(u+side*span/2,Y+1,.57,.047,.05,.84,metal);
-    if(ref==='L01'||ref==='L04')pot(u+.43,Y+.1,.72);
+    if(['L01','L04','L28','L29','L38'].includes(ref))pot(u+.43,Y+.1,.72);
    }
   }
  }

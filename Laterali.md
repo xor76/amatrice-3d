@@ -1,10 +1,10 @@
 # Amatrice · facciate laterali del Corso
 
-[Registro CSV](Laterali.csv) · 27 viste orientate da 22 punti di ripresa Google Street View. Aprire il codice di una vista per tornare alla panoramica. Controllare il mese in Google Maps prima di usare la foto.
+[Registro CSV](Laterali.csv) · 40 viste orientate da 33 punti di ripresa Google Street View. Aprire il codice di una vista per tornare alla panoramica. Controllare il mese in Google Maps prima di usare la foto.
 
 Le due colonne seguono lo sguardo della fotocamera. Possono descrivere parti dello stesso edificio o edifici già visibili dalla vista precedente. Le coordinate e il numero indicano il punto di ripresa. Solo i civici citati nelle descrizioni sono stati letti sulle facciate. Nel CSV «Vai Nicola Rosei» riproduce la dicitura di Maps, da verificare sulla cartografia storica.
 
-Il rilievo è parziale. Le viste di luglio integrano la serie di dicembre sul Corso. Sono escluse le immagini successive al sisma incontrate verso via dei Bastioni e all’attraversamento presso BancaEtruria. Restano da verificare il proseguimento a sud della banca, le parti nascoste dalle auto, i piani alti fuori campo e gli intervalli fra le riprese. Nessuna misura ricavata per interpolazione.
+Il rilievo è parziale. Le viste di luglio integrano la serie di dicembre sul Corso. Le viste L28–L30 documentano via dei Bastioni nel 2011. Le riprese successive al sisma sono escluse. Restano da verificare il proseguimento a sud della banca, le parti nascoste dalle auto, i piani alti fuori campo e gli intervalli fra le riprese. Nessuna misura ricavata per interpolazione.
 
 
 ## Piazza e via Luigi Spinosi
@@ -58,3 +58,31 @@ Il rilievo è parziale. Le viste di luglio integrano la serie di dicembre sul Co
 | [L25](https://www.google.com/maps/@?api=1&map_action=pano&pano=3wCocPakzoN0cL027IYcPw&heading=288&fov=90) | Via Antonio Nibbi 15 · 288° | 2011-07 | Intonaco grigio consumato, finestre inferriate in pietra, arco stretto con apertura sovrastante. | Pietra irregolare a vista, porta con stipiti in laterizio, grata e sporto in legno. |
 | [L26](https://www.google.com/maps/@?api=1&map_action=pano&pano=oNSWvgpmoOUNHST0qcwh8Q&heading=288&fov=90) | Via Antonio Nibbi 36 · 288° | 2011-07 | Rosa antico con zoccolo marrone, finestre alte a persiane verdi, piccole grate quadrate e arco stretto. | Parete lunga in pietra, aperture rettangolari inferriate e cornici chiare. Poi autorimessa. |
 | [L27](https://www.google.com/maps/@?api=1&map_action=pano&pano=QmDJhvjLPtLizpWUwK1Akw&heading=288&fov=90) | Via Antonio Nibbi 42 · 288° | 2011-07 | Di fronte, casa rosa e pesca con balcone lungo, tre aperture a tapparella e grate al piano terra. | Intonaco grigio, balcone incassato e oscuranti in legno. Scala e cancellata alla fine del vicolo. |
+
+## Verso Sant’Agostino
+
+| Vista | Fotocamera | Mese | Sinistra | Destra |
+|---|---|---|---|---|
+| [L28](https://www.google.com/maps/@?api=1&map_action=pano&pano=cud6fgrtGHc0yT_8lb_-7w&heading=144&fov=90) | Via Luigi Spinosi 2 · 144° | 2011-07 | Angolo pesca con pietra a vista, arco con serranda bruna, poi muratura grigia con arco tamponato. | Intonaco crema, archi in pietra, vasi sulle finestre, balconi e panni stesi. |
+| [L29](https://www.google.com/maps/@?api=1&map_action=pano&pano=A7uEjkxakGzE-uB4tZDdjA&heading=144&fov=90) | Via dei Bastioni 13 · 144° | 2011-07 | Intonaco bianco, arco largo con portone di legno e arco stretto con porta rossa, persiane rosse. Segue pietra. | Intonaco rosso, balcone bombato con fiori, poi edificio bianco con angoli in pietra e cancello. |
+| [L30](https://www.google.com/maps/@?api=1&map_action=pano&pano=wjs6on_6Adzxj2QTnQZq-w&heading=144&fov=90) | Via dei Bastioni 8 · 144° | 2011-07 | Portale di Sant’Agostino, archivolti concentrici, colonnine, legno a riquadri e rampa. | Attraversamento di fronte al giardino con recinzione, bacheche e alberi alti. |
+
+## Via Roma, Teatro Vecchio e Madonnella
+
+| Vista | Fotocamera | Mese | Sinistra | Destra |
+|---|---|---|---|---|
+| [L31](https://www.google.com/maps/@?api=1&map_action=pano&pano=hKNCSc6zoeroCXYYZEvHIQ&heading=182&fov=90) | Via Roma 47 · 182° | 2011-07 | Intonaco crema, civico 36, porte di legno con lunette in ferro, balconi e fioriere. | Edificio rosa con cornici sagomate alle finestre, persiane scure e fascia in pietra. |
+| [L32](https://www.google.com/maps/@?api=1&map_action=pano&pano=Sr02QCwRE1ONCD-QUel_dg&heading=182&fov=90) | Via Garibaldi 46 · 182° | 2011-07 | Intonaco grigio, portone rettangolare, grate a filo e lanterna. | Piano terra in pietra, arco, lunga balconata verde e tenda bianca. Abside sul fondo. |
+| [L33](https://www.google.com/maps/@?api=1&map_action=pano&pano=Sr02QCwRE1ONCD-QUel_dg&heading=288&fov=90) | Via Garibaldi 46 · 288° | 2011-07 | Civico 57, serranda verde sotto coppi, mattoni e pietra con apertura chiusa in legno. | Parete pesca, basamento ruvido, finestra con grata e balconcino. |
+| [L34](https://www.google.com/maps/@?api=1&map_action=pano&pano=okm6WEyFKqpht_PSRaFAog&heading=288&fov=90) | Via Teatro Vecchio 8 · 288° | 2011-07 | Pietra e mattoni, portone arcuato con listoni orizzontali e aperture profonde. | Parete pesca con grata e poi facciata grigia con balcone. |
+| [L35](https://www.google.com/maps/@?api=1&map_action=pano&pano=bBhQwPDyB1xW9rO186t5zQ&heading=288&fov=90) | Via Teatro Vecchio 13 · 288° | 2011-07 | Intonaco rosa spento, persiane verdi, fioriere e ingresso arretrato. | Balcone lungo con ringhiera lavorata, portone bruno, poi balconi moderni scuri. |
+| [L36](https://www.google.com/maps/@?api=1&map_action=pano&pano=pVC8z2vsb2YtWNzdKr5oCw&heading=288&fov=90) | Via della Madonnella 33 · 288° | 2011-07 | Mattoni rossi e lanterna. Seguono case basse in pietra con scuri in legno e coppi. | Parete chiara con edera, finestrella alta con grata, travicelli a vista. |
+
+## Via Garibaldi verso est
+
+| Vista | Fotocamera | Mese | Sinistra | Destra |
+|---|---|---|---|---|
+| [L37](https://www.google.com/maps/@?api=1&map_action=pano&pano=Sr02QCwRE1ONCD-QUel_dg&heading=106&fov=90) | Via Garibaldi 46 · 106° | 2011-07 | Parete bianca con conci angolari in rilievo e zoccolo in pietra. | Muro grigio con apertura alta, poi edifici chiari e gialli. Pavimentazione rossa con bordi grigi. |
+| [L38](https://www.google.com/maps/@?api=1&map_action=pano&pano=pxgMRcfu2q-0eP0YuDCu8A&heading=106&fov=90) | Via Garibaldi 22 · 106° | 2011-07 | Rimessa e balconi a barre orizzontali, poi giallo ocra, cornici bianche e scuri in legno. | Cancello nero sagomato, edificio crema con balconata di gerani rossi sopra la rimessa. |
+| [L39](https://www.google.com/maps/@?api=1&map_action=pano&pano=fHaA2kPMdHshGlpxmrrOFQ&heading=106&fov=90) | Via Garibaldi 17 · 106° | 2011-07 | Intonaco giallo, infissi lignei e fioriere rosa, ingresso con cornice grigia. | Intonaco bianco su pietra grezza, finestra inferriata e arco con mensole e rilievo in chiave. |
+| [L40](https://www.google.com/maps/@?api=1&map_action=pano&pano=lKtXEQ8KBPbvBoaeBM1PiA&heading=106&fov=90) | Via Garibaldi 9 · 106° | 2011-07 | Case bianche e pesca con profonde aperture rettangolari e serrande brune. | Facciata beige con grate e persiane verdi. In fondo pietra con due oculi. |
