@@ -1,6 +1,6 @@
 # Amatrice 3D
 
-[Explore the historic centre](https://xor76.github.io/amatrice-3d/) or open index.html offline. **Walk Corso** follows the street from the western bend to the eastern edge of the model. Drag to stop and look around. Choose **Palazzo Comunale** and walk straight ahead toward Piazza Orsini.
+[Explore the historic centre](https://xor76.github.io/amatrice-3d/). **Walk Corso** follows the street from the western bend to the eastern edge of the model. Drag to stop and look around. Choose **Palazzo Comunale** and walk straight ahead toward Piazza Orsini.
 
 ![Corso Umberto I](Corso.jpg)
 
@@ -16,7 +16,7 @@ Google Street View at 95 Corso Umberto I (42.62916, 13.28914), September 2008 an
 
 ## Build
 
-Run python refine.py with Shapely installed to rebuild index.html. The viewer combines viewer, corso.js, streets.py, municipio.js, tower, data, three.js and LICENSE. Run python pack.py first if changing geometry in streets.py or the map data. See README.txt for the original Minecraft export and additional Python dependencies. The architectural refinements are specific to the browser edition.
+Run python refine.py with Shapely and NumPy installed to rebuild index.html and tiles/. The viewer combines viewer, corso.js, streets.py, municipio.js, tower, data, three.js and LICENSE. Run python pack.py first if changing geometry in streets.py or the map data. See README.txt for the original Minecraft export and additional Python dependencies. The architectural refinements are specific to the browser edition.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. LICENSE covers Three.js.
 
@@ -60,3 +60,9 @@ Select **Monti della Laga** for an elevated, narrower-angle view. The same 3D te
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. [Dataset and licence](https://registry.opendata.aws/copernicus-dem/).
 
 To regenerate terrain.json, run python terrain.py with the downloaded GeoTIFF path, then python refine.py. Requires gdal_translate, NumPy, SciPy and Pillow. Normal viewer builds use the checked-in terrain.json.
+
+## Local building detail (026)
+
+Serve the repository with `python3 -m http.server 8000` and open http://localhost:8000/. Deploy `index.html` and `tiles/` together. Opening the HTML directly from disk prevents the browser from fetching the building files.
+
+The viewer requests 48 m cells intersecting a 62 m radius around the camera (46 m on narrow screens or coarse pointers). A 12 m buffer keeps loaded cells available during small reversals. Above 65 m only the simplified skyline and shared scenery remain. The street network, landmarks, terrain and collision map stay available throughout. Materials, glass reflections and surface wear are procedural interpretations.

@@ -43,18 +43,21 @@ dialog{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;padding:20px
 THREEHERE
 </script><script>
 async function start(){
-const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(73,1,.08,1600),r=new T.WebGLRenderer({antialias:true}),el=r.domElement;
+const T=THREE;let scene=new T.Scene();const cam=new T.PerspectiveCamera(73,1,.08,1600),r=new T.WebGLRenderer({antialias:true}),el=r.domElement;
 document.body.append(el);scene.fog=new T.FogExp2(0xdce9ec,.0027);
 const raw=Uint8Array.from(atob('DATAHERE'),c=>c.charCodeAt(0)),a=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-const n=(a.length-147456)/9,pos=new Float32Array(n*12),col=new Uint8Array(n*12),ind=new Uint32Array(n*6);
+function voxelMesh(a){
+const n=a.length/9,pos=new Float32Array(n*12),col=new Uint8Array(n*12),ind=new Uint32Array(n*6);
 const faces=[[0,1,0,0,1,1,1,1,1,1,1,0],[0,0,1,1,0,1,1,1,1,0,1,1],[1,0,0,0,0,0,0,1,0,1,1,0],[1,0,1,1,0,0,1,1,0,1,1,1],[0,0,0,0,0,1,0,1,1,0,1,0]];
-for(let i=0,j=147456;i<n;i++,j+=9){
+for(let i=0,j=0;i<n;i++,j+=9){
 let x=a[j]+256*a[j+1],z=a[j+2]+256*a[j+3],y=a[j+4]-1,k=a[j+5],f=faces[k],s=[1,.85,.96,.72,.95][k];
 for(let q=0;q<12;q++){let d=q%3;pos[12*i+q]=f[q]+(d===0?x:d===1?y:z);col[12*i+q]=255*Math.pow(a[j+6+d]*s/255,2.2)}
 let b=i*4;ind.set([b,b+1,b+2,b,b+2,b+3],6*i)}
 let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3,true));g.setIndex(new T.BufferAttribute(ind,1));
+return new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,color:0xb6b6b6}))
+}
 function mesh(g,m,x,y,z){let obj=new T.Mesh(g,new T.MeshBasicMaterial(m));obj.position.set(x,y,z);scene.add(obj);return obj}
-mesh(g,{vertexColors:true},0,0,0);
+
 mesh(new T.PlaneGeometry(518,294),{color:0x96a872},256,-.08,144).rotation.x=-Math.PI/2;
 MONTI_HERE
 let clock=document.createElement('canvas');clock.width=clock.height=256;let c=clock.getContext('2d');c.fillStyle='#ffedcd';c.fillRect(0,0,256,256);c.translate(128,128);c.fillStyle='#302c28';for(let i=0;i<12;i++){c.fillRect(-4,-118,8,21);c.rotate(Math.PI/6)}c.rotate(-1);c.fillRect(-6,-65,12,70);c.rotate(2);c.fillRect(-4,-91,8,95);
@@ -115,7 +118,7 @@ let step=dt*(keys.shift?2:1)*(flying?21:4),x=p.x+step*(f*Math.sin(yaw)+l*Math.co
 if(x>1&&x<511&&height(x,p.z)<p.y-1)p.x=x;
 if(z>1&&z<287&&height(p.x,z)<p.y-1)p.z=z;
 p.y=Math.min(210,Math.max(height(p.x,p.z)+1.75,underHall(p.x,p.z)?1.75:p.y+v*dt*20));dirty=true}
-if(dirty){cam.rotation.set(pitch,-yaw,0,'YXZ');renderTown();ctx.putImageData(map,0,0);ctx.save();ctx.translate(p.x,p.z);ctx.rotate(yaw);ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(15,14);ctx.lineTo(0,9);ctx.lineTo(-15,14);ctx.closePath();ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.stroke();ctx.fillStyle='#00656b';ctx.fill();ctx.restore();dirty=false}
+updateTiles(p,now);if(dirty){cam.rotation.set(pitch,-yaw,0,'YXZ');renderTown();ctx.putImageData(map,0,0);ctx.save();ctx.translate(p.x,p.z);ctx.rotate(yaw);ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(15,14);ctx.lineTo(0,9);ctx.lineTo(-15,14);ctx.closePath();ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.stroke();ctx.fillStyle='#00656b';ctx.fill();ctx.restore();dirty=false}
 requestAnimationFrame(frame)}
 frame(0);msg.remove()}
 start().catch(e=>msg.textContent='Usa un browser aggiornato con WebGL attivo.')

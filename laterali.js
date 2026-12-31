@@ -41,6 +41,7 @@ function laneFace(B,e,H,id,record){
  B(.13,H/2,.17,.085,H,.09,0x684f41);
  for(let i=0;i<pattern.length;i++){
   const u=(c+s<0?pattern.length-i-.5:i+.5)*pitch;
+  streetTrim(B,u,pitch,floor,H,id+i,i,false);
   const code=pattern[i],butcher=ref==='L08'&&code==='M',salon=ref==='L03'&&code==='M';
   const w=Math.min(pitch-.47,'SBMPV'.includes(code)?2.27:code==='G'?1.04:1.43);
   const arch='AFM'.includes(code)&&!butcher;
@@ -102,6 +103,7 @@ function laneFace(B,e,H,id,record){
    B(u,cy,.25,1.19,wh,.06,0x394244);
    B(u,cy,.3,.065,wh,.045,0x604231);
    B(u,cy-wh/2,.32,1.45,.09,.38,trim);
+   glazing(B,u,cy,wh,id+i+level,balcony);
    if(pitch>2.54&&tone!=='stone')for(let side of [-1,1]){
     const a=u+side*.92,tint=['L04','L26','L35','L40'].includes(ref)?0x355d49:ref==='L22'?0x617784:0x67493b;
     B(a,cy,.19,.53,wh,.09,tint);

@@ -1,5 +1,5 @@
 // Plan coordinates in metres, with positive z toward Piazza Orsini.
-const frontages=FRONTAGES, spine=CENTERLINE;
+const spine=CENTERLINE;
 const batches=[],unit=new T.Object3D();
 function cuboid(x,y,z,w,h,d,color,angle=0,slope=0){
  unit.position.set(x,y,z);unit.rotation.set(slope,angle,0,'YXZ');unit.scale.set(w,h,d);unit.updateMatrix();
@@ -40,6 +40,7 @@ function lamp(x,z){
  for(let k=0;k<5;k++)cuboid(288.16,.27+k*.35,149.58,1.52,.04,.055,metal);
 }
 const palette=[0xe9c999,0xefdbbd,0xd38760,0xe6b3a2,0xf5cd82,0xdfc9af,0xe0b68a];
+function buildFrontages(frontages){
 for(let [id,H,P,name] of frontages){
  if(id===438743996)continue; // Dedicated Sant’Agostino model
  const church=/San Giuseppe|Santa Maria|Agostino/.test(name),bar=id===438795093,cafe=id===438754556;
@@ -49,7 +50,9 @@ for(let [id,H,P,name] of frontages){
  const shape=new T.Shape(pts);
  function solid(y,h,m,bevel=0){
  let geom=new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:!!bevel,bevelSegments:1,bevelSize:bevel,bevelThickness:bevel});
- geom.rotateX(Math.PI/2);part(geom,m,0,y+h,0,scene)
+ geom.rotateX(Math.PI/2);
+ if(!bevel)plasterUV(geom);
+ part(geom,bevel?m:limewash(m),0,y+h,0,scene)
  }
  solid(0,H,color);solid(H,.16,0x603e30,.19);roofscape(pts,H,id);
  let edges=pts.map((u,j)=>{
@@ -234,6 +237,7 @@ for(let [id,H,P,name] of frontages){
  if(word==='ACCONCIATORE')display=12;
  if(word==='Sapore di Mare'||word==='RISTORANTE'||word==='PESCHERIA'||word==='BAR LA LANTERNA'||word==='ARTE')display=10;
  panel(top/2-.06,.215,w,top-.12,shopTextures[display]);
+ if(!(kind==='hardware'&&slot===1)&&kind!=='rieti')shopfront(B,u,x,z,c,s,angle,w,top);
  B(u,.1,.25,w+.3,.17,.48,0xb7aa97);
  let canopy=known?(word==='GIOCHI'||bar&&j<3||cafe&&slot>=5||kind==='grocer'&&slot>=3||kind==='sisal'||word==='BAR'||word==='BAR TABACCHI'||word==='BAR LA LANTERNA'||word==='FARMACIA'||kind==='antiques'&&slot===1):style===1||style===6||style===9;
  if(canopy){
@@ -319,6 +323,7 @@ for(let [id,H,P,name] of frontages){
   for(let side of [-1,1])for(let q=0;q<6;q++)
    B(u+side*(pitch*.5-.16),.25+q*.5,.16,.31,.48,.21,0xc8bfab);
  }
+ if(front)streetTrim(B,u,pitch,storey,H,n,j,shop);
  if(known)historicBay(B,x,z,c,s,angle,u,slot,bays,pitch,id,record);
  junctionDetail(B,x,z,c,s,angle,u,j,bays,pitch,id,e===principal);
  for(let f=1;f<levels;f++){
@@ -337,6 +342,7 @@ for(let [id,H,P,name] of frontages){
  B(u,y,.16,1.21,h,.08,[0x344048,0x5b6971,0x344146,0x807d72][(n+f)%4]);
  B(u,y,.21,.066,h,.04,wood);B(u,y+.19,.21,1.22,.058,.04,wood);
  B(u,y-h/2-.09,.21,1.77,.13,.47,stoneTrim);
+ if(front&&!edicola)glazing(B,u,y,h,n+f,balcony);
  if(edicola){
   for(let k=-2;k<=2;k++)B(u+k*.22,y,.27,.034,h,.04,metal);
   for(let k=-1;k<=1;k++)B(u,y+k*.34,.27,1.22,.034,.04,metal);
@@ -398,6 +404,7 @@ for(let [id,H,P,name] of frontages){
  }
  }
 }
+}
 // The 2008 intersection view shows pavement seating and parasols by the bar.
 function terrace(x,z){
  let canopy=part(new T.ConeGeometry(1.09,.44,8),new T.MeshStandardMaterial({color:0xfff4db,side:T.DoubleSide}),x,2.52,z,scene);
@@ -450,7 +457,7 @@ const setts=paint(1024,(c,n)=>{
  }
 });
 setts.wrapS=setts.wrapT=T.RepeatWrapping;
-const pavement=new T.MeshBasicMaterial({map:setts});
+const pavement=new T.MeshStandardMaterial({map:setts,bumpMap:setts,bumpScale:.035,roughness:.88});
 {
  const pos=[],uv=[],indices=[];
  for(const [x,z,end] of ROADRUNS){
@@ -463,7 +470,7 @@ const pavement=new T.MeshBasicMaterial({map:setts});
  const mesh=new T.BufferGeometry();
  mesh.setAttribute('position',new T.Float32BufferAttribute(pos,3));
  mesh.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
- mesh.setIndex(indices);scene.add(new T.Mesh(mesh,pavement));
+ mesh.setIndex(indices);mesh.computeVertexNormals();scene.add(new T.Mesh(mesh,pavement));
 }
 // Continuous street surface with stone edge courses
 for(let k=1;k<spine.length;k++){
