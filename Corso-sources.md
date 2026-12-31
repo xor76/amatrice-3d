@@ -77,3 +77,5 @@ Verifica incrociata delle viste di dicembre 2011 in entrambi i sensi. Le indicaz
 Le viste di scorcio consentono di stimare ordine e materiali, ma non di assegnare con certezza ogni apertura a un edificio. In particolare i tratti residenziali fra Gioni e il palazzo e dopo la trattoria sono indicativi. Le facciate laterali non sono state rilevate.
 
 Le vetrine di pasticceria, ferramenta, parrucchiere e souvenir sono illustrazioni di fantasia coerenti con il tipo di attività. Per il confronto nel menu scegliere Caffè Patrizia, Gioni e muro in pietra, Vittoria e Ferramenta oppure Sapore di Mare.
+
+[Facciate delle vie laterali · registro 2011](Laterali.md)
