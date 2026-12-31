@@ -15,6 +15,10 @@ function laneFace(B,e,H,id,record){
  function board(u,y,d,w,h,text,bg,fg){
   place(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:lettering(text,bg,fg,w/h)}),u,y,d);
  }
+ if(ref==="Orsini"){
+  board(L-.99,3.54,.20,1.56,.49,"PIAZZA ORSINI","#ded7c3","#54493b");
+  board(pitch/2,3.08,.24,3.24,.51,"Taverna dei Baccari","#552d20","#ffdfa1");
+ }
  function pot(u,y,d){
   place(new T.CylinderGeometry(.16,.11,.25,8),0x9c5037,u,y+.13,d);
   place(new T.IcosahedronGeometry(.2,1),0x415633,u,y+.38,d);

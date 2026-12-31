@@ -42,6 +42,7 @@ function lamp(x,z){
 const palette=[0xe9c999,0xefdbbd,0xd38760,0xe6b3a2,0xf5cd82,0xdfc9af,0xe0b68a];
 function buildFrontages(frontages){
 for(let [id,H,P,name] of frontages){
+ if(id===438754595)orsini();
  if(id===438743996)continue; // Dedicated Sant’Agostino model
  const church=/San Giuseppe|Santa Maria|Agostino/.test(name),bar=id===438795093,cafe=id===438754556;
  const record=blocks[id],kind=record?.[2];const color=laneSurvey[id]&&!record?finishes[laneSurvey[id][2]]:record?record[0]:church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
@@ -71,6 +72,7 @@ for(let [id,H,P,name] of frontages){
  function B(u,y,v,w,h,d,m,r=0){cuboid(x+c*u-s*v,y,z+s*u+c*v,w,h,d,m,angle,r)}
  B(L/2,H-.14,.13,L,.23,.35,wood);
  B(L/2,.32,.04,L,.64,.1,0x988978);
+ if(id===438754595&&s>.9&&L>10){laneFace(B,e,H,id,["Orsini","W","coral","DSG","1"]);continue}
  if(e===sideEdge){laneFace(B,e,H,id,lane);continue}
  if(lane&&!record&&L<3)continue;
  if(church){
