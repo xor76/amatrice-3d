@@ -42,4 +42,4 @@ for k,(axis,s) in enumerate([(0,1),(1,1),(1,-1),(2,1),(2,-1)]):
  c=(c*np.where(sh[:,None],.73,1)*np.random.default_rng(k).uniform(.94,1.055,(len(v),1))).clip(0,255)
  out.append(np.column_stack([x,x>>8,z,z>>8,y,np.full_like(y,k),c]).astype('uint8'))
 raw=h.astype('uint8').tobytes()+np.concatenate(out).tobytes()
-open('data','w').write(base64.b64encode(gzip.compress(raw,5)).decode())
+open('data','w').write(base64.b64encode(gzip.compress(raw,5,mtime=0)).decode())

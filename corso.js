@@ -43,7 +43,7 @@ const palette=[0xe9c999,0xefdbbd,0xd38760,0xe6b3a2,0xf5cd82,0xdfc9af,0xe0b68a];
 for(let [id,H,P,name] of frontages){
  if(id===438743996)continue; // Dedicated Sant’Agostino model
  const church=/San Giuseppe|Santa Maria|Agostino/.test(name),bar=id===438795093,cafe=id===438754556;
- const record=blocks[id],kind=record?.[2];const color=record?record[0]:church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
+ const record=blocks[id],kind=record?.[2];const color=laneSurvey[id]&&!record?finishes[laneSurvey[id][2]]:record?record[0]:church?0xb5aa98:bar?0xe4aca2:cafe?0xe0a065:id===438754545?0xc4784e:id===438754589?0xb85b45:palette[id%7];
  let pts=P.slice(0,-1).map(([x,z])=>new T.Vector2(x,z));
  if(!T.ShapeUtils.isClockWise(pts))pts.reverse();
  const shape=new T.Shape(pts);
@@ -57,6 +57,9 @@ for(let [id,H,P,name] of frontages){
  return {x:u.x,z:u.y,L,c:dx/L,s:dz/L,near:dist(u.x+dx/2,u.y+dz/2)}
  });
  let principal=edges.filter(e=>e.L>3).sort((a,b)=>a.near-b.near)[0];
+ const lane=laneSurvey[id];
+ const sideEdge=lane&&edges.filter(e=>({S:e.c,N:-e.c,E:-e.s,W:e.s})[lane[1]]>.8)
+  .sort((a,b)=>b.L-a.L)[0];
  for(let e of edges){
  const {x,z,L,c,s,near}=e;
  if(L<1)continue;
@@ -65,6 +68,8 @@ for(let [id,H,P,name] of frontages){
  function B(u,y,v,w,h,d,m,r=0){cuboid(x+c*u-s*v,y,z+s*u+c*v,w,h,d,m,angle,r)}
  B(L/2,H-.14,.13,L,.23,.35,wood);
  B(L/2,.32,.04,L,.64,.1,0x988978);
+ if(e===sideEdge){laneFace(B,e,H,id,lane);continue}
+ if(lane&&!record&&L<3)continue;
  if(church){
  if(e!==principal)continue;
  B(L/2,2,.09,2.7,4,.28,stoneTrim);B(L/2,1.87,.25,2.25,3.74,.12,wood);
@@ -112,7 +117,7 @@ for(let [id,H,P,name] of frontages){
  }
  for(let j=0;j<bays;j++){
  let u=pitch*(j+.5),n=id+j,parcel=Math.floor(j/(2+id%3)),style=(id*7+parcel*5)%11;
- let shop=e===principal&&(bar&&j<5||cafe&&j>=bays-2||!bar&&!cafe&&style%4!==0&&j%4!==2&&n%5!==1);
+ let shop=!lane&&e===principal&&(bar&&j<5||cafe&&j>=bays-2||!bar&&!cafe&&style%4!==0&&j%4!==2&&n%5!==1);
  let blind=[green,wood,0x64695e,0x75463a,0x434b54][style%5];
  function panel(y,d,w,h,map){
  let o=part(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),x+c*u-s*d,y,z+s*u+c*d,scene);

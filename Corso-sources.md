@@ -79,3 +79,7 @@ Le viste di scorcio consentono di stimare ordine e materiali, ma non di assegnar
 Le vetrine di pasticceria, ferramenta, parrucchiere e souvenir sono illustrazioni di fantasia coerenti con il tipo di attività. Per il confronto nel menu scegliere Caffè Patrizia, Gioni e muro in pietra, Vittoria e Ferramenta oppure Sapore di Mare.
 
 [Facciate delle vie laterali · registro 2011](Laterali.md)
+
+## Versione 024
+
+[44 prospetti laterali](laterali.json) associati alle viste L01–L27. Ogni riga indica riferimento, orientamento della parete, finitura, sequenza di aperture e balconi. Sono ricostruzioni indicative, anche nei casi in cui un unico punto di ripresa mostra più edifici. Quote, piani alti e confini dei negozi restano stimati. Le decorazioni natalizie appartengono alla scena di dicembre.

@@ -27,3 +27,13 @@ for i,d,t,P in W:
  if Polygon(p).distance(route)<=10:
   for j,name,h,tag in list(csv.reader(open('buildings.csv')))[1:]:
    if int(j)==i:houses.append([i,int(h),p,name])
+
+# Laterali.csv references, exterior face, finish, openings and balcony slots.
+# The same footprint may already be rendered on Corso.
+lanes=json.load(open('laterali.json'))
+for key in lanes:
+ i=int(key)
+ if any(row[0]==i for row in houses):continue
+ p=next([point(v) for v in q] for j,d,t,q in W if j==i)
+ name,h=next((name,h) for j,name,h,tag in csv.reader(open('buildings.csv')) if j==key)
+ houses.append([i,int(h),p,name])
